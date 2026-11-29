@@ -114,6 +114,104 @@ test('at peak bloom most heads are open and spent heads are few', () => {
   assert.equal(stats('seed-1', 5, 305).visibleFlowers, 0, 'bloom ends by late October');
 });
 
+/** Empty space in the crown seen from above: the farthest any point inside 80% of the radius is from a stem top or a head, and the widest empty angle between outer stems. */
+function crownGaps(evaluated) {
+  const pts = [];
+  for (const a of evaluated.axes) {
+    if (a.kind === 'main') for (const p of a.points.slice(-4)) pts.push([p.x, p.z]);
+  }
+  for (const h of evaluated.heads) pts.push([h.position.x, h.position.z]);
+  const R = Math.max(...pts.map((p) => Math.hypot(p[0], p[1])));
+  let worst = 0;
+  let centre = Infinity;
+  const n = 20;
+  for (let i = -n; i <= n; i += 1) {
+    for (let j = -n; j <= n; j += 1) {
+      const x = (i / n) * R * 0.8;
+      const z = (j / n) * R * 0.8;
+      if (Math.hypot(x, z) > 0.8 * R) continue;
+      const d = Math.min(...pts.map((p) => Math.hypot(p[0] - x, p[1] - z)));
+      worst = Math.max(worst, d);
+    }
+  }
+  for (const p of pts) centre = Math.min(centre, Math.hypot(p[0], p[1]));
+  const tops = evaluated.axes
+    .filter((a) => a.kind === 'main')
+    .map((a) => a.points.at(-1))
+    .filter((p) => Math.hypot(p.x, p.z) > 0.12)
+    .map((p) => Math.atan2(p.z, p.x))
+    .sort((a, b) => a - b);
+  let angle = 0;
+  for (let i = 0; i < tops.length; i += 1) {
+    const next = i + 1 === tops.length ? tops[0] + Math.PI * 2 : tops[i + 1];
+    angle = Math.max(angle, next - tops[i]);
+  }
+  return { gap: worst / R, centre: centre / R, angle: (angle * 180) / Math.PI };
+}
+
+test('no clear gap opens in the middle of the clump at any age, for any seed', () => {
+  const limits = { 1: { gap: 1, centre: 0.4 }, 2: { gap: 0.55, centre: 0.4 }, 3: { gap: 0.42, centre: 0.4 }, 5: { gap: 0.35, centre: 0.4 } };
+  for (const age of [1, 2, 3, 5]) {
+    for (let k = 0; k < 40; k += 1) {
+      const e = evaluate(`gap-${k}`, age, 258);
+      const g = crownGaps(e);
+      assert.ok(g.gap < limits[age].gap, `age ${age} seed gap-${k}: empty crown area ${g.gap.toFixed(2)} of the radius`);
+      assert.ok(g.centre < limits[age].centre, `age ${age} seed gap-${k}: nearest stem or head is ${g.centre.toFixed(2)} of the radius from the middle`);
+      if (age >= 3) assert.ok(g.angle < 110, `age ${age} seed gap-${k}: ${g.angle.toFixed(0)} degrees between neighbouring stems`);
+    }
+  }
+  // The planner seed that showed an empty V at year 3.
+  const planner = crownGaps(evaluate(1790, 3, 258));
+  assert.ok(planner.gap < 0.42 && planner.angle < 110);
+});
+
+test('heads show: few open heads are hidden under leaves, from above or from outside', () => {
+  const disc = [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1], [0.7, 0.7], [-0.7, 0.7], [0.7, -0.7], [-0.7, -0.7]].map(([a, b]) => [a * 0.014, b * 0.014]);
+  for (const [age, day] of [[2, 258], [3, 258], [5, 266]]) {
+    const e = evaluate('show-1', age, day);
+    const leaves = e.leaves.filter((l) => !l.litter && l.kind === 'stem');
+    const segs = leaves.map((l) => ({ p: l.position, d: l.direction, L: l.lengthM, hw: Math.max(0.004, l.widthM * 0.3) }));
+    const open = e.heads.filter((h) => h.stage === 'open' || h.stage === 'opening');
+    assert.ok(open.length > 25);
+    let hiddenTop = 0;
+    for (const h of open) {
+      const p = h.position;
+      let covered = 0;
+      for (const [a, b] of disc) {
+        let hit = false;
+        for (const g of segs) {
+          for (let k = 1; k <= 6 && !hit; k += 1) {
+            const t = k / 6;
+            const y = g.p.y + g.d.y * g.L * t;
+            if (y > p.y + 0.004 && Math.hypot(g.p.x + g.d.x * g.L * t - (p.x + a), g.p.z + g.d.z * g.L * t - (p.z + b)) < g.hw) hit = true;
+          }
+          if (hit) break;
+        }
+        if (hit) covered += 1;
+      }
+      if (covered >= 6) hiddenTop += 1;
+    }
+    assert.ok(hiddenTop / open.length < 0.35, `age ${age}: ${(hiddenTop / open.length).toFixed(2)} of open heads are hidden from above`);
+  }
+});
+
+test('heads are lifted above their branch leaves, which hang beneath them', () => {
+  const e = evaluate('show-2', 5, 266);
+  const stemLeaves = e.leaves.filter((l) => l.kind === 'stem' && !l.litter && l.id.includes('branch'));
+  assert.ok(stemLeaves.length > 400);
+  const axes = new Map(e.axes.map((a) => [a.id, a]));
+  let under = 0;
+  for (const h of e.heads) {
+    const axis = axes.get(h.axisId);
+    if (h.position.y > axis.points[0].y) under += 1;
+  }
+  assert.ok(under / e.heads.length > 0.95, 'heads sit above the base of their branch');
+  const topLeaves = e.leaves.filter((l) => l.kind === 'stem' && !l.litter && l.id.includes(':leaf:') && !l.id.includes('branch'));
+  const maxStemLeaf = Math.max(...topLeaves.map((l) => l.position.y));
+  const maxHead = Math.max(...e.heads.map((h) => h.position.y));
+  assert.ok(maxStemLeaf < maxHead - 0.15, 'no stem leaves rise through the flower zone');
+});
+
 test('dry stems, seed heads and clinging brown leaves stand through winter over a green tuft', () => {
   for (const seed of SEEDS.slice(0, 8)) {
     const winter = evaluate(seed, 5, 20);

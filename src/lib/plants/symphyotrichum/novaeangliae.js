@@ -169,9 +169,10 @@ export const NOVAE_ANGLIAE_PROFILE = Object.freeze({
     modelHorizonYears: 20,
     maximumPrimaryShoots: 45,
     // Each stem flares outward from the crown, tip tangent off vertical.
-    leanTipDegreesCentre: 14,
+    leanTipDegreesCentre: 2,
+    leanTopCentreDegrees: 1,
     leanTopDegrees: 9,
-    leanTipDegreesEdge: 23,
+    leanTipDegreesEdge: 27,
     leanJitterDeg: 2,
     randomLeanMaxDeg: 2,
     shootCountAnchors: Object.freeze([

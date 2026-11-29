@@ -143,7 +143,7 @@ function makeStem(seed, sequence, birthAgeYears, ctx) {
   const bareShare = lerp(STEM.bareShare, STEM.outerBareShare, clamp01((radialFraction - 0.4) / 0.4));
   const tipTilt = Math.max(
     0.5,
-    lerp(ARCH.leanTipDegreesCentre, ARCH.leanTipDegreesEdge, Math.pow(radialFraction, 1.5)) +
+    lerp(ARCH.leanTipDegreesCentre, ARCH.leanTipDegreesEdge, radialFraction) +
       randomRange(seed, [id, 'lean-jitter'], -ARCH.leanJitterDeg, ARCH.leanJitterDeg),
   );
   const randomTilt = randomRange(seed, [id, 'random-lean'], 0, ARCH.randomLeanMaxDeg);
@@ -169,7 +169,7 @@ function makeStem(seed, sequence, birthAgeYears, ctx) {
   // A vase: the stem leaves the crown at its base lean and eases toward the
   // top lean, so the offset is a*t - b*t^2 of the height.
   const baseSlope = Math.tan(tipTilt * DEG);
-  const topSlope = Math.tan(ARCH.leanTopDegrees * DEG);
+  const topSlope = Math.tan(lerp(ARCH.leanTopCentreDegrees, ARCH.leanTopDegrees, radialFraction) * DEG);
   const a = baseSlope * height;
   const b = ((baseSlope - topSlope) / 2) * height;
   const kr = Math.tan(randomTilt * DEG) * height;
@@ -203,6 +203,8 @@ function makeStem(seed, sequence, birthAgeYears, ctx) {
   const nodes = LEAF.nodesPerStem;
   for (let node = 0; node < nodes; node += 1) {
     const f = 0.02 + 0.97 * ((node + 0.5) / nodes);
+    // The head zone's leaves are the branch leaves, under the heads: no stem leaves over them.
+    if (f > STEM.branchZone[0] - 0.02) continue;
     const rank = (node * 0.6180339887) % 1;
     let birth = null;
     for (let age = 0; age <= ctx.maxYears; age += 1) {
@@ -224,7 +226,12 @@ function makeStem(seed, sequence, birthAgeYears, ctx) {
         lengthM:
           lerp(LEAF.lowerLengthM, LEAF.upperLengthM, Math.pow(f, 0.9)) *
           randomRange(seed, [leafId, 'size'], 0.85, 1.1),
-        elevation: lerp(0.4, 1.15, Math.pow(f, 0.8)) + randomRange(seed, [leafId, 'elevation'], -0.12, 0.12),
+        // In the head zone leaves turn outward and down, so they sit below the heads, not over them.
+        elevation:
+          (f < 0.62
+            ? lerp(0.4, 1.15, Math.pow(f, 0.8))
+            : lerp(lerp(0.4, 1.15, Math.pow(0.62, 0.8)), 0.3, clamp01((f - 0.62) / 0.38))) +
+          randomRange(seed, [leafId, 'elevation'], -0.12, 0.12),
         branchLeaf: false,
         bareShare,
       }),
@@ -266,12 +273,13 @@ function makeStem(seed, sequence, birthAgeYears, ctx) {
         makeLeaf(seed, {
           id: leafId,
           axisId: branchId,
-          parentU: [0.15, 0.45, 0.8][l],
+          // Leaves hang from the base of the branch, under its heads.
+          parentU: [0, 0.05, 0.12][l],
           fraction: u,
           birthAgeYears: branchBirth,
-          azimuth: az + [-Math.PI * 0.5, Math.PI * 0.6, Math.PI * 0.05][l],
+          azimuth: az + [-0.9, 0.9, 0][l],
           lengthM: randomRange(seed, [leafId, 'size'], ...LEAF.branchLeafLengthM),
-          elevation: randomRange(seed, [leafId, 'elevation'], 0.6, 1.1),
+          elevation: randomRange(seed, [leafId, 'elevation'], 0.0, 0.45),
           branchLeaf: true,
         }),
       );
@@ -309,7 +317,7 @@ function makeHead(seed, stemId, axisId, branchIndex, twigIndex, birthAgeYears, s
     along: HEAD_POSITIONS[Math.min(twigIndex, HEAD_POSITIONS.length - 1)],
     offset: vector(
       randomRange(seed, [id, 'ox'], -0.018, 0.018),
-      twigIndex > 0 ? randomRange(seed, [id, 'oy'], 0.004, 0.02) : 0,
+      (twigIndex > 0 ? randomRange(seed, [id, 'oy'], 0.004, 0.02) : 0) + 0.022,
       randomRange(seed, [id, 'oz'], -0.018, 0.018),
     ),
     openZ: z,

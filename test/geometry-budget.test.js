@@ -174,7 +174,7 @@ const RECORDED = Object.freeze({
   // disc and an upright puff card for the spent head), 5 at band 1 and 2 at band 2, with
   // the 55 rays and the puff's hairs a texture, no twig stems, and half the branches
   // dropped at band 2. Every band is within about 300 to 800 of its ceiling.
-  symphyotrichum: { triangles: [23363, 9221, 4720], draws: [3, 3, 3] },
+  symphyotrichum: { triangles: [22223, 8837, 4470], draws: [3, 3, 3] },
 
   // Bands 1 and 2 came down when the culms stopped thinning: their segments
   // now stay put at every band and drop from a six-triangle tube to a

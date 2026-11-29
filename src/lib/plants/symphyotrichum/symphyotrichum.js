@@ -212,6 +212,10 @@ export class Symphyotrichum extends PlantRenderer {
           side: THREE.DoubleSide,
           roughness: 0.85,
           metalness: 0,
+          // Seen from behind or from above a head's back must still read violet
+          // (a small constant glow), never near black.
+          emissive: 0x3b2a5c,
+          emissiveIntensity: 0.75,
         }),
       ),
     );

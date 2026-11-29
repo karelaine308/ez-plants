@@ -184,14 +184,14 @@ const PEAKS = Object.freeze({
   // bud is out on a full clump with its leaves up and almost no litter down.
   // The recorded seed carries 1,065 heads on 35 stems; the most any swept seed
   // gave is about 1,080 (845 the least; the median is about 920). Eight seeds
-  // gave at most 23,375 / 9,221 / 4,720 and 80 more at the worst day at most
-  // 23,322 / 9,224 / 4,732, so band 2 is the one to watch if heads, leaves or
+  // gave at most 22,235 / 8,837 / 4,486 and 80 more at the worst day at most
+  // 22,182 / 8,848 / 4,502, so band 2 is the one to watch if heads, leaves or
   // branches gain triangles. Three draws at every band for the reason the
   // sibling file gives.
   symphyotrichum: {
     age: 5,
     day: 216,
-    triangles: [23375, 9221, 4720],
+    triangles: [22235, 8837, 4470],
     draws: [3, 3, 3],
   },
   // Swept over ages 3, 5 and 8, every tenth day and five seeds (the budget
