@@ -414,3 +414,56 @@ test('dispose frees geometry and materials, and the plant stays inside the draw 
   plant.dispose();
   plant.dispose();
 });
+
+test('buds fold into a small closed green ovoid, much smaller than an open head and not ray-coloured', () => {
+  for (const rung of [
+    { sides: 6, discSides: 3, puff: 1 },
+    { sides: 0, discSides: 1, puff: 1 },
+    { sides: 0, discSides: 0, puff: 0 },
+  ]) {
+    const g = createAsterHeadGeometry(rung);
+    const pos = g.getAttribute('position');
+    const budPos = g.getAttribute('magnusBudPos');
+    const budColour = g.getAttribute('magnusBudColor');
+    const head = g.getAttribute('magnusHead');
+    let openWidth = 0;
+    let budWidth = 0;
+    let budHeight = 0;
+    for (let i = 0; i < pos.count; i += 1) {
+      if (head.getX(i) === 1) continue;
+      openWidth = Math.max(openWidth, 2 * Math.hypot(pos.getX(i), pos.getZ(i)));
+      budWidth = Math.max(budWidth, 2 * Math.hypot(budPos.getX(i), budPos.getZ(i)));
+      budHeight = Math.max(budHeight, budPos.getY(i));
+      // Green dominant, never violet or navy (blue below green, red below green).
+      assert.ok(budColour.getY(i) > budColour.getZ(i), 'bud green above blue');
+      assert.ok(budColour.getY(i) >= budColour.getX(i) * 0.95, 'bud green not below red');
+    }
+    assert.ok(budWidth <= 0.5 * openWidth, `bud ${budWidth} vs open ${openWidth}`);
+    assert.ok(budHeight > 0.004, 'a bud has height, it is not a flat disc');
+    g.dispose();
+  }
+  // Heads are scaled smaller while still buds.
+  const calendar = getNovaeAngliaePhenology(266).calendar;
+  const model = createNovaeAngliaeModel({ seed: SEEDS[0] });
+  const heads = evaluateNovaeAngliaeModel(model, { ageYears: 5, dayOfYear: calendar.budStart + 10 }).heads.filter((h) => h.stage === 'bud');
+  assert.ok(heads.length > 0);
+  assert.ok(heads.every((h) => h.rayVisibility === 0 && h.visualScale < 0.96));
+});
+
+test('litter leaves keep lance proportions and lie near flat', () => {
+  for (const seed of SEEDS.slice(0, 4)) {
+    const model = createNovaeAngliaeModel({ seed });
+    for (const day of [230, 300, 340]) {
+      const litter = evaluateNovaeAngliaeModel(model, { ageYears: 5, dayOfYear: day }).leaves.filter((l) => l.litter);
+      assert.ok(litter.length > 0);
+      for (const leaf of litter) {
+        // Card width is 1.3x blade width; blade width about 0.2 of length.
+        const bladeRatio = leaf.widthM / 1.3 / leaf.lengthM;
+        assert.ok(bladeRatio > 0.17 && bladeRatio < 0.23, `blade ratio ${bladeRatio}`);
+        assert.ok(leaf.lengthM > 0.03 && leaf.lengthM < 0.12);
+        assert.ok(Math.abs(leaf.normal.y) > 0.95, 'face-up, not edge-on');
+        assert.ok(Math.abs(leaf.direction.y) < 0.1, 'lies along the ground');
+      }
+    }
+  }
+});

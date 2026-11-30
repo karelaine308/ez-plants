@@ -142,13 +142,29 @@ const DISC_BASE = new THREE.Color(0xd9b43a);
 const DISC_APEX = new THREE.Color(0xe4bd3c);
 const PUFF_COLOUR = new THREE.Color(0xcbbd9f);
 
+// The closed bud the same head folds into: a green ovoid (sticky green bracts)
+// with a slightly purple tip, about 1.1 cm wide in head units. Ray and disc
+// vertices each carry a bud-state position and colour; the renderer moves them
+// there while the head is still a bud and eases them back as the rays open.
+const BUD_GREEN = new THREE.Color(0x6f9448);
+const BUD_TIP = new THREE.Color(0x6f9448).lerp(new THREE.Color(0x8451b8), 0.35);
+const BUD_RADIUS = 0.0056;
+const BUD_EQUATOR = 0.0065;
+const BUD_TOP = 0.0135;
+const BUD_BOTTOM = -0.0015;
+
 const PUFF_SIZE = 0.027;
 const PUFF_CENTRE = 0.006;
 const STAR_RADIUS = 0.019;
 const DISC_RADIUS = 0.0065;
 
-function pushVertex(buffers, point, colour, ray, head = 0, uv = null) {
+function pushVertex(buffers, point, colour, ray, head = 0, uv = null, bud = null) {
   buffers.positions.push(point.x, point.y, point.z);
+  // Bud-state position and colour; the puff has none (it is hidden on a bud).
+  const budPoint = bud?.point ?? new THREE.Vector3();
+  const budColour = bud?.colour ?? BUD_GREEN;
+  buffers.budPositions.push(budPoint.x, budPoint.y, budPoint.z);
+  buffers.budColors.push(budColour.r, budColour.g, budColour.b);
   buffers.colors.push(colour.r, colour.g, colour.b);
   buffers.rayWeights.push(ray);
   buffers.headWeights.push(head);
@@ -182,7 +198,7 @@ export function createAsterHeadGeometry({ sides = 6, discSides = 3, puff = 2 } =
     throw new RangeError('discSides must be an integer from 0 to 8.');
   }
   if (![0, 1, 2].includes(puff)) throw new RangeError('puff must be 0, 1 (an upright card) or 2 (crossed cards).');
-  const buffers = { positions: [], colors: [], indices: [], rayWeights: [], headWeights: [], normals: [], uvs: [] };
+  const buffers = { positions: [], colors: [], indices: [], rayWeights: [], headWeights: [], normals: [], uvs: [], budPositions: [], budColors: [] };
   const rim = -0.0015;
   if (sides === 0) {
     const corners = [
@@ -190,19 +206,30 @@ export function createAsterHeadGeometry({ sides = 6, discSides = 3, puff = 2 } =
       [1, -1],
       [1, 1],
       [-1, 1],
-    ].map(([sx, sz]) =>
-      pushVertex(buffers, new THREE.Vector3(sx * STAR_RADIUS, rim, sz * STAR_RADIUS), RAY_TIP, 1),
+    ].map(([sx, sz], k) =>
+      // Far bands: a small folded diamond (alternate corners high and low) so the
+      // bud has body from every side.
+      pushVertex(buffers, new THREE.Vector3(sx * STAR_RADIUS, rim, sz * STAR_RADIUS), RAY_TIP, 1, 0, null, {
+        point: new THREE.Vector3(sx * BUD_RADIUS * 0.7, k % 2 ? BUD_TOP - 0.002 : BUD_BOTTOM + 0.002, sz * BUD_RADIUS * 0.7),
+        colour: k % 2 ? BUD_TIP : BUD_GREEN,
+      }),
     );
     buffers.indices.push(corners[0], corners[2], corners[1], corners[0], corners[3], corners[2]);
   } else {
-    const centre = pushVertex(buffers, new THREE.Vector3(0, 0.0012, 0), RAY_CENTRE, 1);
+    const centre = pushVertex(buffers, new THREE.Vector3(0, 0.0012, 0), RAY_CENTRE, 1, 0, null, {
+      point: new THREE.Vector3(0, BUD_TOP, 0),
+      colour: BUD_TIP,
+    });
     const ring = [];
     // Circumscribe the circle of rays, so a hexagon still holds the whole star.
     const ringRadius = STAR_RADIUS / Math.cos(Math.PI / sides);
     for (let side = 0; side < sides; side += 1) {
       const angle = (side / sides) * Math.PI * 2;
       ring.push(
-        pushVertex(buffers, new THREE.Vector3(Math.cos(angle) * ringRadius, rim, Math.sin(angle) * ringRadius), RAY_TIP, 1),
+        pushVertex(buffers, new THREE.Vector3(Math.cos(angle) * ringRadius, rim, Math.sin(angle) * ringRadius), RAY_TIP, 1, 0, null, {
+          point: new THREE.Vector3(Math.cos(angle) * BUD_RADIUS, BUD_EQUATOR, Math.sin(angle) * BUD_RADIUS),
+          colour: BUD_GREEN,
+        }),
       );
     }
     for (let side = 0; side < sides; side += 1) {
@@ -212,15 +239,27 @@ export function createAsterHeadGeometry({ sides = 6, discSides = 3, puff = 2 } =
   if (discSides === 1) {
     const flat = [0, 1, 2].map((k) => {
       const a = (k / 3) * Math.PI * 2;
-      return pushVertex(buffers, new THREE.Vector3(Math.cos(a) * DISC_RADIUS * 1.6, 0.003, Math.sin(a) * DISC_RADIUS * 1.6), DISC_BASE, 0);
+      return pushVertex(buffers, new THREE.Vector3(Math.cos(a) * DISC_RADIUS * 1.6, 0.003, Math.sin(a) * DISC_RADIUS * 1.6), DISC_BASE, 0, 0, null, {
+        point: new THREE.Vector3(Math.cos(a) * BUD_RADIUS * 0.7, [0.0, 0.006, 0.011][k], Math.sin(a) * BUD_RADIUS * 0.7),
+        colour: BUD_GREEN,
+      });
     });
     buffers.indices.push(flat[0], flat[2], flat[1]);
   } else if (discSides > 1) {
-    const apex = pushVertex(buffers, new THREE.Vector3(0, 0.0045, 0), DISC_APEX, 0);
+    // On a bud the disc pyramid turns over to become the ovoid's lower half.
+    const apex = pushVertex(buffers, new THREE.Vector3(0, 0.0045, 0), DISC_APEX, 0, 0, null, {
+      point: new THREE.Vector3(0, BUD_BOTTOM, 0),
+      colour: BUD_GREEN,
+    });
     const base = [];
     for (let side = 0; side < discSides; side += 1) {
       const a = (side / discSides) * Math.PI * 2;
-      base.push(pushVertex(buffers, new THREE.Vector3(Math.cos(a) * DISC_RADIUS, 0.0012, Math.sin(a) * DISC_RADIUS), DISC_BASE, 0));
+      base.push(
+        pushVertex(buffers, new THREE.Vector3(Math.cos(a) * DISC_RADIUS, 0.0012, Math.sin(a) * DISC_RADIUS), DISC_BASE, 0, 0, null, {
+          point: new THREE.Vector3(Math.cos(a) * BUD_RADIUS, BUD_EQUATOR, Math.sin(a) * BUD_RADIUS),
+          colour: BUD_GREEN,
+        }),
+      );
     }
     for (let side = 0; side < discSides; side += 1) {
       buffers.indices.push(apex, base[(side + 1) % discSides], base[side]);
@@ -260,5 +299,7 @@ export function createAsterHeadGeometry({ sides = 6, discSides = 3, puff = 2 } =
   });
   geometry.setAttribute('magnusRay', new THREE.Float32BufferAttribute(buffers.rayWeights, 1));
   geometry.setAttribute('magnusHead', new THREE.Float32BufferAttribute(buffers.headWeights, 1));
+  geometry.setAttribute('magnusBudPos', new THREE.Float32BufferAttribute(buffers.budPositions, 3));
+  geometry.setAttribute('magnusBudColor', new THREE.Float32BufferAttribute(buffers.budColors, 3));
   return geometry;
 }

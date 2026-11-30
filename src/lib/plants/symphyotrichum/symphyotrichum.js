@@ -57,11 +57,14 @@ const LEAF_GREEN = new THREE.Color(0x7aa550);
 const LEAF_TUFT_PURPLE = new THREE.Color(0x7d6a7a);
 const LEAF_YELLOW = new THREE.Color(0xa8a050);
 const LEAF_DEAD = new THREE.Color(0x4a3727);
-const LEAF_LITTER_SUMMER = new THREE.Color(0x8c7448);
+// Fallen leaves: tan when fresh, darker brown as autumn goes on.
+const LEAF_LITTER_FRESH = new THREE.Color(0xa88f5c);
+const LEAF_LITTER_OLD = new THREE.Color(0x6a4e32);
 
 // Head tints multiply the vertex colours (violet rays, yellow disc). The blue
 // channel carries the ray-visibility step above 2, so every tint stays below 2.
-const HEAD_BUD = new THREE.Color(0.45, 1, 1);
+// A bud keeps its own authored bud colours (green, purple tip), so no tint.
+const HEAD_BUD = new THREE.Color(1, 1, 1);
 const HEAD_OPEN = new THREE.Color(1, 1, 1);
 const HEAD_OPEN_OLD = new THREE.Color(0.85, 0.62, 1);
 // Seed and winter heads show the pappus puff (grey-tan in the plate); the
@@ -71,7 +74,7 @@ const HEAD_WINTER = new THREE.Color(0.8, 0.75, 0.68);
 
 const clamp01 = (value) => THREE.MathUtils.clamp(value, 0, 1);
 
-const RAY_MORPH_VERSION = 'symphyotrichum-head-ray-morph-v1';
+const RAY_MORPH_VERSION = 'symphyotrichum-head-ray-morph-v2';
 
 /**
  * Collapse ray vertices as a head buds or sheds its rays. Ray visibility is
@@ -96,12 +99,22 @@ function installHeadMorph(material, { shadowPass = false } = {}) {
         '#include <common>\n#include <color_pars_fragment>',
       );
     }
+    if (!shadowPass) {
+      shader.fragmentShader = shader.fragmentShader
+        .replace('#include <common>', '#include <common>\nvarying float vMagnusBud;')
+        .replace(
+          '#include <emissivemap_fragment>',
+          '#include <emissivemap_fragment>\n  totalEmissiveRadiance *= 1.0 - 0.9 * vMagnusBud;',
+        );
+    }
     shader.vertexShader = shader.vertexShader
       .replace(
         '#include <common>',
         `#include <common>
 attribute float magnusRay;
-attribute float magnusHead;`,
+attribute float magnusHead;
+attribute vec3 magnusBudPos;
+attribute vec3 magnusBudColor;${shadowPass ? '' : '\nvarying float vMagnusBud;'}`,
       )
       .replace(
         '#include <begin_vertex>',
@@ -118,7 +131,13 @@ attribute float magnusHead;`,
   transformed.xz *= mix(1.0, magnusHeadVisibility, magnusHead);
   transformed.y = mix(transformed.y, 1.0, magnusHead * (1.0 - magnusHeadVisibility));
   transformed.xz *= mix(1.0, magnusRayVisibility, magnusRay);
+  // A bud (no rays yet, not a spent head) folds the ray star and disc into a
+  // small closed ovoid, and unfolds as the rays come out.
+  float magnusBudFold = (1.0 - magnusRayVisibility) * (1.0 - magnusHeadVisibility);
+  transformed = mix(transformed, magnusBudPos, magnusBudFold * (1.0 - magnusHead));
 #if ${shadowPass ? '0' : '1'}
+  vColor.rgb = mix(vColor.rgb, magnusBudColor, magnusBudFold * (1.0 - magnusHead));
+  vMagnusBud = magnusBudFold;
   float magnusTintRed = mod(magnusInstanceTint.r, 2.0);
   float magnusTintBlue = mod(magnusInstanceTint.b, 2.0);
   vColor.r *= magnusTintRed / max(magnusInstanceTint.r, 0.000001);
@@ -312,14 +331,18 @@ export class Symphyotrichum extends PlantRenderer {
     return STEM_GREEN.clone().lerp(STEM_RED, reddish).lerp(STEM_DRY, clamp01(phenology.dryProgress * 0.9));
   }
 
-  #leafColour(leaf) {
+  #leafColour(leaf, phenology) {
+    if (leaf.litter) {
+      // Last year's litter (still lying in spring) is old; this year's darkens through autumn.
+      const old = leaf.autumnProgress >= 1 && phenology.dayOfYear < 200 ? 1 : clamp01(phenology.autumnProgress);
+      return LEAF_LITTER_FRESH.clone().lerp(LEAF_LITTER_OLD, old * 0.85);
+    }
     const colour = LEAF_GREEN.clone();
     if (leaf.kind === 'basal') {
       return colour.lerp(LEAF_TUFT_PURPLE, 0.3 * leaf.tuft);
     }
     colour.lerp(LEAF_YELLOW, clamp01(leaf.senescence));
     colour.lerp(LEAF_DEAD, clamp01((leaf.autumnProgress - 0.1) * 1.3));
-    if (leaf.litter && leaf.autumnProgress < 0.99) colour.lerp(LEAF_LITTER_SUMMER, 0.7);
     return colour;
   }
 
@@ -364,7 +387,7 @@ export class Symphyotrichum extends PlantRenderer {
     return written;
   }
 
-  #setLeaf(leaf, detailScale) {
+  #setLeaf(leaf, detailScale, phenology) {
     const direction = vector(leaf.direction, UP).normalize();
     const normal = vector(leaf.normal, new THREE.Vector3(0, 0, 1)).normalize();
     const quaternion = makeBasisQuaternion(direction, normal);
@@ -377,7 +400,7 @@ export class Symphyotrichum extends PlantRenderer {
         quaternion,
         new THREE.Vector3(leaf.widthM * detailScale, leaf.lengthM * detailScale, leaf.widthM * detailScale),
       ),
-      this.#leafColour(leaf),
+      this.#leafColour(leaf, phenology),
     );
   }
 
@@ -422,7 +445,7 @@ export class Symphyotrichum extends PlantRenderer {
     for (const leaf of snapshot.leaves) {
       const detailScale = this._organDetailScale(leaf.id);
       if (detailScale <= 0) continue;
-      this.#setLeaf(leaf, detailScale);
+      this.#setLeaf(leaf, detailScale, phenology);
       visibleLeaves += 1;
       if (leaf.litter) visibleLitterLeaves += 1;
     }

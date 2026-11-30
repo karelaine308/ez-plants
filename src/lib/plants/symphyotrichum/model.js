@@ -547,7 +547,7 @@ function evaluateLitterLeaf(leaf, ctx) {
     roll: leaf.roll,
     fraction: 0,
     lengthM,
-    widthM: lengthM * LEAF.widthToLength * LEAF_CARD_ASPECT * 0.7,
+    widthM: lengthM * LEAF.widthToLength * LEAF_CARD_ASPECT,
     autumnProgress: summerDrop ? 0.7 : 1,
     senescence: summerDrop ? 1 : 0,
     wilt: 1,

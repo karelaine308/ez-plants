@@ -138,7 +138,7 @@ export const NOVAE_ANGLIAE_RENDER_ASSUMPTIONS = Object.freeze([
   'leaves below 38% of the stem (down to 8% on the outer stems from 40% of the way out, so the clump carries a leafy skirt) yellow-brown and drop from 15 July in order from the bottom, so the lower third is bare by about 1 September; the lower third is the owner decision, the dates are assumed',
   'upper leaves go from mid-green to dark brown between 5 October and 8 November (no yellow or red), hang limp down the stem after frost on 22 October, and about 45% cling to the stems until the stems break; the rest drop in a seeded order between 1 November and mid-February',
   'dry stems stand through winter, lean a little more under the weight of old heads, and break down between 25 March and 10 April in a seeded order as new shoots come up; this is breakdown, not a cleanup, and leaves still hanging on a broken stem land as litter; the breakdown date is assumed, no source gives it',
-  'fallen leaves lie flat within the plant spread, shrivelled to 60% of their length, never cleaned up, and stay until new growth covers them over the two weeks after the 15 April emergence; leaf litter decomposition is assumed slow (leafLitterDecomposition: slow), so a fast value would drop it in autumn',
+  'fallen leaves lie flat within the plant spread, keeping the lance shape and nearly the full length (95%) and width ratio of the lower stem leaves, never cleaned up, and stay until new growth covers them over the two weeks after the 15 April emergence; leaf litter decomposition is assumed slow (leafLitterDecomposition: slow), so a fast value would drop it in autumn',
   'emergence on 15 April (April photographs), stem elongation from 1 May to full height on 25 August (assumed: the Chicago trial and Mt Cuba pinching date suggest elongation runs through July)',
   'colours are estimates from photographs described in the research report, not measurements: mid-green leaves, dark brown dead leaves, violet-purple rays, yellow disc ageing to brown, grey-tan seed heads',
 ]);
@@ -279,7 +279,7 @@ export const NOVAE_ANGLIAE_PROFILE = Object.freeze({
     basalLengthM: 0.08,
     winterTuftSize: 0.45,
     retainedShare: 0.45,
-    litterScale: 0.6,
+    litterScale: 0.95,
     colour: 'mid to light green; autumn leaves go dark brown and cling',
     persistentThroughWinter: true,
     // ASSUMPTION: fallen leaves decompose slowly, so litter lies on the ground
