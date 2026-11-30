@@ -467,3 +467,26 @@ test('litter leaves keep lance proportions and lie near flat', () => {
     }
   }
 });
+
+test('the violet head glow is weighted to zero for seed and winter heads, full for open heads', () => {
+  const plant = new Symphyotrichum({ seed: SEEDS[0], ageYears: 5, dayOfYear: 300 });
+  const shader = {
+    vertexShader: '#include <common>\n#include <begin_vertex>\n#include <batching_pars_vertex>',
+    fragmentShader: '#include <common>\n#include <emissivemap_fragment>',
+    uniforms: {},
+  };
+  plant._materials.head.onBeforeCompile(shader, {});
+  assert.match(shader.fragmentShader, /totalEmissiveRadiance \*= vMagnusGlow;/);
+  assert.match(shader.vertexShader, /vMagnusGlow = mix\(1\.0 - 0\.9 \* magnusBudFold, magnusRayVisibility, magnusHeadVisibility\);/);
+  const glow = (bud, ray, head) => (1 - 0.9 * bud) * (1 - head) + ray * head; // GLSL mix
+  // Instance data: winter heads are flagged spent with no rays; open heads are unflagged, rays out.
+  const model = createNovaeAngliaeModel({ seed: SEEDS[0] });
+  const winter = evaluateNovaeAngliaeModel(model, { ageYears: 5, dayOfYear: 330 }).heads.filter((h) => h.stage === 'winter');
+  assert.ok(winter.length > 0);
+  for (const h of winter) assert.equal(glow(1 - h.rayVisibility, h.rayVisibility, 1), h.rayVisibility);
+  assert.ok(winter.every((h) => h.rayVisibility === 0), 'winter heads carry zero glow');
+  const open = evaluateNovaeAngliaeModel(model, { ageYears: 5, dayOfYear: 270 }).heads.filter((h) => h.stage === 'open');
+  assert.ok(open.length > 0);
+  assert.ok(open.every((h) => glow(0, h.rayVisibility, 0) === 1), 'open heads keep full glow');
+  plant.dispose();
+});

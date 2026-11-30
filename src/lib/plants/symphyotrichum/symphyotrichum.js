@@ -101,10 +101,10 @@ function installHeadMorph(material, { shadowPass = false } = {}) {
     }
     if (!shadowPass) {
       shader.fragmentShader = shader.fragmentShader
-        .replace('#include <common>', '#include <common>\nvarying float vMagnusBud;')
+        .replace('#include <common>', '#include <common>\nvarying float vMagnusGlow;')
         .replace(
           '#include <emissivemap_fragment>',
-          '#include <emissivemap_fragment>\n  totalEmissiveRadiance *= 1.0 - 0.9 * vMagnusBud;',
+          '#include <emissivemap_fragment>\n  totalEmissiveRadiance *= vMagnusGlow;',
         );
     }
     shader.vertexShader = shader.vertexShader
@@ -114,7 +114,7 @@ function installHeadMorph(material, { shadowPass = false } = {}) {
 attribute float magnusRay;
 attribute float magnusHead;
 attribute vec3 magnusBudPos;
-attribute vec3 magnusBudColor;${shadowPass ? '' : '\nvarying float vMagnusBud;'}`,
+attribute vec3 magnusBudColor;${shadowPass ? '' : '\nvarying float vMagnusGlow;'}`,
       )
       .replace(
         '#include <begin_vertex>',
@@ -137,7 +137,10 @@ attribute vec3 magnusBudColor;${shadowPass ? '' : '\nvarying float vMagnusBud;'}
   transformed = mix(transformed, magnusBudPos, magnusBudFold * (1.0 - magnusHead));
 #if ${shadowPass ? '0' : '1'}
   vColor.rgb = mix(vColor.rgb, magnusBudColor, magnusBudFold * (1.0 - magnusHead));
-  vMagnusBud = magnusBudFold;
+  // Violet glow weight: buds dim it; a spent head (seed or winter, flagged by
+  // head visibility) fades it with its rays to zero, leaving only its own
+  // grey-tan pappus colour.
+  vMagnusGlow = mix(1.0 - 0.9 * magnusBudFold, magnusRayVisibility, magnusHeadVisibility);
   float magnusTintRed = mod(magnusInstanceTint.r, 2.0);
   float magnusTintBlue = mod(magnusInstanceTint.b, 2.0);
   vColor.r *= magnusTintRed / max(magnusInstanceTint.r, 0.000001);
