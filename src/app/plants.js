@@ -12,11 +12,14 @@ import {
   Lavender,
   LIMELIGHT_PROFILE,
   LIMELIGHT_SOURCES,
+  FISTULOSA_PROFILE,
+  FISTULOSA_SOURCES,
   LYNWOOD_PROFILE,
   LYNWOOD_SOURCES,
   MALEPARTUS_PROFILE,
   MALEPARTUS_SOURCES,
   Miscanthus,
+  Monarda,
   MACULATUM_PROFILE,
   MACULATUM_SOURCES,
   MAGNUS_PROFILE,
@@ -814,6 +817,74 @@ export const PLANTS = Object.freeze({
     create(state) {
       return new Symphyotrichum({
         seed: state.seed ?? 1790,
+        leafWind: state.leafWind,
+        maxYears: 20,
+        ageYears: state.age,
+        dayOfYear: state.day,
+        seasonProfile: state.phenologyProfile,
+      });
+    },
+  }),
+
+  'monarda-fistulosa': Object.freeze({
+    id: 'monarda-fistulosa',
+    label: 'Wild bergamot',
+    labelPl: 'Wild bergamot',
+    cultivar: 'Species',
+    species: FISTULOSA_PROFILE.species,
+    kicker: 'Garden digital twin · Sproutline 05',
+    profile: FISTULOSA_PROFILE,
+    sources: FISTULOSA_SOURCES,
+    defaults: Object.freeze({ age: 3, day: 195 }),
+    maxYears: 20,
+    size: Object.freeze({
+      heightM: FISTULOSA_PROFILE.architecture.matureHeightM,
+      radiusM: FISTULOSA_PROFILE.architecture.matureRadiusM,
+    }),
+    bedRadiusM: 0.4,
+    profileControl: Object.freeze({
+      key: 'seasonProfile',
+      label: 'Season timing',
+      options: Object.freeze([
+        ['typical', 'Typical'],
+        ['early', 'Early'],
+        ['late', 'Late'],
+      ]),
+    }),
+    seasons: Object.freeze([
+      { label: 'Winter stand', day: 25 },
+      { label: 'Emerging', day: 110 },
+      { label: 'Leafy stems', day: 160 },
+      { label: 'Buds', day: 178 },
+      { label: 'Peak bloom', day: 195 },
+      { label: 'Mildewed', day: 235 },
+      { label: 'Seed heads', day: 290 },
+      { label: 'Winter', day: 345 },
+    ]),
+    stats: Object.freeze([
+      { key: 'visibleStems', label: 'Stems' },
+      { key: 'visibleLeaves', label: 'Leaves' },
+      { key: 'visibleFlowers', label: 'Open heads' },
+      { key: 'visibleFlowerBuds', label: 'Buds' },
+      { key: 'visibleSeedHeads', label: 'Seed heads' },
+      { key: 'visibleLitterLeaves', label: 'Litter leaves' },
+    ]),
+    yieldLine: Object.freeze({
+      label: 'Modelled height × spread',
+      key: 'dimensions',
+      unit: 'm',
+      format: (value) =>
+        value
+          ? `${value.heightM.toFixed(2)} × ${value.spreadM.toFixed(2)} m`
+          : '—',
+      note: 'Each head is one instance: a dome of tubular flowers, a round seed head and a ring of bracts.',
+    }),
+    actions: Object.freeze([]),
+    modelNote:
+      '<strong>A rhizomatous clump of square, opposite-leaved stems.</strong> Each stem carries a terminal head of lavender tubular flowers and one to three side heads from July into September, fading pale before they turn brown, while powdery mildew greys the leaves and the lower ones drop. Stems and round brown seed heads stand through winter over slow leaf litter until the spring shoots come up.',
+    create(state) {
+      return new Monarda({
+        seed: state.seed ?? 1783,
         leafWind: state.leafWind,
         maxYears: 20,
         ageYears: state.age,

@@ -1,6 +1,6 @@
 {
   "note": "Where agents could and could not fetch sources, and why. Entries come from agent reports and are unverified until a person or a later run confirms them. access: ok, sometimes-blocked, always-blocked. cause: site-block (the site refused the agent), tool-limit (the fetch tool could not handle it), agent-error (the agent used a wrong address or id). A host marked always-blocked is dropped from the preferred list. Only site-block entries are places the owner has to visit; the rest are fixed by changing how the work is done.",
-  "updated": "2026-11-28",
+  "updated": "2026-11-29",
   "hosts": [
     {
       "host": "www.inaturalist.org",
@@ -8,8 +8,8 @@
       "reputable": true,
       "access": "sometimes-blocked",
       "cause": "site-block",
-      "seen": "2026-11-26",
-      "observed": "observation grid pages returned a 403 bot challenge; not bypassed",
+      "seen": "2026-11-29",
+      "observed": "observation grid pages returned a 403 bot challenge; not bypassed; 29 Nov 2026 wild bergamot observation pages: Cloudflare 403 in the browser pane; image hosts loaded fine",
       "worksInstead": null,
       "humanNeeds": "photographs and observation lists for a plant, place and month"
     },
@@ -52,8 +52,8 @@
       "reputable": true,
       "access": "sometimes-blocked",
       "cause": "site-block",
-      "seen": "2026-11-27",
-      "observed": "certificate error on both plant-finder addresses; only search snippets were read; certificate error twice on two addresses (Joe Pye review, 2026-11-27)",
+      "seen": "2026-11-29",
+      "observed": "certificate error on both plant-finder addresses; only search snippets were read; certificate error twice on two addresses (Joe Pye review, 2026-11-27); 29 Nov 2026 wild bergamot: certificate error on an address the agent guessed from memory (agent error possible)",
       "worksInstead": "a web.archive copy of the plant finder page",
       "humanNeeds": "plant finder page text: height, spread, bloom, winter"
     },
@@ -228,8 +228,8 @@
       "reputable": true,
       "access": "sometimes-blocked",
       "cause": "tool-limit",
-      "seen": "2026-11-27",
-      "observed": "returned an empty page twice to the fetch tool; very slow to load even for the owner",
+      "seen": "2026-11-29",
+      "observed": "returned an empty page twice to the fetch tool; very slow to load even for the owner; 29 Nov 2026 USDA wild bergamot plant guide (cs_mofi.pdf) copy came back empty",
       "worksInstead": null,
       "humanNeeds": "a screenshot of the plant page"
     },
@@ -283,8 +283,8 @@
       "reputable": true,
       "access": "always-blocked",
       "cause": "site-block",
-      "seen": "2026-11-27",
-      "observed": "redirects to a university sign-in; snippet only (New England aster and little bluestem pages)",
+      "seen": "2026-11-29",
+      "observed": "redirects to a university sign-in; snippet only (New England aster and little bluestem pages); 29 Nov 2026 wild bergamot page ?p=518 also redirected to sign-in; Karen has no login",
       "worksInstead": null,
       "humanNeeds": "plant facts sheet text"
     },
@@ -331,6 +331,17 @@
       "observed": "host does not resolve (DNS failure)",
       "worksInstead": null,
       "humanNeeds": null
+    },
+    {
+      "host": "bookstore.ksre.ksu.edu",
+      "kind": "university extension bookstore (Kansas State)",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "site-block",
+      "seen": "2026-11-29",
+      "observed": "bee balm bulletin MF2605 returned 404 though a search result listed it; spacing line not read",
+      "worksInstead": null,
+      "humanNeeds": "spacing and trial notes for Monarda"
     }
   ]
 }

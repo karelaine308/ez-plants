@@ -194,6 +194,18 @@ const PEAKS = Object.freeze({
     triangles: [22235, 8837, 4470],
     draws: [3, 3, 3],
   },
+  // Swept over ages 3, 5 and 8, every fifth day from 60 to 345 on the budget
+  // seed, and every tenth day on four more: worst on day 255 at age 5, with the
+  // seed heads out on a full clump (the heads are the larger cost, then the
+  // leaves). The budget seed carries 56 heads; the most the other four seeds
+  // gave was 13,848 / 4,424 / 2,130. A light plant, about a third of the allowance.
+  // Three draws at every band for the reason the sibling file gives.
+  monarda: {
+    age: 5,
+    day: 255,
+    triangles: [12012, 3820, 1856],
+    draws: [3, 3, 3],
+  },
   // Swept over ages 3, 5 and 8, every tenth day and five seeds (the budget
   // seed carries 69 culms, the top of its range): worst in early September
   // with every culm up and every raceme drawn. Three draws at every band for

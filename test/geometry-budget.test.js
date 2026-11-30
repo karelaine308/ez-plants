@@ -176,6 +176,14 @@ const RECORDED = Object.freeze({
   // dropped at band 2. Every band is within about 300 to 800 of its ceiling.
   symphyotrichum: { triangles: [22223, 8837, 4470], draws: [3, 3, 3] },
 
+  // A light plant, about a third of the allowance at band 0: a clump of up to
+  // 20 square stems with opposite leaf pairs, and about 62 heads at 146
+  // triangles each (a calyx, 22 crossed tube cards, a 64-triangle seed ball with
+  // three bristle cards, and five green and five dry bracts), then 48 and 20. Herbaceous, so no wood; the third draw is the heads, kept at every band
+  // for the reason the sibling plants give (a head is the plant's signature
+  // and is not dropped).
+  monarda: { triangles: [11988, 3816, 1854], draws: [3, 3, 3] },
+
   // Bands 1 and 2 came down when the culms stopped thinning: their segments
   // now stay put at every band and drop from a six-triangle tube to a
   // two-triangle card, so a coarse band is the fine band with nothing moved.

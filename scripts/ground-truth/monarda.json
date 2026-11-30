@@ -1,0 +1,432 @@
+{
+  "plant": "monarda",
+  "peakAge": 3,
+  "peakDay": 195,
+  "stats": {
+    "heads": "visibleHeads",
+    "flowers": "visibleFlowers",
+    "stems": "visibleStems",
+    "seedHeads": "visibleSeedHeads",
+    "height": "dimensions.heightM",
+    "spread": "dimensions.spreadM",
+    "litterLeaves": "visibleLitterLeaves"
+  },
+  "sources": [
+    {
+      "id": "ncsu",
+      "name": "NC State Extension Gardener Plant Toolbox, Monarda fistulosa",
+      "url": "https://plants.ces.ncsu.edu/plants/monarda-fistulosa/common-name/wild-bergamot/",
+      "reputable": true,
+      "shows": "height 2-4 ft, width 2-3 ft, bloom June-Sept, sun/part shade, mildew resistance claim, stems stand until they disintegrate, fruit Aug-Oct",
+      "license": "page text, not copied",
+      "published": "undated",
+      "checked": "2026-11-29",
+      "status": "read (quoted by fetch; height and width re-checked with curl)"
+    },
+    {
+      "id": "wildflower-center",
+      "name": "Lady Bird Johnson Wildflower Center, Monarda fistulosa",
+      "url": "https://www.wildflower.org/plants/result.php?id_plant=MOFI",
+      "reputable": true,
+      "shows": "up to about 5 ft, bloom May-Sep, sun/part shade, dry-moist, 2-5 ft open-branched stems, nutlets, mildew in poorly aerated soils",
+      "license": "page text, not copied",
+      "published": "record modified 2026-08-05",
+      "checked": "2026-11-29",
+      "status": "read (Part Shade line re-checked with curl)"
+    },
+    {
+      "id": "mdc",
+      "name": "Missouri Department of Conservation Field Guide, Wild Bergamot",
+      "url": "https://mdc.mo.gov/discover-nature/field-guide/wild-bergamot",
+      "reputable": true,
+      "shows": "height to about 3 ft, blooms May-August, square stems, opposite gray-green leaves, flowers normally in 1 terminal cluster with bracts, clump-forming",
+      "license": "page text, not copied",
+      "published": "undated (copyright 2026)",
+      "checked": "2026-11-29",
+      "status": "read (Blooms May-August re-checked with curl)"
+    },
+    {
+      "id": "umd",
+      "name": "University of Maryland Extension, Wild Bergamot",
+      "url": "https://extension.umd.edu/resource/wild-bergamot",
+      "reputable": true,
+      "shows": "up to 4 ft, July-Aug, light shade to full sun, well-drained low-organic soil, seed heads left standing through winter",
+      "license": "page text, not copied",
+      "published": "2023-07-17",
+      "checked": "2026-11-29",
+      "status": "read (re-checked with curl)"
+    },
+    {
+      "id": "montana-state",
+      "name": "Montana State University fact sheet, Beebalm, Wild Bergamot (Native Plants for Wild Bee Conservation)",
+      "url": "https://www.montana.edu/cdelphia/documents/Monarda%20fistulosa-v1-final.pdf",
+      "reputable": true,
+      "shows": "1-3 ft, June-August, full to part sun, plants grown from seed and set out as plugs did not flower in the planting year but flowered abundantly the next two years, spread by rhizomes",
+      "license": "page text, not copied",
+      "published": "undated",
+      "checked": "2026-11-29",
+      "status": "read (saved PDF text read with pdftotext)"
+    },
+    {
+      "id": "bwsr-mn",
+      "name": "Minnesota Board of Water and Soil Resources, March 2024 Featured Plant, Wild bergamot",
+      "url": "https://bwsr.state.mn.us/sites/default/files/2024-02/featured_plant_march_2024_wild_bergamot.pdf",
+      "reputable": true,
+      "shows": "up to 5 ft, heads of 20 to 50 tubular flowers, mid-June to mid-September, leaves commonly get powdery mildew where airflow is poor, seeds need no cold stratification, can spread aggressively",
+      "license": "page text, not copied",
+      "published": "2024-03",
+      "checked": "2026-11-29",
+      "status": "read (saved PDF text read with pdftotext)"
+    },
+    {
+      "id": "chicago-bg",
+      "name": "Chicago Botanic Garden Plant Evaluation Notes 12, Monarda and Powdery Mildew Resistance (Hawke, 1998; trial 1993-1996, zone 5b)",
+      "url": "https://www.chicagobotanic.org/downloads/planteval_notes/no12_monarda.pdf",
+      "reputable": true,
+      "shows": "M. fistulosa 40-50 in tall, light purple, head 2-2.5 in, bloom mid Jul-mid Aug, mildew resistance very poor, infection 100 percent late July to early August with partial to full defoliation, bracts often tinted pink, basal shoots plentiful, centre of clump dies out after 3-4 years, cut to the ground after flowering",
+      "license": "page text, not copied",
+      "published": "1998",
+      "checked": "2026-11-29",
+      "status": "read (saved PDF text read with pdftotext, table and text)"
+    },
+    {
+      "id": "unl",
+      "name": "University of Nebraska-Lincoln Extension, 2020 The Year of Monarda",
+      "url": "https://lancaster.unl.edu/2020-year-monarda",
+      "reputable": true,
+      "shows": "Monarda emerges from the roots/rhizomes in spring; dies back to the ground in cold climates",
+      "license": "page text, not copied",
+      "published": "2021-03-08",
+      "checked": "2026-11-29",
+      "status": "read (quoted by fetch)"
+    },
+    {
+      "id": "illinois-ext",
+      "name": "University of Illinois Extension Garden Scoop, bee balm in the home landscape",
+      "url": "https://extension.illinois.edu/blogs/garden-scoop/2022-07-16-bee-balm-home-landscape",
+      "reputable": true,
+      "shows": "Monarda spread by rhizomes; powdery mildew common and lowers aesthetic value in late summer; wild bergamot thrives in bone dry full sun or mesic part shade",
+      "license": "page text, not copied",
+      "published": "2022-07-16",
+      "checked": "2026-11-29",
+      "status": "read (quoted by fetch)"
+    },
+    {
+      "id": "jvwcd",
+      "name": "Jordan Valley Water Conservancy District Conservation Garden Park, Wild Bergamot",
+      "url": "https://conservationgardenpark.jvwcd.gov/plants/1856/wild-bergamot",
+      "reputable": true,
+      "shows": "2-4 ft tall, 2-3 ft wide, Jul-Sep, full sun to part shade, dies back in winter and regrows in spring (Utah garden, not Ohio)",
+      "license": "page text, not copied",
+      "published": "undated",
+      "checked": "2026-11-29",
+      "status": "read (quoted by fetch; spot check with curl not returned)"
+    },
+    {
+      "id": "ut-tnyards",
+      "name": "University of Tennessee, Tennessee Smart Yards, Monarda fistulosa",
+      "url": "https://tnyards.utk.edu/monarda-fistulosa/",
+      "reputable": true,
+      "shows": "3-4 ft, full to part sun, spreads readily by re-seeding and can be aggressive, needs good air circulation to reduce powdery mildew",
+      "license": "page text, not copied",
+      "published": "2021-02-11",
+      "checked": "2026-11-29",
+      "status": "read (quoted by fetch)"
+    },
+    {
+      "id": "mo-ipm",
+      "name": "University of Missouri IPM, Monarda",
+      "url": "https://ipm.missouri.edu/MEG/2021/4/monarda-DT/",
+      "reputable": true,
+      "shows": "plants die back to the ground during winter; removing dead leaves advisable",
+      "license": "page text, not copied",
+      "published": "2021-04-02",
+      "checked": "2026-11-29",
+      "status": "read (quoted by fetch)"
+    },
+    {
+      "id": "il-wildflowers",
+      "name": "Illinois Wildflowers (individual-run), Wild Bergamot",
+      "url": "https://conditions.illinoiswildflowers.info/prairie/plantx/wld_bergamotx.htm",
+      "reputable": false,
+      "shows": "2-4 ft, branching frequently in the upper half, heads 1-3 in across at the top of major stems, shallow rhizomes send up multiple leafy stems in a tight cluster, lower leaves often develop powdery mildew when rainy, bloom about 1 month in mid-summer",
+      "license": "page text, not copied",
+      "published": "undated",
+      "checked": "2026-11-29",
+      "status": "read (rhizome, mildew and branching lines re-checked with curl)"
+    },
+    {
+      "id": "mn-wildflowers",
+      "name": "Minnesota Wildflowers (small nonprofit site), Wild Bergamot",
+      "url": "https://minnesotawildflowers.info/flower/wild-bergamot",
+      "reputable": false,
+      "shows": "2-4 ft, June-August, stem reddish brown square, flowers solitary at the end of branching stems from leaf axils, head turns dark brown as the seed ripens",
+      "license": "page text, not copied",
+      "published": "undated",
+      "checked": "2026-11-29",
+      "status": "read (quoted by fetch)"
+    },
+    {
+      "id": "prairie-moon",
+      "name": "Prairie Moon Nursery, Monarda fistulosa",
+      "url": "https://www.prairiemoon.com/monarda-fistulosa-wild-bergamot",
+      "reputable": false,
+      "shows": "4 ft, July-September, spacing 2-3 ft, seed needs no stratification, a Q&A says mid-June sprouts are not likely to bloom the same year, potted plants 4-9 months old on shipping",
+      "license": "page text, not copied",
+      "published": "undated",
+      "checked": "2026-11-29",
+      "status": "read (quoted by fetch)"
+    },
+    {
+      "id": "inat-api",
+      "name": "iNaturalist API, Monarda fistulosa (taxon 85320), Ohio (place 31)",
+      "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=85320&place_id=31&term_id=12&term_value_id=13&date_field=observed&interval=week_of_year",
+      "reputable": true,
+      "shows": "weekly Flowers-annotated counts",
+      "license": "observation counts",
+      "published": "retrieved 2026-11-29",
+      "observed": "all years to 2026-11-29; five complete years 2021-2025",
+      "checked": "2026-11-29",
+      "status": "read"
+    },
+    {
+      "id": "inat-photos",
+      "name": "iNaturalist photographs viewed in the browser (open-data image addresses, not downloaded)",
+      "url": "https://www.inaturalist.org/observations?taxon_id=85320&place_id=31",
+      "reputable": true,
+      "shows": "photo ids listed in research-report.md",
+      "license": "per-photo licences, not copied",
+      "published": "2018-2026 (per photo)",
+      "checked": "2026-11-29",
+      "status": "photographs seen at inaturalist-open-data.s3.amazonaws.com and static.inaturalist.org; observation pages themselves returned a Cloudflare 403 and were not bypassed"
+    },
+    {
+      "id": "owner",
+      "name": "Karen's chart row and decisions (303 AC Bed)",
+      "url": "",
+      "reputable": false,
+      "shows": "height 2-4 ft, full sun to part shade, dry to medium, lavender, blooms July to August, winter sown 29 Nov 2026",
+      "license": "owner",
+      "published": "2026-11-29",
+      "checked": "2026-11-29",
+      "status": "owner decision"
+    }
+  ],
+  "bloomData": {
+    "place": {
+      "name": "Ohio",
+      "inaturalistPlaceId": 31
+    },
+    "weeklyFloweringObservations": {
+      "21": 1,
+      "24": 1,
+      "25": 16,
+      "26": 55,
+      "27": 98,
+      "28": 127,
+      "29": 112,
+      "30": 78,
+      "31": 65,
+      "32": 33,
+      "33": 12,
+      "34": 10,
+      "35": 6,
+      "36": 7,
+      "37": 2,
+      "38": 1,
+      "39": 1,
+      "40": 1,
+      "42": 2
+    },
+    "weeklyFloweringObservationsLast5Years_2021_2025": {
+      "21": 1,
+      "24": 1,
+      "25": 10,
+      "26": 21,
+      "27": 29,
+      "28": 39,
+      "29": 32,
+      "30": 25,
+      "31": 23,
+      "32": 6,
+      "33": 2,
+      "34": 3,
+      "35": 3,
+      "36": 3
+    },
+    "note": "Retrieved 2026-11-29 from api.inaturalist.org with term_id=12 term_value_id=13. All years: weekly sum 628, API total_results 628 (agree). 2021-2025: weekly sum 198, API total 198 (agree). Percentiles of the weekly counts, all years: 10 percent by week 26, median week 29, 90 percent by week 32. Last five years: median week 28, 90 percent by week 31. Peak week 28 in both (days 190-196, about 9-15 July). Weeks with at least 10 percent of the peak: 25-32 in both sets. Week numbers are floor((day-1)/7)+1 and may be off by one against iNaturalist. Counts show when people post photographs, not how much is in bloom."
+  },
+  "checks": [
+    {
+      "id": "height-typical",
+      "label": "Mature plant height, typical garden range (ft)",
+      "type": "heightMean",
+      "tier": "gate",
+      "origin": "sourced",
+      "sources": [
+        "ncsu",
+        "jvwcd",
+        "ut-tnyards",
+        "chicago-bg",
+        "owner"
+      ],
+      "params": {
+        "range": [
+          2.0,
+          4.0
+        ]
+      }
+    },
+    {
+      "id": "height-ceiling",
+      "label": "No stem taller than the tallest source (ft)",
+      "type": "heightMax",
+      "tier": "advisory",
+      "origin": "sourced",
+      "sources": [
+        "wildflower-center",
+        "bwsr-mn"
+      ],
+      "params": {
+        "max": 5.0
+      }
+    },
+    {
+      "id": "no-bloom-plug-year",
+      "label": "Age 0 (plug) shows no heads or flowers",
+      "type": "absent",
+      "tier": "gate",
+      "origin": "sourced",
+      "sources": [
+        "montana-state",
+        "prairie-moon"
+      ],
+      "params": {
+        "age": 0,
+        "stats": [
+          "heads",
+          "flowers"
+        ]
+      }
+    },
+    {
+      "id": "bloom-median-week",
+      "label": "Median bloom week matches Ohio flowering observations (median week 28-29)",
+      "type": "bloomPercentile",
+      "tier": "gate",
+      "origin": "sourced",
+      "sources": [
+        "inat-api",
+        "umd",
+        "chicago-bg"
+      ],
+      "params": {
+        "q": 0.5,
+        "tolerance": 2,
+        "weeks": [
+          24,
+          40
+        ]
+      }
+    },
+    {
+      "id": "bloom-end-week",
+      "label": "Last week with at least 10 percent of peak open flowers (revised 29 Nov 2026 after the build: Karen sees bloom into September; Ohio tail to week 36)",
+      "type": "bloomEnd",
+      "tier": "advisory",
+      "origin": "tolerance",
+      "sources": [
+        "inat-api",
+        "chicago-bg",
+        "umd",
+        "owner",
+        "ncsu",
+        "wildflower-center",
+        "montana-state"
+      ],
+      "params": {
+        "fraction": 0.1,
+        "range": [
+          33,
+          37
+        ]
+      }
+    },
+    {
+      "id": "bloom-shape",
+      "label": "Weekly bloom curve correlates with Ohio observations",
+      "type": "bloomCorrelation",
+      "tier": "advisory",
+      "origin": "tolerance",
+      "sources": [
+        "inat-api"
+      ],
+      "params": {
+        "weeks": [
+          24,
+          40
+        ],
+        "minR": 0.75
+      }
+    },
+    {
+      "id": "mature-heads",
+      "label": "Heads per clump at age 3 (owner decision revised 29 Nov 2026 after renders: 3 to 4 heads per stem on 12 to 18 stems)",
+      "type": "ramp",
+      "tier": "advisory",
+      "origin": "owner decision",
+      "sources": [
+        "owner",
+        "inat-photos",
+        "mdc",
+        "ncsu"
+      ],
+      "params": {
+        "stat": "heads",
+        "ages": [
+          3
+        ],
+        "range": [
+          40,
+          70
+        ]
+      }
+    },
+    {
+      "id": "winter-seedheads",
+      "label": "Round brown seed heads still stand in January (photographs 26 Dec 2025, 7 Jan 2026, 9 Feb 2026; ncsu, umd)",
+      "type": "winterStanding",
+      "tier": "advisory",
+      "origin": "tolerance",
+      "sources": [
+        "inat-photos",
+        "ncsu",
+        "umd"
+      ],
+      "params": {
+        "stat": "seedHeads",
+        "day": 20,
+        "min": 4
+      }
+    },
+    {
+      "id": "winter-leaves",
+      "label": "Winter leaves or litter lie low (litter speed unknown, treated as slow)",
+      "type": "winterLeaves",
+      "tier": "advisory",
+      "origin": "tolerance",
+      "sources": [
+        "mo-ipm",
+        "jvwcd"
+      ],
+      "params": {
+        "day": 20,
+        "minCount": 10,
+        "maxHeightM": 0.25,
+        "minShare": 0.9
+      }
+    }
+  ],
+  "note": "Draft written 2026-11-29 before any build was measured. Ranges are the overlap or the typical value of the reputable sources listed in research-report.md; nothing here was fitted to a model. peakAge 3 and peakDay 195 (14 July) are proposals for the owner: Montana State saw abundant bloom in years 2 and 3 after planting and Chicago Botanic Garden saw clump centres die out after 3-4 years undivided. Stem count per clump is NOT in this file: no source gives one and photographs cannot isolate a single clump, so it is under Needs a human. The mature-heads range rests on five photographs of frames that may hold several plants. No source gives a spacing from a reputable organisation, so there is no spacing check. The owner chart (July to August) and the sourced range agree; the catalog's June start is only 5 percent of observations by week 26 (25 June). Revised 29 Nov 2026 in plan review, before any build: Karen set stems by age (age 1 is the big jump, from her own experience and forum reports, not a reputable source), heads at age 3 raised to 30-55 (owner decision), and she divides at age 4 so no dead centre is modeled. Bloom-end range changed from 31-34 to 33-37 on 29 Nov 2026 AFTER the build was measured (owner observation of bloom into September; NC State, Wildflower Center, Montana State); not blind. Heads-at-age-3 range changed from 30-55 to 40-70 on 29 Nov 2026 AFTER renders (owner decision, 3 to 4 heads per stem); not blind.",
+  "visual": "Judged by eye, not by gate: whorled two-lipped tubular head with leafy bracts (needs a new mesh), square stem and opposite serrated leaves, round brown seed head with a hollow tube ring, lower-leaf yellowing and loss in August and September, green basal shoots in spring."
+}

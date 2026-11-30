@@ -192,6 +192,26 @@ export {
   evaluateNovaeAngliaeModel,
 } from './plants/symphyotrichum/model.js';
 
+export { Monarda } from './plants/monarda/monarda.js';
+export {
+  FISTULOSA_PROFILE,
+  FISTULOSA_RENDER_ASSUMPTIONS,
+  FISTULOSA_SOURCES,
+} from './plants/monarda/fistulosa.js';
+export {
+  getFistulosaPhenology,
+  getFistulosaCareHints,
+  getFistulosaCalendar,
+  FISTULOSA_CALENDAR,
+  FISTULOSA_CALENDAR_PROVENANCE,
+  FISTULOSA_PHASE_ASSUMPTIONS,
+  FISTULOSA_SEASON_PROFILES,
+} from './plants/monarda/phenology.js';
+export {
+  createFistulosaModel,
+  evaluateFistulosaModel,
+} from './plants/monarda/model.js';
+
 export { Schizachyrium } from './plants/schizachyrium/schizachyrium.js';
 export {
   SCOPARIUM_PROFILE,
