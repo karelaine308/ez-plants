@@ -231,6 +231,25 @@ export {
   createCardinalisModel,
   evaluateCardinalisModel,
 } from './plants/lobelia/model.js';
+export { Lateriflorum } from './plants/lateriflorum/lateriflorum.js';
+export {
+  CALICO_PROFILE,
+  CALICO_RENDER_ASSUMPTIONS,
+  CALICO_SOURCES,
+} from './plants/lateriflorum/calico.js';
+export {
+  getCalicoPhenology,
+  getCalicoCareHints,
+  getCalicoCalendar,
+  CALICO_CALENDAR,
+  CALICO_CALENDAR_PROVENANCE,
+  CALICO_PHASE_ASSUMPTIONS,
+  CALICO_SEASON_PROFILES,
+} from './plants/lateriflorum/phenology.js';
+export {
+  createLateriflorumModel,
+  evaluateLateriflorumModel,
+} from './plants/lateriflorum/model.js';
 
 export { Schizachyrium } from './plants/schizachyrium/schizachyrium.js';
 export {

@@ -87,7 +87,9 @@ export function readPlantStateFromUrl() {
     phenologyProfile: profileOptions.includes(requestedProfile)
       ? requestedProfile
       : profileOptions[0],
-    view: REVIEW_VIEWS.some(([value]) => value === requestedView)
+    view: [...REVIEW_VIEWS, ...(descriptor.focusViews ?? [])].some(
+      ([value]) => value === requestedView,
+    )
       ? requestedView
       : 'three-quarter',
     ui: params.get('ui') !== '0',
@@ -290,7 +292,7 @@ export function setupPlantUI({
         <section class="bc-section" aria-labelledby="bc-view-heading">
           <div class="bc-section-heading"><h2 id="bc-view-heading">Review camera</h2><span>orbit remains free</span></div>
           <div class="bc-view-row">
-            ${REVIEW_VIEWS.map(
+            ${[...REVIEW_VIEWS, ...(descriptor.focusViews ?? [])].map(
               ([value, label]) =>
                 `<button type="button" data-view="${value}">${label}</button>`,
             ).join('')}

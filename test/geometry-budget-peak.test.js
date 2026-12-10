@@ -194,6 +194,20 @@ const PEAKS = Object.freeze({
     triangles: [22235, 8837, 4470],
     draws: [3, 3, 3],
   },
+  // Calico aster, full clump with litter. Swept over ages 3, 5 and 8, every tenth
+  // day from 60 to 345 on the budget seed and every fifteenth on four more, and
+  // again at age 5 on four more seeds: worst on day 270 at age 5 on the budget seed, with the bloom cards at full strength (seed heads on
+  // every spray, the dead leaves and the first litter down: heads, then stems,
+  // then leaves). The worst other seed there (seed-6, a five-stem clump of 1,002
+  // heads) reaches 21,282 / 7,095 / 4,457 (seed-2, day 275) across all twelve test seeds (about 55 to 60 sprays, 1,300 to 1,600 heads, bloom cards in full bloom around day 270 to 275), still inside rule 9. The band-0 head is 9 triangles (a flat two-triangle disc, one puff card), band 1 draws a stable four in five heads and band 2 one in two, each wider; the bloom cards (two per spray segment, four segments per spray, riding in the leaf mesh) cost 2 triangles each. Three draws at
+  // every band for the reason the sibling file gives.
+  lateriflorum: {
+    age: 5,
+    day: 270,
+    triangles: [20090, 6806, 4259],
+    draws: [3, 3, 3],
+  },
+
   // Swept over ages 3, 5 and 8, every fifth day from 60 to 345 on the budget
   // seed, and every tenth day on four more: worst on day 255 at age 5, with the
   // seed heads out on a full clump (the heads are the larger cost, then the

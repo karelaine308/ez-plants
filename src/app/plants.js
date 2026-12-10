@@ -2,6 +2,8 @@ import {
   Blackcurrant,
   CARDINALIS_PROFILE,
   CARDINALIS_SOURCES,
+  CALICO_PROFILE,
+  CALICO_SOURCES,
   Cherrylaurel,
   Echinacea,
   Eutrochium,
@@ -11,6 +13,7 @@ import {
   HIDCOTE_PROFILE,
   HIDCOTE_SOURCES,
   Hydrangea,
+  Lateriflorum,
   Lavender,
   Lobelia,
   LIMELIGHT_PROFILE,
@@ -829,6 +832,82 @@ export const PLANTS = Object.freeze({
     },
   }),
 
+  'symphyotrichum-lateriflorum': Object.freeze({
+    id: 'symphyotrichum-lateriflorum',
+    label: 'Calico aster',
+    labelPl: 'Aster rozłogowy',
+    cultivar: 'Species',
+    species: CALICO_PROFILE.species,
+    kicker: 'Garden digital twin · Sproutline 05',
+    profile: CALICO_PROFILE,
+    sources: CALICO_SOURCES,
+    defaults: Object.freeze({ age: 5, day: 270 }),
+    maxYears: 20,
+    size: Object.freeze({
+      heightM: CALICO_PROFILE.architecture.matureHeightM,
+      radiusM: CALICO_PROFILE.architecture.matureRadiusM,
+    }),
+    bedRadiusM: 0.45,
+    // Close views that aim at one spray and one head, found by the plant itself.
+    focusViews: Object.freeze([
+      ['spray', 'Spray'],
+      ['head', 'Head'],
+      ['head-top', 'Head top'],
+      ['head-side', 'Head side'],
+    ]),
+    profileControl: Object.freeze({
+      key: 'seasonProfile',
+      label: 'Season timing',
+      options: Object.freeze([
+        ['typical', 'Typical'],
+        ['early', 'Early'],
+        ['late', 'Late'],
+      ]),
+    }),
+    seasons: Object.freeze([
+      { label: 'Winter stand', day: 25 },
+      { label: 'Emerging', day: 125 },
+      { label: 'Leafy stems', day: 190 },
+      { label: 'Buds', day: 232 },
+      { label: 'Opening', day: 250 },
+      { label: 'Peak bloom', day: 270 },
+      { label: 'Fading', day: 298 },
+      { label: 'Seed heads', day: 320 },
+      { label: 'Winter', day: 345 },
+    ]),
+    stats: Object.freeze([
+      { key: 'visibleStems', label: 'Stems' },
+      { key: 'visibleLeaves', label: 'Leaves' },
+      { key: 'visibleFlowers', label: 'Open heads' },
+      { key: 'visibleFlowerBuds', label: 'Buds' },
+      { key: 'visibleFadedHeads', label: 'Fading heads' },
+      { key: 'visibleSeedHeads', label: 'Seed heads' },
+    ]),
+    yieldLine: Object.freeze({
+      label: 'Modelled height × spread',
+      key: 'dimensions',
+      unit: 'm',
+      format: (value) =>
+        value
+          ? `${value.heightM.toFixed(2)} × ${value.spreadM.toFixed(2)} m`
+          : '—',
+      note: 'Each head is one instance: about 0.43 in across, a green cup, 11 narrow white rays and a disc running cream, pink, magenta.',
+    }),
+    actions: Object.freeze([]),
+    modelNote:
+      '<strong>One-sided sprays on arching branches.</strong> Slender brittle stems arch out from a small crown; small white heads sit only on the upper side of wiry branches that leave nearly horizontal low down and rise with drooping tips higher up. The disc of each head turns from cream through pink to magenta as it ages. Winter: brittle stems stand with dried heads and tiny dead leaves. Head build only: litter and the winter work are still to come.',
+    create(state) {
+      return new Lateriflorum({
+        seed: state.seed ?? 1790,
+        leafWind: state.leafWind,
+        maxYears: 20,
+        ageYears: state.age,
+        dayOfYear: state.day,
+        seasonProfile: state.phenologyProfile,
+      });
+    },
+  }),
+
   'monarda-fistulosa': Object.freeze({
     id: 'monarda-fistulosa',
     label: 'Wild bergamot',
@@ -1182,6 +1261,11 @@ export function getPlantDescriptor(id) {
 
 export function plantReviewViews(descriptor) {
   return reviewViews(descriptor.size);
+}
+
+/** Names of the close views a plant aims by itself (`plant.reviewFocus(name)`), if it offers any. */
+export function plantFocusViews(descriptor) {
+  return descriptor.focusViews ?? [];
 }
 
 export const PLANT_IDS = Object.freeze(Object.keys(PLANTS));
