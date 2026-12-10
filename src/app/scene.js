@@ -136,10 +136,11 @@ export async function createScene(renderer, descriptor, initialState) {
   // the way in silently threw all of that away.
   scene.add(plant);
 
+  const NEAR_PLANE = 0.02;
   const camera = new THREE.PerspectiveCamera(
     42,
     window.innerWidth / window.innerHeight,
-    0.02,
+    NEAR_PLANE,
     Math.max(30, heightM * 20),
   );
 
@@ -226,7 +227,35 @@ export async function createScene(renderer, descriptor, initialState) {
 
   let currentView = 'three-quarter';
   let currentPortrait = camera.aspect < 1;
+  const focusViewNames = new Set((descriptor.focusViews ?? []).map(([name]) => name));
+  function setFocusView(name) {
+    // A plant may offer close views aimed by the plant itself (one spray, one
+    // head). Exact pose, no aspect fit: the point is to be close.
+    const focus = plant.reviewFocus?.(name);
+    if (!focus) return false;
+    currentView = name;
+    currentPortrait = camera.aspect < 1;
+    camera.up.set(0, 1, 0);
+    target.fromArray(focus.target);
+    offset.fromArray(focus.offset).normalize().multiplyScalar(focus.distance);
+    camera.position.copy(target).add(offset);
+    controls.target.copy(target);
+    controls.minDistance = focus.distance * 0.25;
+    controls.maxDistance = Math.max(heightM * 6, focus.distance * 4);
+    camera.near = focus.near ?? 0.003;
+    camera.updateProjectionMatrix();
+    camera.clearViewOffset();
+    camera.lookAt(controls.target);
+    controls.update();
+    return true;
+  }
+
   function setReviewView(requestedView = 'three-quarter') {
+    if (focusViewNames.has(requestedView) && setFocusView(requestedView)) return requestedView;
+    if (camera.near !== NEAR_PLANE) {
+      camera.near = NEAR_PLANE;
+      camera.updateProjectionMatrix();
+    }
     const view = views[requestedView] ? requestedView : 'three-quarter';
     const pose = views[view];
     const dimensions = liveDimensions();

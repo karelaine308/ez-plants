@@ -176,6 +176,13 @@ const RECORDED = Object.freeze({
   // dropped at band 2. Every band is within about 300 to 800 of its ceiling.
   symphyotrichum: { triangles: [22223, 8837, 4470], draws: [3, 3, 3] },
 
+  // Calico aster, Phase 2a build: about 1,400 heads on five stems at age 5, each a
+  // 9-triangle head (cup, a ray-plate quad with 14, 17 or 20 rays as a texture, a two-triangle flat disc
+  // cone, one puff card), then 3 and 3 (a stable four in five and three in five of the heads drawn, wider). Three draws at every band for the reason
+  // the sibling herbaceous plants give. Recorded from the head build; the clump,
+  // litter and winter work that follows may move it.
+  lateriflorum: { triangles: [18680, 5502, 3609], draws: [3, 3, 3] },
+
   // A light plant, about a third of the allowance at band 0: a clump of up to
   // 20 square stems with opposite leaf pairs, and about 62 heads at 146
   // triangles each (a calyx, 22 crossed tube cards, a 64-triangle seed ball with

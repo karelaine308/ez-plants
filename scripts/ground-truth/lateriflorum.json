@@ -1,0 +1,898 @@
+{
+  "class": "Lateriflorum",
+  "plant": "lateriflorum",
+  "species": "Symphyotrichum lateriflorum",
+  "peakAge": 3,
+  "peakDay": 270,
+  "stats": {
+    "heads": "visibleHeads",
+    "flowers": "visibleFlowers",
+    "stems": "visibleStems",
+    "seedHeads": "visibleSeedHeads",
+    "height": "dimensions.heightM",
+    "spread": "dimensions.spreadM"
+  },
+  "note": "Draft written 2026-11-30 by the research agent. All numbers were written from sources BEFORE any build exists. peakAge 3 is a tolerance (RHS time to maturity 2-5 years; the plant is a plug, probably a year ahead of seed). peakDay 270 (27 Sep) is the centre of the Ohio median week 39 (24-30 Sep) and close to Mt Cuba peak bloom dates 18 and 30 Sep; heads open over weeks, so 'at least 9 in 10 heads open' may never hold at once (see report). Head size, ray count and canopy width have NO existing gate type and need code before they count. No stems-per-plant or heads-per-plant check was written: no source or countable photograph gives one. Owner chart height (1-3 ft) and the sourced range (2-4 ft) are kept as two checks. Stats left empty for the orchestrator. UPDATE 1 Dec 2026: owner decisions recorded in ownerDecisions; FNA and CBG read from the owner's PDFs; head rays now 8-15 (FNA); spacing, leaf-base and branch-layout checks added (new types, need gate code); no whole-clump proportions could be measured (no scale and base visible in any frame), so no shape check was added. UPDATE 5 Dec 2026: three seller/garden pages read and photographs viewed; one whole-plant frame with base and ground exists (UW 'Prince', a cultivar), giving width about 1.4-1.5 x height and head zone 85-90 percent; proportions otherwise remain assumptions (see assumptions); no new gate checks added. Spacing (1 ft, nursery number with no reputable source), leaf base (sessile or tapering) and branch layout (secund, arching) are judged by eye against photographs, not by the gate: they rest on nursery numbers and photographs, and the gate has no way to measure them. They are kept in byEyeChecks. Ray count 8-15 (Flora of North America) fails by design: the owner chose 14, 17 and 20 from her photograph.",
+  "sources": [
+    {
+      "id": "ncsu",
+      "name": "NC State Extension Plant Toolbox, Symphyotrichum lateriflorum",
+      "url": "https://plants.ces.ncsu.edu/plants/symphyotrichum-lateriflorum/",
+      "reputable": true,
+      "shows": "height 2-4 ft, width 1-2 ft; clumping, erect, spreading; growth rate medium; full sun to part shade; moist well-drained; zones 4a-8b; white rays, cream disc; leaves narrowly lanceolate, entire, 3-6 x 1-3 in, linear near heads; stems light green to reddish brown with lines of fine white hairs; seed display Oct-Nov",
+      "license": "look-only",
+      "published": "undated",
+      "checked": "2026-11-30",
+      "status": "ok (READ via fetch tool; height, width, zones, leaf and stem lines re-checked with curl)"
+    },
+    {
+      "id": "ncsu-old",
+      "name": "NC State Extension Plant Toolbox, Aster lateriflorus (white woodland aster page)",
+      "url": "https://plants.ces.ncsu.edu/plants/aster-lateriflorus/common-name/white-woodland-aster/",
+      "reputable": true,
+      "shows": "height 2-4 ft; leaf alternate 4 in x 1/2 in; disc darkens reddish-purple after pollination; pinch in late spring for a shorter bushier plant; maintenance low",
+      "license": "look-only",
+      "published": "undated",
+      "checked": "2026-11-30",
+      "status": "ok (READ via fetch tool)"
+    },
+    {
+      "id": "lbj",
+      "name": "Lady Bird Johnson Wildflower Center, Symphyotrichum lateriflorum",
+      "url": "https://www.wildflower.org/plants/result.php?id_plant=SYLA4",
+      "reputable": true,
+      "shows": "up to about 5 ft; white/purple; Aug-Oct; sun; straggly divergent branches; heads white or pale purple rays, yellow or purple discs",
+      "license": "look-only",
+      "published": "record modified shown as 0000-00-00 (placeholder)",
+      "checked": "2026-11-30",
+      "status": "ok (READ via fetch tool)"
+    },
+    {
+      "id": "rhs",
+      "name": "Royal Horticultural Society, Symphyotrichum lateriflorum",
+      "url": "https://www.rhs.org.uk/Plants/340622/wd/Details",
+      "reputable": true,
+      "shows": "height 1-1.5 m, spread 0.1-0.5 m, time to maturity 2-5 years; full sun to part shade; moist but well-drained; H7; late summer to mid autumn; clump-forming, bushy",
+      "license": "look-only",
+      "published": "undated (copyright 2026)",
+      "checked": "2026-11-30",
+      "status": "ok (READ via fetch tool; height, spread, maturity re-checked with curl). UK garden source"
+    },
+    {
+      "id": "bwsr",
+      "name": "Minnesota Board of Water and Soil Resources, Featured Plant Nov 2019: Calico aster",
+      "url": "https://bwsr.state.mn.us/sites/default/files/2019-10/Featured%20Plant%20November%202019%20Calico%20Aster%20II.pdf",
+      "reputable": true,
+      "shows": "up to 3 ft; heads 1/3 to 1/2 in, 8-16 rays, white or pale purple; disk flowers yellow to rose-purple, turn purple only after opening; flowers on one side of branches; leaves up to 6 in x 1.5 in with hairy midribs; stems green or red, usually hairy; bees, wasps, flies",
+      "license": "look-only",
+      "published": "November 2019",
+      "checked": "2026-11-30",
+      "status": "ok (READ via pdftotext of the fetch tool's saved copy)"
+    },
+    {
+      "id": "cbg36",
+      "name": "Chicago Botanic Garden, Plant Evaluation Notes 36: A Comparative Study of Cultivated Asters (Hawke 2013)",
+      "url": "https://ChicagoBotanic.org/downloads/planteval_notes/no36_asters.pdf",
+      "reputable": true,
+      "shows": "6-year trial, 5 plants per taxon: S. lateriflorum species white, flower 3/8 in, late Aug-mid Oct, 39 in tall x 60 in wide, 5-star; 'Lady in Black' 34 x 50 in; var. horizontale 29 x 30 in (3-star); wiry stems end in horizontally arched branches, small white sprays cover the upper sides; disks change from yellow to purplish pink; rabbits browsed all calico asters periodically; rabbit browsing caused irregular stem heights, reduced flowers, delayed bloom; new leaves bronzed",
+      "license": "look-only",
+      "published": "2013 (Issue 36)",
+      "checked": "2026-11-30",
+      "status": "ok (READ via pdftotext of the fetch tool's saved copy)"
+    },
+    {
+      "id": "cbg-lib",
+      "name": "Chicago Botanic Garden plant finder, S. lateriflorum 'Lady in Black'",
+      "url": "https://www.chicagobotanic.org/plant-information/plant-finder/symphyotrichum-lateriflorum-lady-black-lady-black-side-flowering",
+      "reputable": true,
+      "shows": "cultivar: 3 ft tall and wide, Sep-Oct, full sun, zones 5-7, pinch spring to early July",
+      "license": "look-only",
+      "published": "archived copy captured before Feb 2022",
+      "checked": "2026-11-30",
+      "status": "ok (READ). Cultivar, not species"
+    },
+    {
+      "id": "cbg-native",
+      "name": "Chicago Botanic Garden, Native asters shine in the garden",
+      "url": "https://www.chicagobotanic.org/plant-information/smart-gardener/native-asters-shine-garden",
+      "reputable": true,
+      "shows": "up to 4 ft; pale pink to lavender flowers with deep pink centres; rabbits really got to it",
+      "license": "look-only",
+      "published": "undated",
+      "checked": "2026-11-30",
+      "status": "ok (READ)"
+    },
+    {
+      "id": "mtcuba",
+      "name": "Mt. Cuba Center, Asters for the Mid-Atlantic Region research report 2006",
+      "url": "https://issuu.com/mtcubacenter/docs/mt_cuba_report-asters_for_mid-atlan",
+      "reputable": true,
+      "shows": "'Lady in Black' 45 x 55 in, 1/2 in heads, peak 30 Sep, mid Sep-mid Oct; 'Lovely' 30 x 52 in, 1/2 in, peak 18 Sep, early-late Sep; Lovely: stiff very twiggy 2.5-3 ft stems, tiny toothed dark green leaves, billowy dwarf-conifer habit, drought tolerant, opens in the middle with age",
+      "license": "look-only",
+      "published": "2006",
+      "checked": "2026-11-30",
+      "status": "READ from the PDF the owner supplied (/Users/kmonty/Code/Sproutline/review/new-england-aster/); the issuu address itself is a known dead link in the registry and was not opened"
+    },
+    {
+      "id": "louisville",
+      "name": "Louisville and Jefferson County MSD (government), Calico Aster",
+      "url": "https://louisvillemsd.org/node/28609",
+      "reputable": true,
+      "shows": "1-3 ft; Sept-Oct; full sun to part shade; wetland status wet; tendency to spread high; dead material to be cut back in late winter",
+      "license": "look-only",
+      "published": "undated",
+      "checked": "2026-11-30",
+      "status": "ok (READ via fetch tool)"
+    },
+    {
+      "id": "waterloo",
+      "name": "University of Waterloo Astereae Lab, Symphyotrichum lateriflorum",
+      "url": "https://uwaterloo.ca/astereae-lab/research/asters/symphyotrichum/symphyotrichum-subsect-dumosi/symphyotrichum-lateriflorum",
+      "reputable": true,
+      "shows": "older heads purplish-red disc florets mixed with younger whitish; several varieties proposed (lateriflorum, angustifolium, hirsuticaule, spatelliforme, flagellaris, indutus), comprehensive study needed; range eastern North America Nova Scotia to Manitoba, south to Florida and Texas",
+      "license": "look-only",
+      "published": "last revised 14 May 2025",
+      "checked": "2026-11-30",
+      "status": "ok (READ via fetch tool)"
+    },
+    {
+      "id": "iowa",
+      "name": "Iowa State University Understory, Symphyotrichum lateriflorum",
+      "url": "https://understory.nrem.iastate.edu/species/symphyotrichum-lateriflorum",
+      "reputable": true,
+      "shows": "bloom Aug-Sep; colonial, spreading from elongate rhizomes and numerous stolons (cites Fernald 1950); achenes persist on plant several weeks from early October; pappus expands; self-sows",
+      "license": "look-only",
+      "published": "undated",
+      "checked": "2026-11-30",
+      "status": "ok (READ via fetch tool)"
+    },
+    {
+      "id": "usda",
+      "name": "USDA PLANTS profile API, SYLA4",
+      "url": "https://plantsservices.sc.egov.usda.gov/api/PlantProfile?symbol=SYLA4",
+      "reputable": true,
+      "shows": "perennial forb/herb; native status N for CAN and L48 (no state-level status in the profile record I read)",
+      "license": "look-only",
+      "published": "retrieved 2026-11-30",
+      "checked": "2026-11-30",
+      "status": "ok (READ with curl, JSON)"
+    },
+    {
+      "id": "ilww",
+      "name": "Illinois Wildflowers, Calico Aster",
+      "url": "https://illinoiswildflowers.info/savanna/plants/calico_aster.htm",
+      "reputable": false,
+      "shows": "1-3 ft; head about 1/3 in (8 mm), 8-12 rays, disc pale yellow turning brown or reddish purple; leaves up to 4 in, toothed near tips; stems with lines of white hairs; fibrous and rhizomatous, small caudex; browsed by deer and cottontail",
+      "license": "look-only",
+      "published": "undated",
+      "checked": "2026-11-30",
+      "status": "ok (READ via fetch tool; 1/3 in, 8-12 rays, lines of white hairs, 1-3 ft re-checked with curl). Individual-run site"
+    },
+    {
+      "id": "mnww",
+      "name": "Minnesota Wildflowers, Calico Aster",
+      "url": "https://minnesotawildflowers.info/flower/calico-aster",
+      "reputable": false,
+      "shows": "1-4 ft; Aug-Oct; head about 1/2 in, 9-16 rays; disk creamy white to pale yellow quickly turning purplish; branches widely spreading with flowers on one side; basal leaves spatula-shaped to nearly round on winged stalks, upper leaves stalkless; stems soft white hairs, green turning red",
+      "license": "look-only",
+      "published": "copyright 2006-2026, undated",
+      "checked": "2026-11-30",
+      "status": "ok (READ via fetch tool; height, rays, disk line re-checked with curl). Small nonprofit site"
+    },
+    {
+      "id": "pnursery",
+      "name": "Prairie Nursery, Calico Aster",
+      "url": "https://www.prairienursery.com/calico-aster-aster-lateriflorus.html",
+      "reputable": false,
+      "shows": "2-3 ft; spacing 1 ft; Sep-Oct; partial sun to shade; dry to medium moisture; zones 4-9; fibrous roots, does not spread by root; self-seeds easily; update 1 Dec: page also says 'typically around 3' high', branches grow out horizontally from the main stalk; photo 31342-03-f viewed (whole plant in flower)",
+      "license": "look-only",
+      "published": "undated",
+      "checked": "2026-11-30",
+      "status": "ok (READ; spacing and root line re-checked with curl). Nursery"
+    },
+    {
+      "id": "presto",
+      "name": "Prairie Restoration Inc., Calico Aster",
+      "url": "https://www.prairieresto.com/plant/symphyotrichum-lateriflorum/",
+      "reputable": false,
+      "shows": "36 in max height, suggested spacing 30 in, Aug-Oct, full sun to shade, dry to wet",
+      "license": "look-only",
+      "published": "undated",
+      "checked": "2026-11-30",
+      "status": "ok (READ via fetch tool). Nursery"
+    },
+    {
+      "id": "ernst",
+      "name": "Ernst Seeds, Calico Aster",
+      "url": "https://www.ernstseed.com/product/calico-aster/",
+      "reputable": false,
+      "shows": "typically 4.1 ft; erect clump-forming; dry open places; seed dormancy, 3 months cold-moist stratification",
+      "license": "look-only",
+      "published": "undated",
+      "checked": "2026-11-30",
+      "status": "ok (READ via fetch tool). Seed nursery"
+    },
+    {
+      "id": "wiki",
+      "name": "Wikipedia, Symphyotrichum lateriflorum",
+      "url": "https://en.wikipedia.org/wiki/Symphyotrichum_lateriflorum",
+      "reputable": false,
+      "shows": "1-5 stems from root base; head about 13 mm, 7-15 rays, 8-16 discs; var. horizontale tall with long straggling horizontal branches; var. angustifolium narrow leaves; var. hirsuticaule very hairy stems and midrib (Maritime Canada); var. tenuipes slender zigzag stems",
+      "license": "look-only",
+      "published": "undated",
+      "checked": "2026-11-30",
+      "status": "ok (READ via fetch tool; first 100,000 characters only). Not reputable; copies Flora of North America wording, which I could not open"
+    },
+    {
+      "id": "inat-hist",
+      "name": "iNaturalist API: weekly histogram of annotated flowering, taxon 122249, Ohio (place 31)",
+      "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=122249&place_id=31&term_id=12&term_value_id=13&date_field=observed&interval=week_of_year",
+      "reputable": true,
+      "shows": "all years total 141, 2021-2025 total 81; median week 39 in both",
+      "license": "look-only",
+      "published": "observed: all years to 2026-11-30; second series 2021-2025",
+      "checked": "2026-11-30",
+      "status": "ok (READ; weekly sums equal the API totals 141 and 81)"
+    },
+    {
+      "id": "inat-photos",
+      "name": "iNaturalist photographs viewed in the browser pane (never downloaded)",
+      "url": "https://api.inaturalist.org/v1/observations?taxon_id=122249&place_id=31",
+      "reputable": true,
+      "shows": "see research-report.md, Photo coverage",
+      "license": "look-only",
+      "published": "2018-2026",
+      "checked": "2026-11-30",
+      "status": "ok; observation pages (www.inaturalist.org) not opened, photographs opened from the image hosts only; most winter and spring observations are needs-ID or casual grade"
+    },
+    {
+      "id": "owner",
+      "name": "Karen's chart row and decisions",
+      "url": "n/a",
+      "reputable": false,
+      "shows": "bed 303 AC Bed: 1-3 ft; full sun to part shade; medium moisture (tolerates dry and moist); Sept-Oct; white with pink-purple centres; cages it until knee-high",
+      "license": "look-only",
+      "published": "chart as given 2026-11-30",
+      "checked": "2026-11-30",
+      "status": "owner decision"
+    },
+    {
+      "id": "fna-blocked",
+      "name": "Flora of North America, Symphyotrichum lateriflorum",
+      "url": "https://floranorthamerica.org/Symphyotrichum_lateriflorum",
+      "reputable": true,
+      "shows": "NOT VIEWED: Cloudflare bot challenge (403) in the browser pane; efloras.org returned 403 to the fetch tool",
+      "license": "look-only",
+      "published": "n/a",
+      "checked": "2026-11-30",
+      "status": "blocked (site-block); not bypassed"
+    },
+    {
+      "id": "fna",
+      "name": "Flora of North America vol. 20 treatment of Symphyotrichum lateriflorum (owner-supplied PDF, read with pdftotext)",
+      "url": "https://floranorthamerica.org/Symphyotrichum_lateriflorum",
+      "reputable": true,
+      "shows": "stems 1-5+, ascending to erect, slender, brittle; cespitose, short woody caudices or short rhizomes; proximal cauline leaves sessile or subpetiolate, 30-150 x 10-35 mm, bases attenuate to cuneate; distal sessile; arrays pyramidal paniculiform, branches divaricate to long-arching, wiry, secund; involucre 4-6 mm; rays 8-15(-23) white, 3-5 mm; disc cream to light yellow turning pink or reddish purple, lobes strongly reflexed; flowering Aug-Oct; range includes Ohio; varieties named, no traits given",
+      "license": "look-only",
+      "published": "FNA vol. 20 (2006); owner's printout dated 1 Dec 2026",
+      "checked": "2026-12-01",
+      "status": "READ from owner-supplied PDF /Users/kmonty/Code/Sproutline/review/calico-aster/Symphyotrichum lateriflorum - calico aster.pdf; the site itself is blocked to the agent (Cloudflare), not bypassed"
+    },
+    {
+      "id": "cbg36-owner",
+      "name": "Chicago Botanic Garden Plant Evaluation Notes 36 (owner-supplied PDF, same document as cbg36)",
+      "url": "https://ChicagoBotanic.org/downloads/planteval_notes/no36_asters.pdf",
+      "reputable": true,
+      "shows": "full sentence: 'Wiry stems terminate in horizontally arched branches that give the plant its graceful habit. Sprays of small white blossoms cover the upper sides of the horizontal branches in late August to mid-September. New leaves emerge bronze but fade quickly to dark green.'; plots had about ten hours of full sun; table measurements taken before flopping; staking needs higher in partial shade or exposed windy sites (asters in general)",
+      "license": "look-only",
+      "published": "2013 (Issue 36)",
+      "checked": "2026-12-01",
+      "status": "READ from owner-supplied PDF /Users/kmonty/Code/Sproutline/review/calico-aster/Comparative study of asters - chicago botanical garden.pdf"
+    },
+    {
+      "id": "eloise",
+      "name": "Friends of the Wildflower Garden, Eloise Butler Wildflower Garden (Minneapolis), Calico Aster",
+      "url": "https://friendsofeloisebutler.org/pages/plants/calicoaster.html",
+      "reputable": false,
+      "shows": "mid-stem and upper leaves mostly stalkless, lower basal leaves stalked; heads about 1/3 in, 8-15 rays, 8-16 discs; pyramidal open panicle of long side branches, flowers on upper sides; grows best with partial sun, full sun usually stresses it unless continuous moisture; branching at the top of the stem; about 250,000 cypselae per ounce, germinates without cold stratification; whole-plant photographs viewed",
+      "license": "look-only",
+      "published": "copyright 2015",
+      "checked": "2026-12-01",
+      "status": "ok (READ in the browser pane). Public-garden friends group; treated as supporting, not reputable"
+    },
+    {
+      "id": "clifton",
+      "name": "Clifton Institute, Calico Aster species sheet",
+      "url": "https://cliftoninstitute.org/wp-content/uploads/2024/01/Calico-Aster-Symphyotrichum-lateriflorum.pdf",
+      "reputable": false,
+      "shows": "cauline leaves 1.8-15 x 0.3-3 cm tapering from middle to tip and base; height 1-4 ft",
+      "license": "look-only",
+      "published": "file created 2 Jan 2024",
+      "checked": "2026-12-01",
+      "status": "ok (READ via fetch tool)"
+    },
+    {
+      "id": "usgs",
+      "name": "USGS PlantID, Symphyotrichum lateriflorum",
+      "url": "https://warcapps.usgs.gov/PlantID/Species/Details/312",
+      "reputable": true,
+      "shows": "leaf attachment sessile (search snippet)",
+      "license": "look-only",
+      "published": "undated",
+      "checked": "2026-12-01",
+      "status": "SNIPPET only; 403 to the fetch tool"
+    },
+    {
+      "id": "myhomepark",
+      "name": "MyHomePark (Chagrin Falls OH), Calico Aster",
+      "url": "https://www.myhomepark.com/plants/native-plant-full-trays/products/calico-aster",
+      "reputable": false,
+      "shows": "24-36 in tall, 12 in wide, part shade to full sun, dry to medium, Sept-Oct, loose branching modest spread",
+      "license": "look-only",
+      "published": "undated",
+      "checked": "2026-12-01",
+      "status": "ok (READ via fetch tool). Ohio nursery"
+    },
+    {
+      "id": "newmoon",
+      "name": "New Moon Nursery (Woodstown NJ), Aster lateriflorus",
+      "url": "https://newmoonnursery.com/plant/Aster-lateriflorus",
+      "reputable": false,
+      "shows": "1-4 ft, 3 ft spread, spacing 2-4 ft, full sun to part shade, moist to dry, Sept-Oct; shrubby, upright rhizomatous, occasional side branches; leaves up to 4 x 1/2 in",
+      "license": "look-only",
+      "published": "copyright 2024",
+      "checked": "2026-12-01",
+      "status": "ok (READ via fetch tool)"
+    },
+    {
+      "id": "natlands",
+      "name": "Natural Lands (Pennsylvania nonprofit), Stoneleigh, Calico Aster",
+      "url": "https://www.natlands.org/stoneleigh/plants/calico-aster",
+      "reputable": false,
+      "shows": "2-3 ft tall, 2-3 ft spread, full sun to part shade, moist to average; bushy habit",
+      "license": "look-only",
+      "published": "copyright 2026",
+      "checked": "2026-12-01",
+      "status": "ok (READ via fetch tool)"
+    },
+    {
+      "id": "scioto",
+      "name": "Scioto Gardens Nursery (Delaware OH) availability list 23 Oct 2026",
+      "url": "https://sciotogardens.com/wp-content/uploads/2026/10/retail-10-23-26.pdf",
+      "reputable": false,
+      "shows": "no calico aster listed (six other asters)",
+      "license": "look-only",
+      "published": "2026-10-23",
+      "checked": "2026-12-01",
+      "status": "ok (READ with pdftotext of the fetch tool's saved copy)"
+    },
+    {
+      "id": "nih",
+      "name": "Natives in Harmony (Marengo OH) species list",
+      "url": "https://www.nativesinharmony.com/species-list",
+      "reputable": false,
+      "shows": "no calico aster listed (six other Aster entries)",
+      "license": "look-only",
+      "published": "undated",
+      "checked": "2026-12-01",
+      "status": "ok (READ via fetch tool)"
+    },
+    {
+      "id": "lfw",
+      "name": "Leaves for Wildlife (Sunbury OH), Aster, Calico",
+      "url": "https://www.leavesforwildlife.com/product-page/aster-calico-symphyotrichum-lateriflorum",
+      "reputable": false,
+      "shows": "2-3 ft tall and wide; part or full shade, moist in full sun; clumps and colonies by seed and roots; panicles up to 10 x 6 in; 7-20 rays; Sept-Nov; leaves 4 in lance-shaped; fall colour bronze tones; lower leaves usually fall at flowering, leggy stems; pinch in early summer; first photo viewed (close-up, no scale)",
+      "license": "look-only",
+      "published": "undated",
+      "checked": "2026-12-05",
+      "status": "ok (READ in the browser pane). Central Ohio nursery; out of stock on 5 Dec"
+    },
+    {
+      "id": "hvs",
+      "name": "Hudson Valley Seed Company (Accord NY), Calico Aster PollinateHV local ecotype",
+      "url": "https://hudsonvalleyseed.com/products/calico-aster-pollinatehv-local-ecotype",
+      "reputable": false,
+      "shows": "1-3 ft; strongly branched, slightly spikey; fairly shady conditions, woodland-edge understory; well-draining soil; nine photographs viewed (one with a hand, none with base and ground)",
+      "license": "look-only",
+      "published": "undated",
+      "checked": "2026-12-05",
+      "status": "ok (READ in the browser pane). Seed company"
+    },
+    {
+      "id": "uwbg",
+      "name": "UW Botanic Gardens (Seattle), October 2010 Plant Profile, 'Prince' (cultivar)",
+      "url": "https://botanicgardens.uw.edu/about/blog/2010/10/11/october-2010-plant-profile-symphyotrichum-aster-laterifloru-prince/",
+      "reputable": true,
+      "shows": "CULTIVAR 'Prince', second reference only: 1.5 ft x 2 ft, full sun, late Sept to hard frost; moved from shade to full sun it grew vigorously; habit photograph shows a dome with base, ground and neighbours",
+      "license": "look-only",
+      "published": "2010-10-11",
+      "checked": "2026-12-05",
+      "status": "ok (READ in the browser pane)"
+    },
+    {
+      "id": "mnww-young",
+      "name": "Minnesota Wildflowers, calico aster gallery (12 photos, K. Chayka and P. Dziuk)",
+      "url": "https://www.minnesotawildflowers.info/flower/calico-aster#lboxg-10",
+      "reputable": false,
+      "tier": "second (individual-run)",
+      "checked": "2026-12-06",
+      "finding": "No seedling, first-year or young-plant photo or caption. lboxg-10 = 'flowering branches' (Chayka 2009), mature stem. Item 8 shows whole mature plant, base with broad leaves and litter, no scale."
+    },
+    {
+      "id": "uwaterloo",
+      "name": "University of Waterloo Astereae Lab, Symphyotrichum lateriflorum",
+      "url": "https://uwaterloo.ca/astereae-lab/research/asters/symphyotrichum/symphyotrichum-subsect-dumosi/symphyotrichum-lateriflorum",
+      "reputable": true,
+      "tier": "reputable",
+      "checked": "2026-12-07",
+      "finding": "Photo of a cut flowering stem held in a hand (about 2 ft by 2 ft, estimate); KY shoot in leaf litter; head colour-age text; nothing on seedlings, winter or head duration."
+    },
+    {
+      "id": "ncsu-ext",
+      "name": "NC State Extension Plants Toolbox, calico aster",
+      "url": "https://plants.ces.ncsu.edu/plants/symphyotrichum-lateriflorum/common-name/white-woodland-aster/",
+      "reputable": true,
+      "tier": "reputable",
+      "checked": "2026-12-07",
+      "finding": "2-4 ft x 1-2 ft; propagation by seed or division; pinch late spring; no winter or emergence text."
+    },
+    {
+      "id": "bwsr",
+      "name": "BWSR Featured Plant Nov 2019, calico aster",
+      "url": "https://bwsr.state.mn.us/sites/default/files/2019-10/Featured%20Plant%20November%202019%20Calico%20Aster%20II.pdf",
+      "reputable": true,
+      "tier": "reputable",
+      "checked": "2026-12-07",
+      "finding": "Stems 1-3 ft, leaves up to 6 in, heads 1/3-1/2 in, mows to low bee-lawn form; no seedling or winter text."
+    },
+    {
+      "id": "lbj",
+      "name": "Lady Bird Johnson Wildflower Center, Symphyotrichum lateriflorum",
+      "url": "https://www.wildflower.org/plants/result.php?id_plant=SYLA4",
+      "reputable": true,
+      "tier": "reputable",
+      "checked": "2026-12-07",
+      "finding": "Up to about 5 ft; bloom Aug-Oct; no winter, seedling or duration text."
+    },
+    {
+      "id": "illwf",
+      "name": "Illinois Wildflowers, calico aster",
+      "url": "https://illinoiswildflowers.info/savanna/plants/calico_aster.htm",
+      "reputable": false,
+      "tier": "second (individual-run)",
+      "checked": "2026-12-07",
+      "finding": "1-3 ft; fibrous rhizomatous root, small caudex; bloom lasts about 1-2 months; no scale in photos."
+    },
+    {
+      "id": "gardenerspath",
+      "name": "Gardener's Path, calico aster",
+      "url": "https://gardenerspath.com/plants/perennial/grow-calico-aster/",
+      "reputable": false,
+      "tier": "second (commercial)",
+      "checked": "2026-12-07",
+      "finding": "Seedlings thinned to 3-5 ft; may be left standing in winter; height 1-3 ft prose vs 2-4 ft table; no scale."
+    },
+    {
+      "id": "inat-young",
+      "name": "iNaturalist community photos (plug, spring rosette, winter stems)",
+      "url": "https://www.inaturalist.org/observations/163031538",
+      "reputable": false,
+      "tier": "community (unreviewed)",
+      "checked": "2026-12-07",
+      "finding": "Casual observations with 0 identifications: 163031538 plug in hand with label (21 May 2023); 359593697 Beavercreek OH plant by price tag (8 May 2026); 343192135 green rosette in mulch (15 Mar 2026 NY); 418134913 bare stem with seed tufts on glove (1 Dec 2026 OH); 334955585 bare stem (16 Jan 2026 OH); 360984472 and 282866048 Ohio spring shoots with hand; 416960656 blooming 25 Nov 2026 OH."
+    }
+  ],
+  "bloomData": {
+    "place": {
+      "name": "Ohio",
+      "inaturalistPlaceId": 31
+    },
+    "taxonId": 122249,
+    "weeklyFloweringObservations": {
+      "31": 1,
+      "34": 1,
+      "35": 3,
+      "36": 4,
+      "37": 11,
+      "38": 19,
+      "39": 43,
+      "40": 32,
+      "41": 13,
+      "42": 9,
+      "43": 3,
+      "44": 2
+    },
+    "weeklyFloweringObservations2021to2025": {
+      "counts": {
+        "35": 2,
+        "36": 3,
+        "37": 6,
+        "38": 12,
+        "39": 23,
+        "40": 19,
+        "41": 7,
+        "42": 6,
+        "43": 2,
+        "44": 1
+      },
+      "total": 81,
+      "apiTotal": 81
+    },
+    "retrieval": "iNaturalist API, 2026-11-30, histogram interval week_of_year, annotation Flowers (term 12, value 13). Weekly sums equal the API totals. Week numbering is iNaturalist's and may differ by one from floor((day-1)/7)+1 (week 39 = days 267-273, 24-30 Sep in a non-leap year). Counts show when people post photographs, not how much is in bloom.",
+    "weeklyFloweringObservationsDetail": {
+      "allYears": {
+        "31": 1,
+        "34": 1,
+        "35": 3,
+        "36": 4,
+        "37": 11,
+        "38": 19,
+        "39": 43,
+        "40": 32,
+        "41": 13,
+        "42": 9,
+        "43": 3,
+        "44": 2
+      },
+      "total": 141,
+      "apiTotal": 141
+    }
+  },
+  "checks": [
+    {
+      "id": "height-mean-owner",
+      "label": "Mature height (ft), owner chart 1-3 ft",
+      "type": "heightMean",
+      "tier": "gate",
+      "origin": "owner decision (update 1 Dec: chart wins as model input)",
+      "sources": [
+        "owner",
+        "fna",
+        "bwsr",
+        "louisville",
+        "ilww",
+        "hvs"
+      ],
+      "params": {
+        "range": [
+          1,
+          3
+        ]
+      },
+      "note": "Owner decision. Inside BWSR (up to 3 ft) and Louisville MSD (1-3 ft); below NC State, CBG, RHS and Lady Bird. update 5 Dec: Hudson Valley Seed also says 1-3 ft."
+    },
+    {
+      "id": "height-mean-sourced",
+      "label": "Mature height (ft), garden sources: NC State 2-4, CBG 3 ft 3 in measured and up to 4 ft, Lady Bird up to 5, RHS 3 ft 3 in-4 ft 11 in",
+      "type": "heightMean",
+      "tier": "advisory",
+      "origin": "sourced",
+      "sources": [
+        "ncsu",
+        "cbg36",
+        "cbg-native",
+        "lbj",
+        "rhs",
+        "bwsr",
+        "louisville"
+      ],
+      "params": {
+        "range": [
+          2,
+          4
+        ]
+      },
+      "note": "Overlap of NC State, CBG trial and CBG article. BWSR and Louisville cap at 3 ft; RHS (UK) runs to 4 ft 11 in."
+    },
+    {
+      "id": "height-max",
+      "label": "No plant above 5 ft",
+      "type": "heightMax",
+      "tier": "advisory",
+      "origin": "tolerance",
+      "sources": [
+        "lbj",
+        "rhs",
+        "ernst"
+      ],
+      "params": {
+        "max": 5
+      },
+      "note": "Lady Bird up to about 5 ft; RHS 4 ft 11 in; Ernst 4.1 ft."
+    },
+    {
+      "id": "width-canopy",
+      "label": "Canopy width at maturity (ft); trial plants spread wider than the profiles say",
+      "type": "spreadRange",
+      "tier": "advisory",
+      "origin": "sourced",
+      "sources": [
+        "cbg36",
+        "mtcuba",
+        "ncsu",
+        "rhs"
+      ],
+      "params": {
+        "range": [
+          2.5,
+          5
+        ],
+        "age": 5
+      },
+      "note": "NOT a defined gate type; written as a proposal (needs gate code). CBG trial: species 60 in, 'Lady in Black' 50 in, var. horizontale 30 in; Mt Cuba cultivars 52-55 in. Garden profiles: NC State 1-2 ft, RHS 0.1-0.5 m. Disagreement kept, see report."
+    },
+    {
+      "id": "head-width",
+      "label": "Open head width (in)",
+      "type": "headWidth",
+      "tier": "advisory",
+      "origin": "sourced",
+      "sources": [
+        "bwsr",
+        "cbg36",
+        "mtcuba",
+        "ilww",
+        "mnww",
+        "fna",
+        "eloise"
+      ],
+      "params": {
+        "rangeIn": [
+          0.33,
+          0.5
+        ]
+      },
+      "note": "NEW check type, needs gate code. BWSR 1/3-1/2 in (READ), CBG species 3/8 in, Mt Cuba cultivars 1/2 in. Illinois 1/3 in and Minnesota 1/2 in agree (not reputable). update 1 Dec: FNA involucre 4-6 mm and rays 3-5 mm give roughly 10-15 mm (arithmetic from FNA, not a source figure); Eloise Butler 1/3 in."
+    },
+    {
+      "id": "head-rays",
+      "label": "Ray florets per head",
+      "type": "headRays",
+      "tier": "advisory",
+      "origin": "sourced",
+      "sources": [
+        "fna",
+        "bwsr",
+        "ilww",
+        "mnww"
+      ],
+      "params": {
+        "range": [
+          8,
+          15
+        ]
+      },
+      "note": "update 1 Dec: FNA 8-15(-23) (READ, owner PDF) with BWSR 8-16; NOT 40-100 as in New England aster. NEW check type."
+    },
+    {
+      "id": "bloom-median",
+      "label": "Median week of annotated flowering observations, Ohio",
+      "type": "bloomPercentile",
+      "tier": "advisory",
+      "origin": "sourced",
+      "sources": [
+        "inat-hist"
+      ],
+      "params": {
+        "q": 0.5,
+        "tolerance": 2,
+        "weeks": [
+          35,
+          44
+        ]
+      },
+      "note": "Median is week 39 (about 24-30 Sep) for all years and 2021-2025."
+    },
+    {
+      "id": "bloom-start",
+      "label": "10th percentile week",
+      "type": "bloomPercentile",
+      "tier": "advisory",
+      "origin": "sourced",
+      "sources": [
+        "inat-hist"
+      ],
+      "params": {
+        "q": 0.1,
+        "tolerance": 2,
+        "weeks": [
+          35,
+          44
+        ]
+      },
+      "note": "Week 37 all years (cumulative 14 percent) and 2021-2025 (14 percent)."
+    },
+    {
+      "id": "bloom-end",
+      "label": "Last week with at least 10 percent of the peak week, Ohio",
+      "type": "bloomEnd",
+      "tier": "advisory",
+      "origin": "tolerance",
+      "sources": [
+        "inat-hist"
+      ],
+      "params": {
+        "fraction": 0.1,
+        "range": [
+          41,
+          43
+        ]
+      },
+      "note": "Last such week is 42 (15-21 Oct) in both series. Range is a tolerance."
+    },
+    {
+      "id": "bloom-correlation",
+      "label": "Weekly flowering shape vs Ohio observations",
+      "type": "bloomCorrelation",
+      "tier": "advisory",
+      "origin": "tolerance",
+      "sources": [
+        "inat-hist"
+      ],
+      "params": {
+        "weeks": [
+          35,
+          44
+        ],
+        "minR": 0.75
+      },
+      "note": "Photograph timing, weak proof."
+    },
+    {
+      "id": "winter-standing",
+      "label": "Dead flowering stems with heads still standing in January",
+      "type": "winterStanding",
+      "tier": "advisory",
+      "origin": "tolerance",
+      "sources": [
+        "inat-photos",
+        "louisville"
+      ],
+      "params": {
+        "stat": "seedHeads",
+        "day": 20,
+        "min": 4
+      },
+      "note": "Photos: Richfield OH 16 Jan 2026 (stem standing, tiny brown leaves still on branches); Finneytown OH 8 Feb 2025 (dried heads with rays attached on twigs). Needs-ID grade; one or two photographs."
+    },
+    {
+      "id": "winter-leaves",
+      "label": "Dead leaves hang on the stems in winter (not a ground rosette)",
+      "type": "winterLeaves",
+      "tier": "advisory",
+      "origin": "tolerance",
+      "sources": [
+        "inat-photos"
+      ],
+      "params": {
+        "day": 20,
+        "minCount": 10,
+        "maxHeightM": 0.25,
+        "minShare": 0.3
+      },
+      "note": "Photos show tiny brown leaves still on the branches at all heights (Richfield 16 Jan 2026) and dark brown dead leaves on tall stems (Wooster 30 Oct 2023), so a low share near the ground is expected. One or two photographs; tolerance."
+    },
+    {
+      "id": "head-rays-owner",
+      "label": "owner decision: 14-20 rays per head (her photo)",
+      "type": "headRays",
+      "tier": "advisory",
+      "origin": "owner decision",
+      "sources": [
+        "owner"
+      ],
+      "params": {
+        "range": [
+          14,
+          20
+        ]
+      }
+    }
+  ],
+  "visual": [
+    "Judged by eye only from the owner's photographs (none yet) and the iNaturalist photographs listed in the report; none of this was measured. Update 1 Dec: photographs A-C (Prairie Nursery, Eloise Butler) give relative proportions only, no scale.",
+    "Spacing 12 in (nursery); stem leaves sessile or tapering, not clasping; heads on the upper side of long arching one-sided sprays."
+  ],
+  "proposals": "head layout (many tiny heads on one-sided arching branches) needs its own mesh; see research-report.md section 2",
+  "ownerApproval": null,
+  "ownerDecisions": {
+    "updated": "update 1 Dec 2026",
+    "decisions": [
+      "Where sources disagree with the chart, the chart wins as the model input: height 1-3 ft, full sun to part shade, medium moisture, bloom Sept-Oct. Sourced ranges stay advisory.",
+      "Form: straight species Symphyotrichum lateriflorum, not var. horizontale and not a cultivar.",
+      "Plant age comes from the planner's own input.",
+      "Spacing: use the nursery recommendation. Proposed 1 ft (Prairie Nursery; MyHomePark mature width 12 in agrees). Other sellers: 30 in (Prairie Restoration), 2-4 ft (New Moon); trial widths 2 ft 6 in to 5 ft.",
+      "peakDay 270 (27 Sep) accepted.",
+      "Ray count 14-20 per head (owner, from her photo of a real plant); sourced Flora of North America range 8-15 stays advisory.",
+      "No winter rosette: bare ground, slow brown litter, brittle standing stems with tiny dead leaves and dried heads.",
+      "Peak = fully in bloom; bloom shifts +-5 days per plant by seed."
+    ]
+  },
+  "assumptions": {
+    "updated": "update 5 Dec 2026",
+    "label": "assumption: not from a source, for plan review",
+    "items": [
+      "mature shape: dome wider than tall, width about 1.2-1.5 x height (CBG species 1.5; UW 'Prince' 1.33 by text, 1.4-1.5 by photograph; Mt Cuba 1.2)",
+      "head zone upper 80-90 percent of height; lowest 10-20 percent of stems bare by bloom in shade or older clumps (FNA, Leaves for Wildlife)",
+      "stems from crown: plug 1; year 2 about 2-3; year 3 and mature 3-5+ (FNA 1-5+)",
+      "heads per one-sided spray about 20-30; heads per plant in the hundreds, no number proposed to the gate",
+      "plug: 1-2 unbranched shoots 6-12 in, branches from midsummer, weak first-autumn bloom possible; maturity 2-5 years (RHS)",
+      "winter: brittle stems stand with dried heads and small dead leaves, break gradually in spring; litter slow (unknown)"
+    ],
+    "update_6_dec": "Minnesota Wildflowers gallery (mnww-young) has no young-plant photos; plug and year-2 assumptions unchanged and still assumptions.",
+    "update_7_dec": "Found community plug and rosette photos and bare-winter-stem photos (inat-young), no reputable text on winter base, emergence or head duration, no frame with whole plant plus scale, no germinating-seedling photo. Plug size 5-8 in tall is from community photos (estimates); winter base green rosette is one NY photo; head duration remains assumption."
+  },
+  "entry": "src/lib/plants/lateriflorum/lateriflorum.js",
+  "profileEntry": "src/lib/plants/lateriflorum/geometry.js",
+  "headExports": {
+    "layouts": "CALICO_RAY_LAYOUT",
+    "starRadius": "CALICO_STAR_RADIUS_M",
+    "drawnWidth": "CALICO_HEAD_DRAWN_WIDTH_M"
+  },
+  "headDiametersM": [
+    0.0105,
+    0.0125
+  ],
+  "byEyeChecks": [
+    {
+      "id": "spacing-owner",
+      "label": "Planting spacing (in): nursery recommendation, Prairie Nursery 1 ft with MyHomePark mature width 12 in",
+      "type": "spacing",
+      "tier": "advisory",
+      "origin": "owner decision (update 1 Dec)",
+      "sources": [
+        "owner",
+        "pnursery",
+        "myhomepark"
+      ],
+      "params": {
+        "inches": 12
+      },
+      "note": "NEW check type, needs gate code. Other sellers: Prairie Restoration 30 in, New Moon 2-4 ft, Natural Lands spread 2-3 ft; trial widths 2 ft 6 in-5 ft."
+    },
+    {
+      "id": "leaf-base",
+      "label": "Stem leaves sessile or tapering, not clasping or eared",
+      "type": "leafBase",
+      "tier": "advisory",
+      "origin": "sourced (update 1 Dec)",
+      "sources": [
+        "fna",
+        "eloise",
+        "clifton",
+        "mnww",
+        "wiki",
+        "usgs"
+      ],
+      "params": {
+        "base": "sessile-attenuate",
+        "clasping": false
+      },
+      "note": "NEW check type (visual). All sources agree; contrast New England aster."
+    },
+    {
+      "id": "branch-layout",
+      "label": "Heads on the upper sides of long arching, slender, wiry branches (secund)",
+      "type": "branchLayout",
+      "tier": "advisory",
+      "origin": "sourced (update 1 Dec)",
+      "sources": [
+        "fna",
+        "cbg36-owner",
+        "bwsr",
+        "mnww",
+        "eloise"
+      ],
+      "params": {
+        "secund": true,
+        "branchAngleDeg": [
+          45,
+          90
+        ],
+        "note": "angle from photographs A-C, by eye"
+      },
+      "note": "NEW check type (visual). FNA: branches divaricate to long-arching or ascending; CBG: horizontally arched; photographs: about 45-70 degrees from stem."
+    }
+  ]
+}

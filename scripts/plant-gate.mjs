@@ -35,7 +35,14 @@ const mod = await import(pathToFileURL(`${root}/${entry}`).href);
 const Plant = mod[Class];
 if (!Plant) { console.error(`${entry} does not export ${Class}; set "class" in the data file`); process.exit(2); }
 
+const profileMod = gt.profileEntry ? await import(pathToFileURL(`${root}/${gt.profileEntry}`).href) : null;
 class NotChecked extends Error {}
+const headProfile = () => {
+  const names = gt.headExports;
+  if (!profileMod || !names) throw new NotChecked('data file has no profileEntry and headExports');
+  const g = (k) => { const v = profileMod[names[k]]; if (v === undefined) throw new NotChecked(`${gt.profileEntry} has no export ${names[k]}`); return v; };
+  return { layouts: g('layouts'), starRadius: g('starRadius'), drawnWidth: g('drawnWidth'), diameters: gt.headDiametersM ?? (() => { throw new NotChecked('data file has no headDiametersM'); })() };
+};
 const make = (seed, age, day) => new Plant({ seed, ageYears: age, dayOfYear: day });
 const statVal = (p, name) => {
   const path = gt.stats?.[name];
@@ -231,6 +238,20 @@ const TYPES = {
   },
   // Leaves left on the plant or on the ground in winter. The owner does not tidy beds, so a plant that sheds
   // its leaves keeps them as litter until spring, and a basal rosette stays. Needs _snapshot leaves.
+  // Head checks read the plant's own profile module: the data file names it as "profileEntry",
+  // the export names as "headExports" {layouts, starRadius, drawnWidth} and the open-head
+  // diameters it draws as "headDiametersM". They measure the drawn head, not a photograph.
+  headWidth({ rangeIn }) {
+    const { layouts, starRadius, drawnWidth, diameters } = headProfile();
+    const rays = layouts.flat(), longest = Math.max(...rays.map((r) => r.length)) * starRadius;
+    const spans = diameters.map((d) => (2 * longest * d) / drawnWidth / 0.0254);
+    const lo = Math.min(...spans), hi = Math.max(...spans);
+    return [`${f(lo)} to ${f(hi)} in`, lo >= rangeIn[0] - 0.01 && hi <= rangeIn[1] + 0.01, `${rangeIn.join(' to ')} in`, 'longest tip-to-tip span of the drawn head'];
+  },
+  headRays({ range }) {
+    const counts = headProfile().layouts.map((l) => l.length);
+    return [counts.join(', '), counts.every((c) => inRange(c, range)), `${range.join(' to ')} rays`, 'ray count of each drawn head variant'];
+  },
   winterLeaves({ day = 20, minCount = 10, maxHeightM, minShare = 0.9 }) {
     const r = each(SEEDS.slice(0, 6), PA, day, (p) => {
       const lv = p._snapshot?.leaves;

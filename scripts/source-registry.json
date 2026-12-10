@@ -1,6 +1,6 @@
 {
   "note": "Where agents could and could not fetch sources, and why. Entries come from agent reports and are unverified until a person or a later run confirms them. access: ok, sometimes-blocked, always-blocked. cause: site-block (the site refused the agent), tool-limit (the fetch tool could not handle it), agent-error (the agent used a wrong address or id). A host marked always-blocked is dropped from the preferred list. Only site-block entries are places the owner has to visit; the rest are fixed by changing how the work is done.",
-  "updated": "2026-11-29",
+  "updated": "2026-12-09",
   "hosts": [
     {
       "host": "www.inaturalist.org",
@@ -342,6 +342,61 @@
       "observed": "bee balm bulletin MF2605 returned 404 though a search result listed it; spacing line not read",
       "worksInstead": null,
       "humanNeeds": "spacing and trial notes for Monarda"
+    },
+    {
+      "host": "floranorthamerica.org",
+      "kind": "flora treatment",
+      "reputable": true,
+      "access": "always-blocked",
+      "cause": "site-block",
+      "seen": "2026-11-30",
+      "observed": "Cloudflare challenge in the browser pane on the calico aster treatment; not bypassed. Karen saved the treatment as a PDF on 1 Dec 2026, which was read instead.",
+      "worksInstead": "the owner saved a PDF copy",
+      "humanNeeds": "flora treatments (leaf base, variety traits)"
+    },
+    {
+      "host": "www.efloras.org",
+      "kind": "flora treatment",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "tool-limit",
+      "seen": "2026-11-30",
+      "observed": "403 to the fetch tool on a guessed taxon address (the guess was the agent error)",
+      "worksInstead": null,
+      "humanNeeds": "flora treatments"
+    },
+    {
+      "host": "warcapps.usgs.gov",
+      "kind": "agency plant id tool",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "tool-limit",
+      "seen": "2026-11-30",
+      "observed": "403 to the fetch tool on a species page",
+      "worksInstead": null,
+      "humanNeeds": "leaf attachment"
+    },
+    {
+      "host": "www.gardenia.net",
+      "kind": "nursery catalogue",
+      "reputable": false,
+      "access": "sometimes-blocked",
+      "cause": "tool-limit",
+      "seen": "2026-11-30",
+      "observed": "403 to the fetch tool",
+      "worksInstead": null,
+      "humanNeeds": null
+    },
+    {
+      "host": "biokic4.rc.asu.edu",
+      "kind": "herbarium portal",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "site-block",
+      "seen": "2026-11-30",
+      "observed": "connection refused",
+      "worksInstead": null,
+      "humanNeeds": null
     }
   ]
 }
