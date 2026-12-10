@@ -1,6 +1,6 @@
 {
   "note": "Where agents could and could not fetch sources, and why. Entries come from agent reports and are unverified until a person or a later run confirms them. access: ok, sometimes-blocked, always-blocked. cause: site-block (the site refused the agent), tool-limit (the fetch tool could not handle it), agent-error (the agent used a wrong address or id). A host marked always-blocked is dropped from the preferred list. Only site-block entries are places the owner has to visit; the rest are fixed by changing how the work is done.",
-  "updated": "2026-11-29",
+  "updated": "2026-12-05",
   "hosts": [
     {
       "host": "www.inaturalist.org",
@@ -8,8 +8,8 @@
       "reputable": true,
       "access": "sometimes-blocked",
       "cause": "site-block",
-      "seen": "2026-11-29",
-      "observed": "observation grid pages returned a 403 bot challenge; not bypassed; 29 Nov 2026 wild bergamot observation pages: Cloudflare 403 in the browser pane; image hosts loaded fine",
+      "seen": "2026-12-05",
+      "observed": "observation grid pages returned a 403 bot challenge; not bypassed; 29 Nov 2026 wild bergamot observation pages: Cloudflare 403 in the browser pane; image hosts loaded fine; 5 Dec 2026 cardinal flower observation page 241130242: Cloudflare 403 in the browser pane, not bypassed",
       "worksInstead": null,
       "humanNeeds": "photographs and observation lists for a plant, place and month"
     },
@@ -52,8 +52,8 @@
       "reputable": true,
       "access": "sometimes-blocked",
       "cause": "site-block",
-      "seen": "2026-11-29",
-      "observed": "certificate error on both plant-finder addresses; only search snippets were read; certificate error twice on two addresses (Joe Pye review, 2026-11-27); 29 Nov 2026 wild bergamot: certificate error on an address the agent guessed from memory (agent error possible)",
+      "seen": "2026-12-05",
+      "observed": "certificate error on both plant-finder addresses; only search snippets were read; certificate error twice on two addresses (Joe Pye review, 2026-11-27); 29 Nov 2026 wild bergamot: certificate error on an address the agent guessed from memory (agent error possible); 5 Dec 2026 cardinal flower: certificate error twice on the plant finder address from a search result (taxonid=278870)",
       "worksInstead": "a web.archive copy of the plant finder page",
       "humanNeeds": "plant finder page text: height, spread, bloom, winter"
     },
@@ -63,8 +63,8 @@
       "reputable": true,
       "access": "sometimes-blocked",
       "cause": "tool-limit",
-      "seen": "2026-11-26",
-      "observed": "plant guide PDF redirects to plants.sc.egov.usda.gov and the fetch tool could not read it",
+      "seen": "2026-12-05",
+      "observed": "plant guide PDF redirects to plants.sc.egov.usda.gov and the fetch tool could not read it; 5 Dec 2026 cardinal flower plant guide PDF redirects to plants.sc.egov.usda.gov and only opened with pdftotext (tool limit)",
       "worksInstead": null,
       "humanNeeds": "the plant guide PDF text"
     },
@@ -239,8 +239,8 @@
       "reputable": true,
       "access": "sometimes-blocked",
       "cause": "agent-error",
-      "seen": "2026-11-27",
-      "observed": "both spotted Joe Pye PDF addresses returned 404; the address may have moved",
+      "seen": "2026-12-05",
+      "observed": "both spotted Joe Pye PDF addresses returned 404; the address may have moved; 5 Dec 2026 cardinal flower PDF (cdindex/cardinalflower.pdf) returned 404",
       "worksInstead": null,
       "humanNeeds": "a screenshot of the page"
     },
@@ -342,6 +342,61 @@
       "observed": "bee balm bulletin MF2605 returned 404 though a search result listed it; spacing line not read",
       "worksInstead": null,
       "humanNeeds": "spacing and trial notes for Monarda"
+    },
+    {
+      "host": "warcapps.usgs.gov",
+      "kind": "government database",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "site-block",
+      "seen": "2026-12-05",
+      "observed": "Plant ID species page 1626 returned 403 to the fetch tool (5 Dec 2026, cardinal flower)",
+      "worksInstead": null,
+      "humanNeeds": "the page text for the species"
+    },
+    {
+      "host": "web.archive.org",
+      "kind": "web archive",
+      "reputable": false,
+      "access": "sometimes-blocked",
+      "cause": "tool-limit",
+      "seen": "2026-12-05",
+      "observed": "the fetch tool refuses this host (5 Dec 2026)",
+      "worksInstead": null,
+      "humanNeeds": null
+    },
+    {
+      "host": "homegarden-cahnr.media.uconn.edu",
+      "kind": "university extension PDF",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "agent-error",
+      "seen": "2026-12-05",
+      "observed": "Love-Those-Lobelias PDF returned 404 (5 Dec 2026, address from a search result)",
+      "worksInstead": null,
+      "humanNeeds": "a screenshot of the article"
+    },
+    {
+      "host": "ask.ifas.ufl.edu",
+      "kind": "university extension",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "tool-limit",
+      "seen": "2026-12-05",
+      "observed": "AG402 returned too many redirects (5 Dec 2026)",
+      "worksInstead": null,
+      "humanNeeds": null
+    },
+    {
+      "host": "www.aol.com",
+      "kind": "news page syndicating an OSU Extension Franklin County column",
+      "reputable": false,
+      "access": "sometimes-blocked",
+      "cause": "agent-error",
+      "seen": "2026-12-05",
+      "observed": "native-plant-vibrant-cardinal-flowers column returned 404 to the fetch tool (5 Dec 2026)",
+      "worksInstead": null,
+      "humanNeeds": "the column text: height, bloom, winter lines for Ohio"
     }
   ]
 }

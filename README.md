@@ -67,7 +67,7 @@ duplicate module is always bundler-side.
 
 # The plants
 
-Thirteen plants so far (nine cultivars and four native species), each a digital twin rather than a generic plant: a
+Fourteen plants so far (nine cultivars and five native species), each a digital twin rather than a generic plant: a
 persistent structure driven by an **age** and a **day of year**, with a phenology
 calendar built from cited real-world sources.
 
@@ -86,6 +86,7 @@ calendar built from cited real-world sources.
 | Gray-headed coneflower (_Ratibida pinnata_) | Species | Upright herbaceous clump, about 1.2 × 0.5 m, branching only near the top | **Heads on long bare stalks above the foliage**, drooping yellow rays around a tall gray-brown cone; dark seed cones stand through winter |
 | New England aster (_Symphyotrichum novae-angliae_) | Species | Splayed herbaceous clump, about 1.4 × 1.1 m, densely leafy stems leaning out from a wide crown, branching in the top two fifths | **Dense clusters of violet-rayed heads on many short branches**, August to October; dry stems, seed heads and clinging brown leaves stand through winter |
 | Wild bergamot (_Monarda fistulosa_) | Species | Spreading herbaceous patch from rhizomes, about 1.1 × 0.8 m, square stems with opposite leaves up to the heads | **Shaggy lilac crowns of tubular flowers, 3 to 4 per stem**, peak mid-July into September; heads fade pale, then stand as round brown seed balls through winter; mildew greys and drops the lower leaves from late July |
+| Cardinal flower (_Lobelia cardinalis_) | Species | Short-lived clump from one crown with offset rosettes, about 0.9 × 0.5 m at age 5, one to a dozen erect leafy stems with lance leaves up to the spike | **Dense spikes of two-lipped scarlet tubular flowers opening bottom to top, with a pale grey-white anther tip**, mid-July into September; capsules and dry stems stand through winter over an evergreen basal rosette |
 
 All plants are modelled in **metres**, share the same wind clock and backend
 contract, instance pools, LOD controller and validated state cycle, and extend a

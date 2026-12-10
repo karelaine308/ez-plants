@@ -1,5 +1,7 @@
 import {
   Blackcurrant,
+  CARDINALIS_PROFILE,
+  CARDINALIS_SOURCES,
   Cherrylaurel,
   Echinacea,
   Eutrochium,
@@ -10,6 +12,7 @@ import {
   HIDCOTE_SOURCES,
   Hydrangea,
   Lavender,
+  Lobelia,
   LIMELIGHT_PROFILE,
   LIMELIGHT_SOURCES,
   FISTULOSA_PROFILE,
@@ -885,6 +888,74 @@ export const PLANTS = Object.freeze({
     create(state) {
       return new Monarda({
         seed: state.seed ?? 1783,
+        leafWind: state.leafWind,
+        maxYears: 20,
+        ageYears: state.age,
+        dayOfYear: state.day,
+        seasonProfile: state.phenologyProfile,
+      });
+    },
+  }),
+
+  'lobelia-cardinalis': Object.freeze({
+    id: 'lobelia-cardinalis',
+    label: 'Cardinal flower',
+    labelPl: 'Cardinal flower',
+    cultivar: 'Species',
+    species: CARDINALIS_PROFILE.species,
+    kicker: 'Garden digital twin · Sproutline 06',
+    profile: CARDINALIS_PROFILE,
+    sources: CARDINALIS_SOURCES,
+    defaults: Object.freeze({ age: 3, day: 228 }),
+    maxYears: 20,
+    size: Object.freeze({
+      heightM: CARDINALIS_PROFILE.architecture.matureHeightM,
+      radiusM: CARDINALIS_PROFILE.architecture.matureRadiusM,
+    }),
+    bedRadiusM: 0.3,
+    profileControl: Object.freeze({
+      key: 'seasonProfile',
+      label: 'Season timing',
+      options: Object.freeze([
+        ['typical', 'Typical'],
+        ['early', 'Early'],
+        ['late', 'Late'],
+      ]),
+    }),
+    seasons: Object.freeze([
+      { label: 'Winter rosette', day: 25 },
+      { label: 'Emerging', day: 110 },
+      { label: 'Leafy stems', day: 160 },
+      { label: 'Bud balls', day: 185 },
+      { label: 'First flowers', day: 205 },
+      { label: 'Peak bloom', day: 228 },
+      { label: 'Capsules', day: 260 },
+      { label: 'Winter stems', day: 330 },
+    ]),
+    stats: Object.freeze([
+      { key: 'visibleStems', label: 'Stems' },
+      { key: 'visibleHeads', label: 'Spikes' },
+      { key: 'visibleFlowers', label: 'Open flowers' },
+      { key: 'visibleFlowerBuds', label: 'Unopened buds' },
+      { key: 'visibleCapsules', label: 'Capsules' },
+      { key: 'visibleLitterLeaves', label: 'Litter leaves' },
+    ]),
+    yieldLine: Object.freeze({
+      label: 'Modelled height × spread',
+      key: 'dimensions',
+      unit: 'm',
+      format: (value) =>
+        value
+          ? `${value.heightM.toFixed(2)} × ${value.spreadM.toFixed(2)} m`
+          : '—',
+      note: 'Each flower is one instance: corolla, capsule and bud in one; a spike is a column of them.',
+    }),
+    actions: Object.freeze([]),
+    modelNote:
+      '<strong>A short-lived clump of leafy round stems over an evergreen rosette.</strong> Each stem ends in a spike of red two-lipped flowers that open from the bottom up under a green bud ball, with ribbed capsules forming below, and carries side spikes from its upper leaf axils from July into September. The low rosette stays green through winter under thin slow litter while the dry stems with capsules stand until spring; offsets and self-sown seedlings renew the clump.',
+    create(state) {
+      return new Lobelia({
+        seed: state.seed ?? 1805,
         leafWind: state.leafWind,
         maxYears: 20,
         ageYears: state.age,

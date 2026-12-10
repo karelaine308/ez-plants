@@ -212,6 +212,26 @@ export {
   evaluateFistulosaModel,
 } from './plants/monarda/model.js';
 
+export { Lobelia } from './plants/lobelia/lobelia.js';
+export {
+  CARDINALIS_PROFILE,
+  CARDINALIS_RENDER_ASSUMPTIONS,
+  CARDINALIS_SOURCES,
+} from './plants/lobelia/cardinalis.js';
+export {
+  getCardinalisPhenology,
+  getCardinalisCareHints,
+  getCardinalisCalendar,
+  CARDINALIS_CALENDAR,
+  CARDINALIS_CALENDAR_PROVENANCE,
+  CARDINALIS_PHASE_ASSUMPTIONS,
+  CARDINALIS_SEASON_PROFILES,
+} from './plants/lobelia/phenology.js';
+export {
+  createCardinalisModel,
+  evaluateCardinalisModel,
+} from './plants/lobelia/model.js';
+
 export { Schizachyrium } from './plants/schizachyrium/schizachyrium.js';
 export {
   SCOPARIUM_PROFILE,

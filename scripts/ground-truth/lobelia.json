@@ -1,0 +1,824 @@
+{
+  "plant": "lobelia",
+  "entry": "src/lib/plants/lobelia/lobelia.js",
+  "peakAge": 3,
+  "peakDay": 228,
+  "stats": {
+    "heads": "visibleHeads",
+    "flowers": "visibleFlowers",
+    "stems": "visibleStems",
+    "seedHeads": "visibleSeedHeads",
+    "height": "dimensions.heightM",
+    "spread": "dimensions.spreadM",
+    "litterLeaves": "visibleLitterLeaves"
+  },
+  "sources": [
+    {
+      "id": "ncsu",
+      "name": "NC State Extension Gardener Plant Toolbox, Lobelia cardinalis",
+      "url": "https://plants.ces.ncsu.edu/plants/lobelia-cardinalis/common-name/cardinal-flower/",
+      "reputable": true,
+      "shows": "4-5 ft tall, 1-2 ft wide, Jul-Oct, part shade to full sun, soil never dry, tolerates brief flooding, lance leaves to 4 in, propagate by seed or rosettes, capsules Aug-Nov",
+      "license": "page text, not copied",
+      "published": "undated",
+      "checked": "2026-12-05",
+      "status": "READ (quoted by fetch; width re-checked with curl)"
+    },
+    {
+      "id": "umd",
+      "name": "University of Maryland Extension, cardinal flower",
+      "url": "https://extension.umd.edu/resource/cardinal-flower",
+      "reputable": true,
+      "shows": "2-4 ft, Jul-Sep, shade/part shade (full sun if wet), moist to wet, evergreen basal rosette in winter, do not cover with litter or mulch, a few plants flower in year 1 and more in year 2, original rosette dies after flowering and makes 3 or more offsets",
+      "license": "page text, not copied",
+      "published": "2023-03-06",
+      "checked": "2026-12-05",
+      "status": "READ (quoted by fetch; rosette and offsets sentences re-checked with curl)"
+    },
+    {
+      "id": "usda-guide",
+      "name": "USDA NRCS Plant Guide, Cardinal Flower (J. Scott Peterson, NPDC)",
+      "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/cs_loca2.pdf",
+      "reputable": true,
+      "shows": "flowers 30-45 mm, two-lipped, anthers on a red filament tube, spacing 8-12 in, two years to bloom with a large rosette in year 1, divide rosettes or offshoots, keep leafy offshoots free of leaf litter in winter",
+      "license": "page text, not copied",
+      "published": "2006-10-24 (PDF metadata; edited 2003)",
+      "checked": "2026-12-05",
+      "status": "READ (saved PDF text read with pdftotext after the fetch tool failed)"
+    },
+    {
+      "id": "wildflower-center",
+      "name": "Lady Bird Johnson Wildflower Center, Lobelia cardinalis",
+      "url": "https://www.wildflower.org/plants/result.php?id_plant=LOCA2",
+      "reputable": true,
+      "shows": "up to about 6 ft, bloom May-Oct, red, sun/part shade/shade, moist/wet, 8 in terminal spikes, lance leaves dark green",
+      "license": "page text, not copied",
+      "published": "record date shows 0000-00-00 (undated)",
+      "checked": "2026-12-05",
+      "status": "READ (quoted by fetch)"
+    },
+    {
+      "id": "mdc",
+      "name": "Missouri Department of Conservation Field Guide, Cardinal Flower",
+      "url": "https://mdc.mo.gov/discover-nature/field-guide/cardinal-flower",
+      "reputable": true,
+      "shows": "to 5 ft usually 2-4 ft, stalks unbranched at first then many flowering side branches, leaves alternate to 6 in, dense terminal racemes with leaflike bracts, 2-lobed upper lip and 3-lobed lower lip, stamens protrude, blooms Jul-Oct, ribbed capsules, needs constant moisture, partial shade",
+      "license": "page text, not copied",
+      "published": "undated (copyright 2026)",
+      "checked": "2026-12-05",
+      "status": "READ (quoted by fetch; constant moisture re-checked with curl)"
+    },
+    {
+      "id": "bbg",
+      "name": "Brooklyn Botanic Garden, Cardinal flower",
+      "url": "https://www.bbg.org/article/cardinal_flower",
+      "reputable": true,
+      "shows": "unbranched racemes, 2-5 ft, leaves 4-6 in alternate up the stem, velvety two-lipped tubes, Jul-Oct, basal leaves should not be covered in winter, often short-lived, seed ripens about 7 weeks after forming",
+      "license": "page text, not copied",
+      "published": "1999-09-01",
+      "checked": "2026-12-05",
+      "status": "READ (quoted by fetch)"
+    },
+    {
+      "id": "uw-hort",
+      "name": "University of Wisconsin-Madison Extension Horticulture, Cardinal Flower",
+      "url": "https://hort.extension.wisc.edu/articles/cardinal-flower-lobelia-cardinalis/",
+      "reputable": true,
+      "shows": "3-6 ft, flowers 1-2 in across open bottom to top over several weeks, clumps of basal leaves, leaves medium green or slightly bronzed or purple-tinged and may be very shiny, young plants around the perimeter of clumps, short-lived, self-seeds, zones 3-9",
+      "license": "page text, not copied",
+      "published": "2025-05",
+      "checked": "2026-12-05",
+      "status": "READ (quoted by fetch; bronzed sentence re-checked with curl)"
+    },
+    {
+      "id": "phipps",
+      "name": "Phipps Conservatory, Lobelia cardinalis plant sheet",
+      "url": "https://www.phipps.conservatory.org/assets/documents/Lobelia_cardinalis_POP.pdf",
+      "reputable": true,
+      "shows": "2-5 ft, spacing 12-18 in, Jul-Sep, flowers 1.5 in long, unbranched central stem, spike up to 2 ft long, leaves up to 6 in, produces offsets from the rosette and self-seeds, sun to part shade, moist to wet",
+      "license": "page text, not copied",
+      "published": "undated",
+      "checked": "2026-12-05",
+      "status": "READ (saved PDF text read with pdftotext)"
+    },
+    {
+      "id": "wisc-arb",
+      "name": "University of Wisconsin Arboretum Friends plant sheet, Cardinal Flower (A. Rodgers Rhyme)",
+      "url": "https://arboretum.wisc.edu/content/uploads/2015/03/PI_Cardinal-Flower.pdf",
+      "reputable": true,
+      "shows": "flowers 1-2 in in a spike of 20 or more, late July to early September, 3-5 ft, so short-lived it seems biennial, water frequently, divide the crown",
+      "license": "page text, not copied",
+      "published": "2013-04-08 (PDF metadata)",
+      "checked": "2026-12-05",
+      "status": "READ (saved PDF text read with pdftotext)"
+    },
+    {
+      "id": "gobotany",
+      "name": "Native Plant Trust Go Botany, Lobelia cardinalis",
+      "url": "https://gobotany.nativeplanttrust.org/species/Lobelia/cardinalis",
+      "reputable": true,
+      "shows": "height 50-150 cm, leaf blade 50-200 mm by 20-55 mm, alternate toothed simple leaves, flower length 30-45 mm",
+      "license": "page text, not copied",
+      "published": "undated",
+      "checked": "2026-12-05",
+      "status": "READ (quoted by fetch; page is script-rendered so curl could not re-check)"
+    },
+    {
+      "id": "usfs",
+      "name": "USDA Forest Service Plant of the Week, Cardinal Flower",
+      "url": "https://www.fs.usda.gov/wildflowers/plant-of-the-week/lobelia_cardinalis.shtml",
+      "reputable": true,
+      "shows": "spikes 2-4 ft, five petals united into a two-lipped corolla, lower lip 3 lobes and upper lip 2, five stamens fused into a red tube around the style with bearded anther tips, Jul-Sep",
+      "license": "page text, not copied",
+      "published": "undated (map credit accessed 2021-08-16)",
+      "checked": "2026-12-05",
+      "status": "READ (quoted by fetch)"
+    },
+    {
+      "id": "tpwd",
+      "name": "Texas Parks and Wildlife, Cardinal Flower",
+      "url": "https://tpwd.texas.gov/huntwild/wild/species/cardinalflower",
+      "reputable": true,
+      "shows": "basal rosette in winter, plant dies back, short-lived, spikes up to 8 in, 6 in to 6 ft",
+      "license": "page text, not copied",
+      "published": "undated",
+      "checked": "2026-12-05",
+      "status": "READ (quoted by fetch)"
+    },
+    {
+      "id": "iowa-understory",
+      "name": "Iowa State University Understory Database, Lobelia cardinalis",
+      "url": "https://understory.nrem.iastate.edu/species/lobelia-cardinalis",
+      "reputable": true,
+      "shows": "forms a basal rosette the first year and flowers in the second, Jul-Sep, easy from seed in moist soil, light helps germination",
+      "license": "page text, not copied",
+      "published": "undated",
+      "checked": "2026-12-05",
+      "status": "READ (quoted by fetch)"
+    },
+    {
+      "id": "psu",
+      "name": "Penn State Extension, rain garden plants cardinal flower",
+      "url": "https://extension.psu.edu/rain-garden-plants-cardinal-flower",
+      "reputable": true,
+      "shows": "24-48 in, sun/partial shade, wet/moist, inundation tolerant, clump-forming, self-seeds, zones 3-9",
+      "license": "page text, not copied",
+      "published": "2026-06-24",
+      "checked": "2026-12-05",
+      "status": "READ (quoted by fetch)"
+    },
+    {
+      "id": "mbg",
+      "name": "Missouri Botanical Garden Plant Finder, Lobelia cardinalis",
+      "url": "https://www.missouribotanicalgarden.org/plantfinder/PlantFinderDetails.aspx?taxonid=278870",
+      "reputable": true,
+      "shows": "search snippet only: 2-4 ft tall, 1-2 ft spread, Jul-Sep, full sun to part shade, medium to wet, low maintenance, Plant of Merit",
+      "license": "page text, not copied",
+      "published": "undated",
+      "checked": "2026-12-05",
+      "status": "SNIPPET only (certificate error on two addresses; not viewed)"
+    },
+    {
+      "id": "illinois-wf",
+      "name": "Illinois Wildflowers, Cardinal Flower",
+      "url": "https://illinoiswildflowers.info/wetland/plants/cardinal.htm",
+      "reputable": false,
+      "shows": "2-3.5 ft, stem light green and hairy, leaves to 6 in by 1.5 in (typically half that), flowers 1-1.5 in long and 0.5-1 in across held upward, bloom 1-1.5 months late summer to early fall, taproot (no offsets mentioned)",
+      "license": "page text, not copied",
+      "published": "undated",
+      "checked": "2026-12-05",
+      "status": "READ (quoted by fetch; taproot re-checked with curl); individual-run site, second reference only"
+    },
+    {
+      "id": "eloise-butler",
+      "name": "Friends of the Wild Flower Garden (Eloise Butler), Cardinal Flower",
+      "url": "https://friendsofeloisebutler.org/pages/plants/cardinalflower.html",
+      "reputable": false,
+      "shows": "2-5 ft, spike up to 16 in, corolla about 1.5 in long, rosettes connected to rhizomes and separable, new plants form a rosette the first year and bloom the second",
+      "license": "page text, not copied",
+      "published": "undated",
+      "checked": "2026-12-05",
+      "status": "READ (quoted by fetch); friends group of a city garden, treat as supporting only"
+    },
+    {
+      "id": "prairie-moon",
+      "name": "Prairie Moon Nursery, Lobelia cardinalis",
+      "url": "https://www.prairiemoon.com/lobelia-cardinalis-cardinal-flower",
+      "reputable": false,
+      "shows": "4 ft, Jul-Sep, plant spacing 6-16 in, dormant seeding on the surface in late fall or winter, flowering plants in a year or 2, parent plants do not persist more than a few years",
+      "license": "page text, not copied",
+      "published": "undated",
+      "checked": "2026-12-05",
+      "status": "READ (quoted by fetch; spacing re-checked with curl)"
+    },
+    {
+      "id": "north-creek",
+      "name": "North Creek Nurseries, Lobelia cardinalis",
+      "url": "https://www.northcreeknurseries.com/plant-name/Lobelia-cardinalis-",
+      "reputable": false,
+      "shows": "2-4 ft (1-6 ft by site), spread 2 ft, spacing 12-18 in, needs constant moisture, foliage described as green with purple-bronze tones",
+      "license": "page text, not copied",
+      "published": "undated",
+      "checked": "2026-12-05",
+      "status": "READ (quoted by fetch)"
+    },
+    {
+      "id": "bplant",
+      "name": "bplant.org plant 251, Lobelia cardinalis",
+      "url": "https://bplant.org/plant/251",
+      "reputable": false,
+      "shows": "plants may not bloom or make a short stem with few blooms in the first year, multiple winter rosettes, short-lived perennial, outcompeted on mesic well-drained sites",
+      "license": "page text, not copied",
+      "published": "undated",
+      "checked": "2026-12-05",
+      "status": "READ (quoted by fetch); publisher not established, treat as unreviewed"
+    },
+    {
+      "id": "osu-franklin-col",
+      "name": "OSU Extension Franklin County Master Gardener column on cardinal flower (Columbus Dispatch, via AOL)",
+      "url": "https://www.aol.com/native-plant-vibrant-cardinal-flowers-100120524.html",
+      "reputable": true,
+      "shows": "search snippet only: native to central Ohio, likes moisture, floodplains and rain gardens, full sun or part shade if enough water",
+      "license": "page text, not copied",
+      "published": "undated",
+      "checked": "2026-12-05",
+      "status": "SNIPPET only (fetch returned 404)"
+    },
+    {
+      "id": "inat-api",
+      "name": "iNaturalist API, Lobelia cardinalis (taxon 48038), Ohio (place 31), Flowers annotation",
+      "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=48038&place_id=31&term_id=12&term_value_id=13&date_field=observed&interval=week_of_year",
+      "reputable": true,
+      "shows": "weekly flowering observation counts",
+      "license": "data",
+      "published": "observed: all years to 2026-12-05; second pull 2021-2025",
+      "checked": "2026-12-05",
+      "status": "READ (retrieved 2026-12-05)"
+    },
+    {
+      "id": "inat-fruit",
+      "name": "iNaturalist API, same taxon and place, Fruits or Seeds annotation (term_value_id=14)",
+      "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=48038&place_id=31&term_id=12&term_value_id=14&date_field=observed&interval=week_of_year",
+      "reputable": true,
+      "shows": "weekly fruit and seed observation counts (16 observations)",
+      "license": "data",
+      "published": "observed: all years to 2026-12-05",
+      "checked": "2026-12-05",
+      "status": "READ (retrieved 2026-12-05)"
+    },
+    {
+      "id": "photo-kentucky",
+      "name": "iNaturalist observation 241130242, labelled planting, Kentucky, 2024-08-20 (whole clump in flower)",
+      "url": "https://www.inaturalist.org/observations/241130242",
+      "reputable": true,
+      "shows": "whole clump in flower, about 8 stems, about 13 flower clusters, lance leaves up the stems",
+      "license": "look only, not copied",
+      "published": "2024-08-20",
+      "checked": "2026-12-05",
+      "status": "viewed (image host); observation page itself not opened (bot challenge risk)"
+    },
+    {
+      "id": "photo-louisville",
+      "name": "iNaturalist observation 400576174, Louisville KY, 2026-08-06 (planting by a fence)",
+      "url": "https://www.inaturalist.org/observations/400576174",
+      "reputable": true,
+      "shows": "leafy upright stems with side branches, flowers in the upper part, base hidden",
+      "license": "look only, not copied",
+      "published": "2026-08-06",
+      "checked": "2026-12-05",
+      "status": "viewed (image host)"
+    },
+    {
+      "id": "photo-northampton",
+      "name": "iNaturalist observation 32174469, Northampton MA, 2019-09-05",
+      "url": "https://www.inaturalist.org/observations/32174469",
+      "reputable": true,
+      "shows": "clump of about 6 spikes, base cropped",
+      "license": "look only, not copied",
+      "published": "2019-09-05",
+      "checked": "2026-12-05",
+      "status": "viewed (image host)"
+    },
+    {
+      "id": "photo-holden",
+      "name": "iNaturalist observation 176626568, Holden Arboretum, Kirtland, Ohio, 2023-08-04",
+      "url": "https://www.inaturalist.org/observations/176626568",
+      "reputable": true,
+      "shows": "clump of about 5 flowering stems, shot from above, base cropped",
+      "license": "look only, not copied",
+      "published": "2023-08-04",
+      "checked": "2026-12-05",
+      "status": "viewed (image host)"
+    },
+    {
+      "id": "photo-bud-top",
+      "name": "iNaturalist observation 302714204, Springfield Twp, Ohio, 2025-07-31",
+      "url": "https://www.inaturalist.org/observations/302714204",
+      "reputable": true,
+      "shows": "spike tip from above and side: green spiky bud ball with bracts, red tubular buds opening below",
+      "license": "look only, not copied",
+      "published": "2025-07-31",
+      "checked": "2026-12-05",
+      "status": "viewed (image host)"
+    },
+    {
+      "id": "photo-flower-side",
+      "name": "iNaturalist observation 33461592, Mentor, Ohio, 2019-09-26",
+      "url": "https://www.inaturalist.org/observations/33461592",
+      "reputable": true,
+      "shows": "open flower from the side, red stamen tube arching over three-lobed lower lip, dark capsules lower on the same spike",
+      "license": "look only, not copied",
+      "published": "2019-09-26",
+      "checked": "2026-12-05",
+      "status": "viewed (image host)"
+    },
+    {
+      "id": "photo-flower-above",
+      "name": "iNaturalist observation 305886993, Kirwan Reservoir, Ravenna, Ohio, 2025-08-04",
+      "url": "https://www.inaturalist.org/observations/305886993",
+      "reputable": true,
+      "shows": "spike from above: green bud centre, ring of open flowers with spreading pointed lobes and grey anther tips",
+      "license": "look only, not copied",
+      "published": "2025-08-04",
+      "checked": "2026-12-05",
+      "status": "viewed (image host)"
+    },
+    {
+      "id": "photo-spike-capsules",
+      "name": "iNaturalist observation 7710454, Carlisle Reservation, Ohio, 2017-08-25",
+      "url": "https://www.inaturalist.org/observations/7710454",
+      "reputable": true,
+      "shows": "whole spike: about 12 to 14 open flowers on the upper half, dark brown capsules on the lower half",
+      "license": "look only, not copied",
+      "published": "2017-08-25",
+      "checked": "2026-12-05",
+      "status": "viewed (image host)"
+    },
+    {
+      "id": "photo-fading",
+      "name": "iNaturalist observation 324420860, Superior Township, Ohio, 2025-11-01",
+      "url": "https://www.inaturalist.org/observations/324420860",
+      "reputable": true,
+      "shows": "fading stage: dark crimson withered curled tubes with stamen tubes still standing",
+      "license": "look only, not copied",
+      "published": "2025-11-01",
+      "checked": "2026-12-05",
+      "status": "viewed (image host)"
+    },
+    {
+      "id": "photo-winter-rosette-oh",
+      "name": "iNaturalist observation 331880384, Logan, Ohio, 2025-12-23",
+      "url": "https://www.inaturalist.org/observations/331880384",
+      "reputable": true,
+      "shows": "winter base: glossy green rosette of about 10 to 15 leaves lying on oak leaf litter",
+      "license": "look only, not copied",
+      "published": "2025-12-23",
+      "checked": "2026-12-05",
+      "status": "viewed (image host)"
+    },
+    {
+      "id": "photo-winter-rosette-ct",
+      "name": "iNaturalist observation 335545318, Old Lyme CT, 2024-12-14",
+      "url": "https://www.inaturalist.org/observations/335545318",
+      "reputable": true,
+      "shows": "winter base: dark blue-green narrow-leaved rosette of about 12 leaves among brown leaves and dry grass",
+      "license": "look only, not copied",
+      "published": "2024-12-14",
+      "checked": "2026-12-05",
+      "status": "viewed (image host)"
+    },
+    {
+      "id": "photo-winter-rosette-md",
+      "name": "iNaturalist observation 201746610, Annapolis MD, 2024-02-10",
+      "url": "https://www.inaturalist.org/observations/201746610",
+      "reputable": true,
+      "shows": "winter base in February: light green broad-leaved rosette lying under oak litter",
+      "license": "look only, not copied",
+      "published": "2024-02-10",
+      "checked": "2026-12-05",
+      "status": "viewed (image host)"
+    },
+    {
+      "id": "photo-winter-stem",
+      "name": "iNaturalist observation 335672095, York County PA, 2026-01-18",
+      "url": "https://www.inaturalist.org/observations/335672095",
+      "reputable": true,
+      "shows": "winter stand: one dead brown stem standing in January with about 8 dry capsules on its upper part, no leaves",
+      "license": "look only, not copied",
+      "published": "2026-01-18",
+      "checked": "2026-12-05",
+      "status": "viewed (image host)"
+    },
+    {
+      "id": "photo-spring-stem-oh",
+      "name": "iNaturalist observation 272053937, Columbus OH, 2025-04-21",
+      "url": "https://www.inaturalist.org/observations/272053937",
+      "reputable": true,
+      "shows": "last year's dark red-brown flower stalk still standing on 21 April in woodland litter",
+      "license": "look only, not copied",
+      "published": "2025-04-21",
+      "checked": "2026-12-05",
+      "status": "viewed (image host); identification not checked"
+    },
+    {
+      "id": "photo-spring-offsets-oh",
+      "name": "iNaturalist observation 207490889, Painesville OH, 2024-04-15",
+      "url": "https://www.inaturalist.org/observations/207490889",
+      "reputable": true,
+      "shows": "spring emergence: 3 to 4 bright green rosettes clustered at the base of an old stem, coming through brown litter",
+      "license": "look only, not copied",
+      "published": "2024-04-15",
+      "checked": "2026-12-05",
+      "status": "viewed (image host)"
+    },
+    {
+      "id": "photo-spring-small-oh",
+      "name": "iNaturalist observations 354621561 (Twinsburg OH, 2026-04-26) and 266831901 (Ohio, 2025-03-24)",
+      "url": "https://www.inaturalist.org/observations/354621561",
+      "reputable": true,
+      "shows": "small young plants and yellow-green first shoots on mud in March and April",
+      "license": "look only, not copied",
+      "published": "2026-04-26 and 2025-03-24",
+      "checked": "2026-12-05",
+      "status": "viewed (image host)"
+    },
+    {
+      "id": "photo-leaf-stem",
+      "name": "iNaturalist observation 228730810, Ohio, 2024-07-11",
+      "url": "https://www.inaturalist.org/observations/228730810",
+      "reputable": true,
+      "shows": "single stem by a stream: yellow-green lance leaves 4 to 6 in alternate to just under the spike, about 8 to 9 open flowers, green bud tip with bracts",
+      "license": "look only, not copied",
+      "published": "2024-07-11",
+      "checked": "2026-12-05",
+      "status": "viewed (image host)"
+    },
+    {
+      "id": "owner",
+      "name": "Karen's sheet and decisions",
+      "url": "(owner)",
+      "reputable": false,
+      "shows": "2-4 ft, Jul-Sep, red, short-lived self-seeds; winter-sown jug 6, sown 2026-11-29, planted out 2027 as age 0 plug; wet pocket at bed front; never tidies; no photos yet",
+      "license": "owner",
+      "published": "2026-12-05",
+      "checked": "2026-12-05",
+      "status": "owner"
+    },
+    {
+      "id": "leaves-for-wildlife",
+      "name": "Leaves for Wildlife (native plant nursery, Sunbury, Ohio), Lobelia cardinalis product page",
+      "url": "https://www.leavesforwildlife.com/product-page/cardinal-flower-lobelia-cardinalis",
+      "reputable": false,
+      "shows": "2-4 ft tall and 1-2 ft wide, flowers 1-2 in long, July to September, basal rosette stays all winter, plants usually die after 2-3 blooms, spread by offsets and self-seeding; also says 3-6 ft in one line. Supports sourced numbers; nursery, not a reputable source on its own",
+      "license": "page text, not copied",
+      "published": "undated",
+      "checked": "2026-12-05",
+      "status": "READ (page text in the browser pane)"
+    },
+    {
+      "id": "reddit-failed-to-thrive",
+      "name": "r/NativePlantGardening thread 'cardinal flower failed to thrive' (owner supplied)",
+      "url": "https://www.reddit.com/r/NativePlantGardening/comments/1om36ih/cardinal_flower_failed_to_thrive/",
+      "reputable": false,
+      "shows": "user reports that first-year plants put energy into roots and rosettes and flower in year 2 or 3; anecdote, not used for any number",
+      "license": "not copied",
+      "published": "undated",
+      "checked": "not opened (owner said not to open it)",
+      "status": "owner quote only"
+    }
+  ],
+  "bloomData": {
+    "place": {
+      "name": "Ohio",
+      "inaturalistPlaceId": 31
+    },
+    "weeklyFloweringObservations": {
+      "26": 1,
+      "27": 2,
+      "28": 6,
+      "29": 15,
+      "30": 21,
+      "31": 47,
+      "32": 36,
+      "33": 27,
+      "34": 35,
+      "35": 51,
+      "36": 32,
+      "37": 23,
+      "38": 2,
+      "39": 5,
+      "40": 1,
+      "41": 1,
+      "43": 1,
+      "44": 1
+    },
+    "weeklyFloweringObservations_2021_2025": {
+      "26": 1,
+      "27": 2,
+      "28": 5,
+      "29": 12,
+      "30": 13,
+      "31": 32,
+      "32": 25,
+      "33": 19,
+      "34": 23,
+      "35": 30,
+      "36": 19,
+      "37": 15,
+      "38": 2,
+      "39": 3,
+      "43": 1,
+      "44": 1
+    },
+    "weeklyFruitObservations_allYears": {
+      "32": 2,
+      "33": 2,
+      "34": 3,
+      "35": 2,
+      "36": 1,
+      "37": 3,
+      "42": 1,
+      "43": 1,
+      "44": 1
+    },
+    "note": "Retrieved 2026-12-05 from api.inaturalist.org, taxon 48038, place 31, term_id=12 term_value_id=13 (Flowers). All years: weekly sum 307, API total_results 307 (agree). 2021-2025: weekly sum 203, API total 203 (agree). Fruit annotation: 16 observations. All-years peak week 35 (51), median week 33, quartiles 31 and 35, last week with at least 10 percent of peak (5.1) is week 37; first week at or above 10 percent is 29. 2021-2025 peak week 31 (32; second peak week 35 with 30), median week 33, tail week 37 (10 percent is 3.2; weeks 38 and 39 have 2 and 3). iNaturalist week_of_year may be off by one against floor((day-1)/7)+1. Counts show when people post photographs, not how much is in bloom; observations include some cultivated plants."
+  },
+  "checks": [
+    {
+      "id": "height-typical",
+      "label": "Mature plant height, typical garden range (ft); MDC, UMD, Penn State and MBG (snippet) agree on 2-4 ft",
+      "type": "heightMean",
+      "tier": "gate",
+      "origin": "sourced",
+      "sources": [
+        "mdc",
+        "umd",
+        "psu",
+        "mbg",
+        "owner"
+      ],
+      "params": {
+        "range": [
+          2.0,
+          4.0
+        ]
+      }
+    },
+    {
+      "id": "height-ceiling",
+      "label": "No stem taller than the tallest source (ft); Wildflower Center and Wisconsin give up to 6",
+      "type": "heightMax",
+      "tier": "advisory",
+      "origin": "sourced",
+      "sources": [
+        "wildflower-center",
+        "uw-hort",
+        "tpwd"
+      ],
+      "params": {
+        "max": 6.0
+      }
+    },
+    {
+      "id": "bloom-median-week",
+      "label": "Median bloom week matches Ohio flowering observations (median week 33 in both all years and 2021-2025)",
+      "type": "bloomPercentile",
+      "tier": "gate",
+      "origin": "sourced",
+      "sources": [
+        "inat-api",
+        "umd",
+        "phipps",
+        "wisc-arb"
+      ],
+      "params": {
+        "q": 0.5,
+        "tolerance": 2,
+        "weeks": [
+          26,
+          44
+        ]
+      }
+    },
+    {
+      "id": "bloom-shape",
+      "label": "Weekly bloom curve correlates with Ohio observations (bimodal in 2021-2025: weeks 31 and 35)",
+      "type": "bloomCorrelation",
+      "tier": "advisory",
+      "origin": "tolerance",
+      "sources": [
+        "inat-api"
+      ],
+      "params": {
+        "weeks": [
+          26,
+          44
+        ],
+        "minR": 0.7
+      }
+    },
+    {
+      "id": "winter-stems-stand",
+      "label": "Dry stems with capsules still stand in January (photograph 18 Jan 2026, Pennsylvania; one photograph, no text source)",
+      "type": "winterStanding",
+      "tier": "advisory",
+      "origin": "tolerance",
+      "sources": [
+        "photo-winter-stem",
+        "photo-spring-stem-oh"
+      ],
+      "params": {
+        "stat": "seedHeads",
+        "day": 20,
+        "min": 4
+      }
+    },
+    {
+      "id": "winter-leaves",
+      "label": "Winter leaves lie low: evergreen basal rosette plus litter within 10 in of the ground (UMD, TPWD, Wisconsin photographs); litter speed unknown, treated as slow",
+      "type": "winterLeaves",
+      "tier": "advisory",
+      "origin": "sourced",
+      "sources": [
+        "umd",
+        "tpwd",
+        "usda-guide",
+        "photo-winter-rosette-oh",
+        "photo-winter-rosette-ct",
+        "photo-winter-rosette-md"
+      ],
+      "params": {
+        "day": 20,
+        "minCount": 10,
+        "maxHeightM": 0.25,
+        "minShare": 0.9
+      }
+    },
+    {
+      "id": "plug-year-no-bloom",
+      "label": "Age 0 plug shows no spikes or flowers (owner decision; USDA and Iowa State say year 2, UMD says a few bloom in year 1, so the sourced reading is looser)",
+      "type": "absent",
+      "tier": "gate",
+      "origin": "owner",
+      "sources": [
+        "usda-guide",
+        "iowa-understory",
+        "umd",
+        "bplant",
+        "eloise-butler"
+      ],
+      "params": {
+        "age": 0,
+        "stats": [
+          "heads",
+          "flowers"
+        ]
+      }
+    },
+    {
+      "id": "bloom-end-week",
+      "label": "Last week with at least 10 percent of peak open flowers, set from the iNaturalist Ohio tail (week 37), not from references that run to October",
+      "type": "bloomEnd",
+      "tier": "gate",
+      "origin": "tolerance",
+      "sources": [
+        "inat-api",
+        "ncsu",
+        "mdc",
+        "bbg",
+        "umd",
+        "owner"
+      ],
+      "params": {
+        "fraction": 0.1,
+        "range": [
+          36,
+          38
+        ]
+      }
+    },
+    {
+      "id": "stems-age1",
+      "label": "Stems at age 1: 1, or 2 if large (owner table; no source gives counts)",
+      "type": "ramp",
+      "tier": "advisory",
+      "origin": "owner",
+      "sources": [
+        "owner",
+        "photo-kentucky",
+        "photo-holden",
+        "photo-northampton",
+        "photo-louisville"
+      ],
+      "params": {
+        "stat": "stems",
+        "ages": [
+          1
+        ],
+        "range": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": "stems-age2",
+      "label": "Stems at age 2: 2 to 5 (owner table; no source)",
+      "type": "ramp",
+      "tier": "advisory",
+      "origin": "owner",
+      "sources": [
+        "owner",
+        "photo-kentucky",
+        "photo-holden",
+        "photo-northampton",
+        "photo-louisville"
+      ],
+      "params": {
+        "stat": "stems",
+        "ages": [
+          2
+        ],
+        "range": [
+          2,
+          5
+        ]
+      }
+    },
+    {
+      "id": "stems-age3",
+      "label": "Stems at age 3: 4 to 8 (owner table; photo counts of unknown age 4 to 8 agree)",
+      "type": "ramp",
+      "tier": "advisory",
+      "origin": "owner",
+      "sources": [
+        "owner",
+        "photo-kentucky",
+        "photo-holden",
+        "photo-northampton",
+        "photo-louisville"
+      ],
+      "params": {
+        "stat": "stems",
+        "ages": [
+          3
+        ],
+        "range": [
+          4,
+          8
+        ]
+      }
+    },
+    {
+      "id": "stems-age5",
+      "label": "Stems at age 5: 1 to 12 (owner table; no source)",
+      "type": "ramp",
+      "tier": "advisory",
+      "origin": "owner",
+      "sources": [
+        "owner",
+        "photo-kentucky",
+        "photo-holden",
+        "photo-northampton",
+        "photo-louisville"
+      ],
+      "params": {
+        "stat": "stems",
+        "ages": [
+          5
+        ],
+        "range": [
+          1,
+          12
+        ]
+      }
+    },
+    {
+      "id": "spikes-age3",
+      "label": "Spikes per clump at age 3: 5 to 16 (photo counts 5 to 13 of unknown age; builder plan 6 to 13; low confidence)",
+      "type": "ramp",
+      "tier": "advisory",
+      "origin": "owner",
+      "sources": [
+        "owner",
+        "photo-kentucky",
+        "photo-holden",
+        "photo-northampton",
+        "photo-louisville"
+      ],
+      "params": {
+        "stat": "heads",
+        "ages": [
+          3
+        ],
+        "range": [
+          5,
+          16
+        ]
+      }
+    }
+  ],
+  "note": "Draft written 2026-12-05 before any build was measured. Ranges are the overlap or the typical value of the reputable sources listed in research-report.md; nothing was fitted to a model. peakAge 2 and peakDay 228 (16 August) are proposals: cardinal flower is short-lived, flowers mostly from year 2, and the iNaturalist median week 33 is days 225-231. Stem and spike counts come from four photographs of clumps of unknown age and are advisory. Check types for open flower length, spike length share and rosette evergreenness do not exist in the gate; they are listed under proposedNewTypeChecks and need gate code or a human decision. The first-year-bloom question conflicts between sources, so the plug check is advisory. Dates of two sources are PDF metadata. | Orchestrator, 5 Dec 2026: stem ranges per age are the owner's table, set at plan review before the build was scored (the builder saw the plan, so they are not blind). peakAge set to 3 (plan's peak clump), peakDay 228. Bloom end set from the iNaturalist tail, week 36 to 38. Four checks have no gate type (flower length, spike length, flowers per spike, evergreen rosette) and are kept in review/cardinal-flower/proposed-new-type-checks.json; they are judged by eye or by the builder's tests, not by this gate.",
+  "visual": "Judged by eye, not by gate: erect mostly unbranched raceme of two-lipped tubular red flowers opening bottom to top with a green spiky bud tip, fused red stamen tube arching over the three-lobed lower lip, alternate lance leaves with fine teeth, glossy dark green (sometimes yellow-green or slightly bronze) rosette that stays green in winter, dry capsule-bearing stems standing in winter, offset rosettes around the crown in spring.",
+  "class": "Lobelia"
+}

@@ -176,6 +176,17 @@ const RECORDED = Object.freeze({
   // dropped at band 2. Every band is within about 300 to 800 of its ceiling.
   symphyotrichum: { triangles: [22223, 8837, 4470], draws: [3, 3, 3] },
 
+  // Cardinal flower: three parts at every band for the reason Echinacea gives
+  // above (herbaceous, no wood, so its stems are an instanced kind and the
+  // flowers would float over the rosette without them). A spike is a column of
+  // flower instances, each one geometry carrying the corolla, capsule and bud:
+  // 56 triangles at band 0, 22 at band 1 and 14 at band 2, with the lobes,
+  // ribs and calyx teeth a texture and half or a quarter of the flowers drawn,
+  // larger, at the coarse bands. Inside the whole budget at every band, about
+  // 54% / 33% / 24% of it on the ratchet's seed; the worst of 40 seeds swept
+  // is about 22,808 / 4,688 / 1,808, still inside.
+  lobelia: { triangles: [13572, 3256, 1184], draws: [3, 3, 3] },
+
   // A light plant, about a third of the allowance at band 0: a clump of up to
   // 20 square stems with opposite leaf pairs, and about 62 heads at 146
   // triangles each (a calyx, 22 crossed tube cards, a 64-triangle seed ball with

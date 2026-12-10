@@ -200,6 +200,18 @@ const PEAKS = Object.freeze({
   // leaves). The budget seed carries 56 heads; the most the other four seeds
   // gave was 13,848 / 4,424 / 2,130. A light plant, about a third of the allowance.
   // Three draws at every band for the reason the sibling file gives.
+  // Swept 2026-12 over seeds 'budget', seed-1, seed-5 and seed-12 at ages 3, 5
+  // and 8, every 15 days (and ages 3, 4, 5 and 8 every 5 days for 'budget'):
+  // heaviest at age 5 when every flower of every spike is on the plant, as a
+  // faded flower, a capsule or an open flower, from about day 215 to day 250.
+  // The heaviest of 40 seeds at age 5 costs 22,888 / 6,332 / 2,336, inside the
+  // budget on every band; this entry is the ratchet's seed.
+  lobelia: {
+    age: 5,
+    day: 230,
+    triangles: [17604, 3748, 1668],
+    draws: [3, 3, 3],
+  },
   monarda: {
     age: 5,
     day: 255,
