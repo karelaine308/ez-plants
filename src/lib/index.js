@@ -270,6 +270,25 @@ export {
   createSiphiliticaModel,
   evaluateSiphiliticaModel,
 } from './plants/lobelia/siphilitica-model.js';
+export { Packera } from './plants/packera/packera.js';
+export {
+  AUREA_PROFILE,
+  AUREA_RENDER_ASSUMPTIONS,
+  AUREA_SOURCES,
+} from './plants/packera/aurea.js';
+export {
+  getAureaPhenology,
+  getAureaCareHints,
+  getAureaCalendar,
+  AUREA_CALENDAR,
+  AUREA_CALENDAR_PROVENANCE,
+  AUREA_PHASE_ASSUMPTIONS,
+  AUREA_SEASON_PROFILES,
+} from './plants/packera/phenology.js';
+export {
+  createAureaModel,
+  evaluateAureaModel,
+} from './plants/packera/model.js';
 
 export { Schizachyrium } from './plants/schizachyrium/schizachyrium.js';
 export {

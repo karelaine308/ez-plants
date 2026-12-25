@@ -23,12 +23,15 @@ import {
   LIMELIGHT_SOURCES,
   FISTULOSA_PROFILE,
   FISTULOSA_SOURCES,
+  AUREA_PROFILE,
+  AUREA_SOURCES,
   LYNWOOD_PROFILE,
   LYNWOOD_SOURCES,
   MALEPARTUS_PROFILE,
   MALEPARTUS_SOURCES,
   Miscanthus,
   Monarda,
+  Packera,
   MACULATUM_PROFILE,
   MACULATUM_SOURCES,
   MAGNUS_PROFILE,
@@ -1106,6 +1109,75 @@ export const PLANTS = Object.freeze({
     create(state) {
       return new LobeliaSiphilitica({
         seed: state.seed ?? 1812,
+        leafWind: state.leafWind,
+        maxYears: 20,
+        ageYears: state.age,
+        dayOfYear: state.day,
+        seasonProfile: state.phenologyProfile,
+      });
+    },
+  }),
+
+  'packera-aurea': Object.freeze({
+    id: 'packera-aurea',
+    label: 'Golden ragwort',
+    labelPl: 'Golden ragwort',
+    cultivar: 'Species',
+    species: AUREA_PROFILE.species,
+    kicker: 'Garden digital twin · Sproutline 06',
+    profile: AUREA_PROFILE,
+    sources: AUREA_SOURCES,
+    defaults: Object.freeze({ age: 5, day: 120 }),
+    maxYears: 20,
+    size: Object.freeze({
+      heightM: AUREA_PROFILE.architecture.matureHeightM,
+      radiusM: AUREA_PROFILE.architecture.matureRadiusM,
+    }),
+    bedRadiusM: 0.4,
+    profileControl: Object.freeze({
+      key: 'seasonProfile',
+      label: 'Season timing',
+      options: Object.freeze([
+        ['typical', 'Typical'],
+        ['early', 'Early'],
+        ['late', 'Late'],
+      ]),
+    }),
+    seasons: Object.freeze([
+      { label: 'Winter rosette', day: 20 },
+      { label: 'Buds rising', day: 70 },
+      { label: 'First heads', day: 98 },
+      { label: 'Peak bloom', day: 120 },
+      { label: 'Seed fluff', day: 150 },
+      { label: 'Early summer', day: 175 },
+      { label: 'Summer fade', day: 210 },
+      { label: 'Autumn leaves', day: 290 },
+    ]),
+    stats: Object.freeze([
+      { key: 'visibleStems', label: 'Stalks' },
+      { key: 'visibleLeaves', label: 'Leaves' },
+      { key: 'visibleFlowers', label: 'Open heads' },
+      { key: 'visibleFlowerBuds', label: 'Buds' },
+      { key: 'visibleFadedHeads', label: 'Fading heads' },
+      { key: 'visibleSeedHeads', label: 'Seed heads' },
+      { key: 'visibleLitterLeaves', label: 'Litter leaves' },
+    ]),
+    yieldLine: Object.freeze({
+      label: 'Modelled height × spread',
+      key: 'dimensions',
+      unit: 'm',
+      format: (value) =>
+        value
+          ? `${value.heightM.toFixed(2)} × ${value.spreadM.toFixed(2)} m`
+          : '—',
+      note: 'Each head is one instance: a dish of ray plate with 11 painted rays around a golden disc, a cup of bracts and a white fluff card for the seed head.',
+    }),
+    actions: Object.freeze([]),
+    modelNote:
+      '<strong>A patch of scattered basal rosettes.</strong> Long-stalked, rounded, heart-based leaves lie in a low mat, purplish beneath. In April dark purple stalks with maroon buds rise through it, with small feathery lobed leaves low on the stalk, and open a flat sheet of yellow daisy heads that fade to white fluff by June. The mat thins in summer, new leaves return in autumn and stay green through winter, and the fallen stalks lie as litter until spring.',
+    create(state) {
+      return new Packera({
+        seed: state.seed ?? 1798,
         leafWind: state.leafWind,
         maxYears: 20,
         ageYears: state.age,

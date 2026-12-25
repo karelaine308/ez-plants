@@ -8,8 +8,8 @@
       "reputable": true,
       "access": "sometimes-blocked",
       "cause": "site-block",
-      "seen": "2026-12-05",
-      "observed": "observation grid pages returned a 403 bot challenge; not bypassed; 29 Nov 2026 wild bergamot observation pages: Cloudflare 403 in the browser pane; image hosts loaded fine; 5 Dec 2026 cardinal flower observation page 241130242: Cloudflare 403 in the browser pane, not bypassed",
+      "seen": "2026-12-09",
+      "observed": "observation grid pages returned a 403 bot challenge; not bypassed; 29 Nov 2026 wild bergamot observation pages: Cloudflare 403 in the browser pane; image hosts loaded fine; 5 Dec 2026 cardinal flower observation page 241130242: Cloudflare 403 in the browser pane, not bypassed; 9 Dec 2026 golden ragwort: observation pages 403 again; the API (histogram, counts) and image hosts worked",
       "worksInstead": null,
       "humanNeeds": "photographs and observation lists for a plant, place and month"
     },
@@ -52,9 +52,9 @@
       "reputable": true,
       "access": "sometimes-blocked",
       "cause": "site-block",
-      "seen": "2026-12-05",
-      "observed": "certificate error on both plant-finder addresses; only search snippets were read; certificate error twice on two addresses (Joe Pye review, 2026-11-27); 29 Nov 2026 wild bergamot: certificate error on an address the agent guessed from memory (agent error possible); 5 Dec 2026 cardinal flower: certificate error twice on the plant finder address from a search result (taxonid=278870)",
-      "worksInstead": "a web.archive copy of the plant finder page",
+      "seen": "2026-12-09",
+      "observed": "certificate error on both plant-finder addresses; only search snippets were read; certificate error twice on two addresses (Joe Pye review, 2026-11-27); 29 Nov 2026 wild bergamot: certificate error on an address the agent guessed from memory (agent error possible); 5 Dec 2026 cardinal flower: certificate error twice on the plant finder address from a search result (taxonid=278870); 9 Dec 2026 (golden ragwort): WebFetch certificate error again, but curl and the browser pane read the page",
+      "worksInstead": "plantfinder.mobot.org (FullImageDisplay.aspx?documentid=<id> pages open in the browser pane); curl",
       "humanNeeds": "plant finder page text: height, spread, bloom, winter"
     },
     {
@@ -472,6 +472,116 @@
       "cause": "tool-limit",
       "seen": "2026-12-09",
       "observed": "9 Dec 2026 great blue lobelia: page returned navigation only, no plant text",
+      "worksInstead": null,
+      "humanNeeds": null
+    },
+    {
+      "host": "dnr.maryland.gov",
+      "kind": "state agency PDF",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "site-block",
+      "seen": "2026-12-09",
+      "observed": "403 to WebFetch (Maryland DNR habichat golden ragwort PDF and news.maryland.gov post); a curl retry with a browser user agent was not made (refused by the permission layer)",
+      "worksInstead": null,
+      "humanNeeds": "golden ragwort native plant profile"
+    },
+    {
+      "host": "news.maryland.gov",
+      "kind": "state agency news",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "site-block",
+      "seen": "2026-12-09",
+      "observed": "403 to WebFetch (post 33112)",
+      "worksInstead": null,
+      "humanNeeds": "golden ragwort profile text"
+    },
+    {
+      "host": "biorepo.neonscience.org",
+      "kind": "herbarium portal mirroring Flora of North America",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "site-block",
+      "seen": "2026-12-09",
+      "observed": "403 to WebFetch; FNA text (6-20+ heads per stem) known by snippet only",
+      "worksInstead": null,
+      "humanNeeds": "Flora of North America text for Packera aurea"
+    },
+    {
+      "host": "www.adkinsarboretum.org",
+      "kind": "arboretum nature calendar",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "agent-error",
+      "seen": "2026-12-09",
+      "observed": "404 on an address taken from a search result; page gone",
+      "worksInstead": null,
+      "humanNeeds": "nature calendar entry for ragwort"
+    },
+    {
+      "host": "fandm.edu",
+      "kind": "college page",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "agent-error",
+      "seen": "2026-12-09",
+      "observed": "404 on an address taken from a search result; page gone",
+      "worksInstead": null,
+      "humanNeeds": "golden ragwort page"
+    },
+    {
+      "host": "corpora.tika.apache.org",
+      "kind": "mirror of a USDA document",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "tool-limit",
+      "seen": "2026-12-09",
+      "observed": "DNS failure; not retried",
+      "worksInstead": null,
+      "humanNeeds": "USDA golden ragwort document copy"
+    },
+    {
+      "host": "www.naturehills.com",
+      "kind": "nursery",
+      "reputable": false,
+      "access": "sometimes-blocked",
+      "cause": "site-block",
+      "seen": "2026-12-09",
+      "observed": "429 rate limit",
+      "worksInstead": null,
+      "humanNeeds": "nursery plant size and spacing"
+    },
+    {
+      "host": "dep.wv.gov",
+      "kind": "state agency PDF",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "agent-error",
+      "seen": "2026-12-09",
+      "observed": "404 on an address from a search result",
+      "worksInstead": null,
+      "humanNeeds": "golden ragwort PDF"
+    },
+    {
+      "host": "www.ncwildflower.org",
+      "kind": "native plant society",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "agent-error",
+      "seen": "2026-12-09",
+      "observed": "404 on an address from a search result",
+      "worksInstead": null,
+      "humanNeeds": "golden ragwort page"
+    },
+    {
+      "host": "plantfinder.mobot.org",
+      "kind": "botanical garden image and plant pages",
+      "reputable": true,
+      "access": "ok",
+      "cause": null,
+      "seen": "2026-12-09",
+      "observed": "FullImageDisplay.aspx?documentid=<id> photo pages opened in the browser pane without a challenge (golden ragwort gallery 131706, 132249, 132250, 135908 to 135910, 188344)",
       "worksInstead": null,
       "humanNeeds": null
     }
