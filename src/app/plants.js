@@ -1174,7 +1174,7 @@ export const PLANTS = Object.freeze({
     }),
     actions: Object.freeze([]),
     modelNote:
-      '<strong>A patch of scattered basal rosettes.</strong> Long-stalked, rounded, heart-based leaves lie in a low mat, purplish beneath. In April dark purple stalks with maroon buds rise through it, with small feathery lobed leaves low on the stalk, and open a flat sheet of yellow daisy heads that fade to white fluff by June. The mat thins in summer, new leaves return in autumn and stay green through winter, and the fallen stalks lie as litter until spring.',
+      '<strong>A patch of scattered basal rosettes.</strong> Long-stalked, rounded, heart-based leaves lie in a low mat, purplish beneath. In April dark brownish-purple stalks with maroon buds rise through it, with small feathery lobed leaves low on the stalk, and open a flat sheet of yellow daisy heads that fade to white fluff by June. The mat thins in summer, new leaves return in autumn and stay green through winter, and the fallen stalks lie as litter until spring.',
     create(state) {
       return new Packera({
         seed: state.seed ?? 1798,
