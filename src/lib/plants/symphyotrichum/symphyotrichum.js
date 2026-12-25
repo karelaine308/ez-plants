@@ -9,10 +9,12 @@ import { sharedTexture } from '../../shared-resources.js';
 import {
   createAsterHeadGeometry,
   createAsterHeadTexture,
+  createBentLeafCardGeometry,
   createClaspingLeafTexture,
 } from './geometry.js';
+import { LAEVE_PROFILE } from './laeve.js';
 import { NOVAE_ANGLIAE_PROFILE } from './novaeangliae.js';
-import { createNovaeAngliaeModel, evaluateNovaeAngliaeModel } from './model.js';
+import { createSymphyotrichumModel, evaluateSymphyotrichumModel } from './model.js';
 
 const UP = new THREE.Vector3(0, 1, 0);
 const INSTANCE_KINDS = Object.freeze(['stems', 'leaves', 'heads']);
@@ -74,6 +76,94 @@ const HEAD_WINTER = new THREE.Color(0.8, 0.75, 0.68);
 
 const clamp01 = (value) => THREE.MathUtils.clamp(value, 0, 1);
 
+/**
+ * Everything the renderer draws differently per species: colours, the head
+ * plate and its cache keys, the head material's glow. Each species has its own
+ * cache keys, so two species in one scene never share a plate or a head mesh.
+ */
+const VISUALS = Object.freeze({
+  'novae-angliae': Object.freeze({
+    profile: NOVAE_ANGLIAE_PROFILE,
+    idPrefix: 'symphyotrichum',
+    detailStrideSalt: 'symphyotrichum-novae-angliae-detail',
+    leafName: 'Symphyotrichum_NovaeAngliae_Leaves',
+    leafWindVariant: 'symphyotrichum-novae-angliae-leaves',
+    leafPlateKey: 'symphyotrichum/clasping-leaf',
+    headTextureKey: 'symphyotrichum/head-rays',
+    headTextureOptions: Object.freeze({}),
+    headGeometryKey: 'symphyotrichum/head',
+    headStyle: null,
+    headEmissive: 0x3b2a5c,
+    headEmissiveIntensity: 0.75,
+    discAged: null,
+    stemGreen: STEM_GREEN,
+    stemRed: STEM_RED,
+    stemDry: STEM_DRY,
+    stemWeathered: STEM_WEATHERED,
+    leafGreen: LEAF_GREEN,
+    leafYoung: LEAF_GREEN,
+    leafTuft: LEAF_TUFT_PURPLE,
+    leafYellow: LEAF_YELLOW,
+    leafDead: LEAF_DEAD,
+    litterFresh: LEAF_LITTER_FRESH,
+    litterOld: LEAF_LITTER_OLD,
+    headOldTint: HEAD_OPEN_OLD,
+    basalLitterRoom: 1,
+    fadedHeads: false,
+  }),
+  laeve: Object.freeze({
+    profile: LAEVE_PROFILE,
+    idPrefix: 'symphyotrichum-laeve',
+    detailStrideSalt: 'symphyotrichum-laeve-detail',
+    leafName: 'Symphyotrichum_Laeve_Leaves',
+    leafWindVariant: 'symphyotrichum-laeve-leaves',
+    leafPlateKey: 'symphyotrichum-laeve/clasping-leaf',
+    // A small clasping base, about half the old flap width (Karen, 25 Dec 2026).
+    leafPlateOptions: Object.freeze({ earHalfWidth: 0.42, earHeight: 0.05, earCentre: 0.04 }),
+    headTextureKey: 'symphyotrichum-laeve/head-rays',
+    // 20 rays (sources 15 to 30; Karen photo, 10 Dec 2026), a 192 px cell, rays that leave visible gaps.
+    headTextureOptions: Object.freeze({ size: 192, rays: 20, rayFill: 0.74, name: 'Symphyotrichum_Laeve_HeadPlate' }),
+    headGeometryKey: 'symphyotrichum-laeve/head',
+    // Pale blue-violet rays (lit hex about #9a96d4), yellow disc, green bracts.
+    headStyle: Object.freeze({
+      rayCentre: 0x948fd6,
+      rayTip: 0x8782cc,
+      discBase: 0xe3bf3a,
+      discApex: 0xebc93f,
+      puff: 0xd3c2a2,
+      // Unopened buds: green bracts with a violet tinge (Karen photo, 10 Dec 2026).
+      budGreen: 0x949cae,
+      budTipMix: 0x8a82d6,
+      budTipAmount: 0.55,
+    }),
+    headEmissive: 0x34347a,
+    headEmissiveIntensity: 0.3,
+    // Purplish red (#8e3b4a) once a head fades; the disc stays yellow while it is open.
+    discAged: new THREE.Color(0x8e3b4a),
+    stemGreen: new THREE.Color(0x8aa07c),
+    branchGreen: new THREE.Color(0xa6c096),
+    keepBranches: true,
+    bentLeaves: true,
+    // Near-band heads use a pentagon of ray plate (5 triangles, not 6) to pay for denser clusters.
+    nearHeadSides: 5,
+    stemRed: new THREE.Color(0x8a7a76),
+    stemDry: new THREE.Color(0x6a5846),
+    stemWeathered: new THREE.Color(0x5a4c40),
+    leafGreen: new THREE.Color(0x729d80),
+    leafYoung: new THREE.Color(0x9cc08a),
+    leafTuft: new THREE.Color(0x6f9a82),
+    leafYellow: new THREE.Color(0x9aa070),
+    leafDead: new THREE.Color(0x4a3426),
+    litterFresh: new THREE.Color(0x9b8660),
+    litterOld: new THREE.Color(0x5e4630),
+    headOldTint: new THREE.Color(0.96, 0.92, 1),
+    basalLitterRoom: 2,
+    fadedHeads: true,
+  }),
+});
+
+const SPECIES_KEYS = Object.freeze({ 'novae-angliae': 'novae-angliae', laeve: 'laeve' });
+
 const RAY_MORPH_VERSION = 'symphyotrichum-head-ray-morph-v2';
 
 /**
@@ -84,7 +174,7 @@ const RAY_MORPH_VERSION = 'symphyotrichum-head-ray-morph-v2';
  * coneflower's ray morph (rule 7 forbids importing it); the attribute names
  * `magnusRay` and `magnusHead` are the shared contract.
  */
-function installHeadMorph(material, { shadowPass = false } = {}) {
+function installHeadMorph(material, { shadowPass = false, discAged = null } = {}) {
   const previousCompile = material.onBeforeCompile.bind(material);
   const previousCacheKey = material.customProgramCacheKey.bind(material);
   material.onBeforeCompile = (shader, renderer) => {
@@ -145,11 +235,18 @@ attribute vec3 magnusBudColor;${shadowPass ? '' : '\nvarying float vMagnusGlow;'
   float magnusTintBlue = mod(magnusInstanceTint.b, 2.0);
   vColor.r *= magnusTintRed / max(magnusInstanceTint.r, 0.000001);
   vColor.b *= magnusTintBlue / max(magnusInstanceTint.b, 0.000001);
-#endif`,
+${
+  discAged
+    ? `  // The disc (neither ray nor puff) goes purplish red as a head fades and sets seed.
+  float magnusIsDisc = (1.0 - magnusRay) * (1.0 - magnusHead);
+  vColor.rgb = mix(vColor.rgb, vec3(${discAged.r.toFixed(4)}, ${discAged.g.toFixed(4)}, ${discAged.b.toFixed(4)}), magnusIsDisc * magnusHeadVisibility);
+`
+    : ''
+}#endif`,
       );
   };
   material.customProgramCacheKey = () =>
-    `${previousCacheKey()}|${RAY_MORPH_VERSION}|${shadowPass ? 'shadow' : 'surface'}`;
+    `${previousCacheKey()}|${RAY_MORPH_VERSION}|${shadowPass ? 'shadow' : 'surface'}${discAged ? '|disc-aged' : ''}`;
   material.needsUpdate = true;
   return setInstanceDeformation(material, MAGNUS_HEAD_DEFORMATION);
 }
@@ -166,23 +263,34 @@ attribute vec3 magnusBudColor;${shadowPass ? '' : '\nvarying float vMagnusGlow;'
  */
 export class Symphyotrichum extends PlantRenderer {
   #model;
+  #species;
+  #visual;
 
   constructor(options = {}) {
-    const cultivar = options.cultivar ?? NOVAE_ANGLIAE_PROFILE.cultivar;
-    if (cultivar !== NOVAE_ANGLIAE_PROFILE.cultivar) {
+    // A species key, or what `serialize()` writes (its Latin name beside a `speciesKey`).
+    const requested = options.speciesKey ?? options.species ?? 'novae-angliae';
+    const species =
+      Object.keys(VISUALS).find((key) => key === requested || VISUALS[key].profile.species === requested) ??
+      requested;
+    if (!Object.hasOwn(SPECIES_KEYS, species)) {
+      throw new RangeError(`species must be one of ${Object.keys(SPECIES_KEYS).join(', ')}`);
+    }
+    const visual = VISUALS[species];
+    const cultivar = options.cultivar ?? visual.profile.cultivar;
+    if (cultivar !== visual.profile.cultivar) {
       throw new RangeError('This renderer currently supports only the straight species profile.');
     }
-    const leafPlate = sharedTexture('symphyotrichum/clasping-leaf', {}, createClaspingLeafTexture);
+    const leafPlate = sharedTexture(visual.leafPlateKey, visual.leafPlateOptions ?? {}, createClaspingLeafTexture);
     super({
-      profile: NOVAE_ANGLIAE_PROFILE,
+      profile: visual.profile,
       organKinds: INSTANCE_KINDS,
       namePrefix: 'Symphyotrichum',
-      detailStrideSalt: 'symphyotrichum-novae-angliae-detail',
-      plantId: options.plantId ?? `symphyotrichum:${options.seed ?? 1790}`,
+      detailStrideSalt: visual.detailStrideSalt,
+      plantId: options.plantId ?? `${visual.idPrefix}:${options.seed ?? 1790}`,
       seed: options.seed ?? 1790,
-      maxYears: options.maxYears ?? NOVAE_ANGLIAE_PROFILE.architecture.modelHorizonYears,
+      maxYears: options.maxYears ?? visual.profile.architecture.modelHorizonYears,
       ageYears: options.ageYears ?? 5,
-      dayOfYear: options.dayOfYear ?? 266,
+      dayOfYear: options.dayOfYear ?? (species === 'laeve' ? 258 : 266),
       assets: options.assets ?? {},
       defaultLeafPlate: leafPlate,
       extraStateKeys: ['seasonProfile', 'offsetDays'],
@@ -194,9 +302,11 @@ export class Symphyotrichum extends PlantRenderer {
         ...options.leafWind,
       },
     });
+    this.#species = species;
+    this.#visual = visual;
     this.seasonProfile = options.seasonProfile ?? 'typical';
     this.offsetDays = options.offsetDays ?? 0;
-    this.#model = createNovaeAngliaeModel({ seed: this.seed, maxYears: this.maxYears });
+    this.#model = createSymphyotrichumModel(species, { seed: this.seed, maxYears: this.maxYears });
     this._initialiseEvents(options.events ?? []);
     this._runtime.identities = new Map();
 
@@ -211,19 +321,23 @@ export class Symphyotrichum extends PlantRenderer {
 
   #createMaterials() {
     const leaf = createLeafMaterialSet({
-      name: 'Symphyotrichum_NovaeAngliae_Leaves',
+      name: this.#visual.leafName,
       map: this._assets.leaf.map,
       tint: this._assets.leaf.tint,
       alphaTest: this._assets.leaf.alphaTest,
       roundedNormals: true,
       wind: this._leafWind,
-      windVariant: 'symphyotrichum-novae-angliae-leaves',
+      windVariant: this.#visual.leafWindVariant,
     });
     this._resources.trackMaterial(leaf.surface);
     this._resources.trackMaterial(leaf.depth);
     this._resources.trackMaterial(leaf.distance);
     this._protect('_headTexture');
-    this._headTexture = sharedTexture('symphyotrichum/head-rays', {}, createAsterHeadTexture);
+    this._headTexture = sharedTexture(
+      this.#visual.headTextureKey,
+      this.#visual.headTextureOptions,
+      createAsterHeadTexture,
+    );
     const head = installHeadMorph(
       keepAuthoredNormalsOnBackFaces(
         this._material({
@@ -236,10 +350,11 @@ export class Symphyotrichum extends PlantRenderer {
           metalness: 0,
           // Seen from behind or from above a head's back must still read violet
           // (a small constant glow), never near black.
-          emissive: 0x3b2a5c,
-          emissiveIntensity: 0.75,
+          emissive: this.#visual.headEmissive,
+          emissiveIntensity: this.#visual.headEmissiveIntensity,
         }),
       ),
+      { discAged: this.#visual.discAged },
     );
     head.alphaToCoverage = true;
     this._materials = {
@@ -278,8 +393,9 @@ export class Symphyotrichum extends PlantRenderer {
       for (const axis of shoot.axes) add('stems', axis.points.length - 1);
       add('leaves', Math.ceil(shoot.leaves.length * LEAF_POOL_HEADROOM));
       add('heads', shoot.heads.length);
+      if (this.#model.speciesKey === 'laeve') add('stems', shoot.heads.length * 2);  // stalks (up to 2 segments)
     }
-    add('leaves', this.#model.basalLeaves.length);
+    add('leaves', this.#model.basalLeaves.length * this.#visual.basalLitterRoom);
     this._sizeInstancePool({ historicalCounts, annualOrganCounts: new Map(), unknownYearCounts });
   }
 
@@ -292,11 +408,17 @@ export class Symphyotrichum extends PlantRenderer {
     });
     this._addInstancedOrgan('leaves', {
       name: 'Symphyotrichum_ClaspingLeaves',
-      geometry: this._sharedGeometry(
-        'shared/leaf-card',
-        { roundedNormals: this._assets.leaf.roundedNormals },
-        createLeafCardGeometry,
-      ),
+      geometry: this.#visual.bentLeaves
+        ? this._sharedGeometry(
+            'symphyotrichum-laeve/bent-leaf-card',
+            { roundedNormals: this._assets.leaf.roundedNormals, bend: 0.45 },
+            createBentLeafCardGeometry,
+          )
+        : this._sharedGeometry(
+            'shared/leaf-card',
+            { roundedNormals: this._assets.leaf.roundedNormals },
+            createLeafCardGeometry,
+          ),
       material: this._materials.leaf,
       group: this._leafGroup,
     });
@@ -305,9 +427,14 @@ export class Symphyotrichum extends PlantRenderer {
     leaves.customDistanceMaterial = this._materials.leafDistance;
     this._addInstancedOrgan('heads', {
       name: 'Symphyotrichum_Capitula',
-      geometries: HEAD_LADDER.map((rung, level) =>
-        this._sharedGeometry(`symphyotrichum/head-${level}`, rung, createAsterHeadGeometry),
-      ),
+      geometries: HEAD_LADDER.map((rung0, level) => {
+        const rung = level === 0 && this.#visual.nearHeadSides ? { ...rung0, sides: this.#visual.nearHeadSides } : rung0;
+        return this._sharedGeometry(
+          `${this.#visual.headGeometryKey}-${level}`,
+          this.#visual.headStyle ? { ...rung, style: this.#visual.headStyle } : rung,
+          createAsterHeadGeometry,
+        );
+      }),
       material: this._materials.head,
       group: this._flowerGroup,
       receivesShadow: false,
@@ -327,25 +454,31 @@ export class Symphyotrichum extends PlantRenderer {
   }
 
   #stemColour(axis, phenology) {
+    const v = this.#visual;
     if (axis.cohort === 'dry') {
-      return STEM_DRY.clone().lerp(STEM_WEATHERED, clamp01(axis.weathering * 0.8));
+      return v.stemDry.clone().lerp(v.stemWeathered, clamp01(axis.weathering * 0.8));
     }
     const reddish = axis.kind === 'main' ? 0.25 : 0.1;
-    return STEM_GREEN.clone().lerp(STEM_RED, reddish).lerp(STEM_DRY, clamp01(phenology.dryProgress * 0.9));
+    const green = (axis.kind === 'branch' || axis.kind === 'stalk') && v.branchGreen ? v.branchGreen : v.stemGreen;
+    return green.clone().lerp(v.stemRed, reddish).lerp(v.stemDry, clamp01(phenology.dryProgress * 0.9));
   }
 
   #leafColour(leaf, phenology) {
+    const v = this.#visual;
     if (leaf.litter) {
       // Last year's litter (still lying in spring) is old; this year's darkens through autumn.
       const old = leaf.autumnProgress >= 1 && phenology.dayOfYear < 200 ? 1 : clamp01(phenology.autumnProgress);
-      return LEAF_LITTER_FRESH.clone().lerp(LEAF_LITTER_OLD, old * 0.85);
+      return v.litterFresh.clone().lerp(v.litterOld, old * 0.85);
     }
-    const colour = LEAF_GREEN.clone();
+    const colour = v.leafGreen.clone();
+    // Young leaves (the first-year plug) are a lighter green.
+    if (leaf.young) colour.lerp(v.leafYoung, clamp01(leaf.young));
     if (leaf.kind === 'basal') {
-      return colour.lerp(LEAF_TUFT_PURPLE, 0.3 * leaf.tuft);
+      colour.lerp(v.leafTuft, 0.3 * leaf.tuft);
+      if (!leaf.senescence) return colour;
     }
-    colour.lerp(LEAF_YELLOW, clamp01(leaf.senescence));
-    colour.lerp(LEAF_DEAD, clamp01((leaf.autumnProgress - 0.1) * 1.3));
+    colour.lerp(v.leafYellow, clamp01(leaf.senescence));
+    colour.lerp(v.leafDead, clamp01((leaf.autumnProgress - 0.1) * 1.3));
     return colour;
   }
 
@@ -355,7 +488,9 @@ export class Symphyotrichum extends PlantRenderer {
         return HEAD_BUD.clone();
       case 'opening':
       case 'open':
-        return HEAD_OPEN.clone().lerp(HEAD_OPEN_OLD, clamp01(head.maturity * 1.6));
+        return HEAD_OPEN.clone().lerp(this.#visual.headOldTint, clamp01(head.maturity * 1.6));
+      case 'faded':
+        return HEAD_OPEN.clone().lerp(this.#visual.headOldTint, 1);
       case 'seed':
         return HEAD_SEED.clone();
       default:
@@ -366,13 +501,16 @@ export class Symphyotrichum extends PlantRenderer {
   #setAxis(axis, phenology) {
     // At the coarsest band only half the short side branches are drawn (the same
     // stable subset every time); their heads and leaves carry on.
-    if (axis.kind === 'branch' && this._detail.leafStride >= 5 && this._organDetailScale(axis.id, 2, 1) <= 0) {
+    if (axis.kind === 'branch' && !this.#visual.keepBranches && this._detail.leafStride >= 5 && this._organDetailScale(axis.id, 2, 1) <= 0) {
       return 0;
     }
     const segment = new THREE.Object3D();
     let written = 0;
-    for (let index = 0; index < axis.points.length - 1; index += STEM_SECTION_STRIDE) {
-      const endIndex = Math.min(index + STEM_SECTION_STRIDE, axis.points.length - 1);
+    // Far bands draw each twig and stalk arc with a third of the segments (the arc stays smooth at that distance).
+    const stride =
+      this.#visual.keepBranches && axis.kind !== 'main' && this._detail.organLevel >= 2 ? (axis.kind === 'branch' ? 5 : 3) : STEM_SECTION_STRIDE;
+    for (let index = 0; index < axis.points.length - 1; index += stride) {
+      const endIndex = Math.min(index + stride, axis.points.length - 1);
       const start = vector(axis.points[index]);
       const end = vector(axis.points[endIndex]);
       if (start.distanceToSquared(end) <= 1e-12) continue;
@@ -415,7 +553,7 @@ export class Symphyotrichum extends PlantRenderer {
     const colour = this.#headColour(head);
     // Two red units flag a spent head, showing its puff; two blue units per quantised step
     // carry ray visibility. The shader restores the seasonal remainders.
-    if (head.stage === 'seed' || head.stage === 'winter') colour.r += 2;
+    if (head.stage === 'seed' || head.stage === 'winter' || head.stage === 'faded') colour.r += 2;
     colour.b += Math.round(clamp01(head.rayVisibility) * 255) * 2;
     this._writeInstance(
       'heads',
@@ -437,6 +575,7 @@ export class Symphyotrichum extends PlantRenderer {
     let visibleFlowers = 0;
     let visibleFlowerBuds = 0;
     let visibleSeedHeads = 0;
+    let visibleFadedHeads = 0;
     this._instancePool.suppress(this._detail.dropKinds);
 
     for (const axis of snapshot.axes) {
@@ -460,6 +599,7 @@ export class Symphyotrichum extends PlantRenderer {
       visibleHeads += 1;
       if (head.stage === 'bud') visibleFlowerBuds += 1;
       else if (head.stage === 'open' || head.stage === 'opening') visibleFlowers += 1;
+      else if (head.stage === 'faded') visibleFadedHeads += 1;
       else visibleSeedHeads += 1;
     }
     this._instancePool.commitFrame();
@@ -475,12 +615,13 @@ export class Symphyotrichum extends PlantRenderer {
       visibleFlowers,
       visibleFlowerBuds,
       visibleSeedHeads,
+      ...(this.#visual.fadedHeads ? { visibleFadedHeads } : {}),
       ...this._drawCallStats(),
     };
   }
 
   _evaluate() {
-    return evaluateNovaeAngliaeModel(this.#model, {
+    return evaluateSymphyotrichumModel(this.#model, {
       ageYears: this.ageYears,
       dayOfYear: this.dayOfYear,
       events: this._events,
@@ -514,8 +655,9 @@ export class Symphyotrichum extends PlantRenderer {
     return {
       schemaVersion: 1,
       type: 'Symphyotrichum',
+      speciesKey: this.#species,
       plantId: this._plantId,
-      species: NOVAE_ANGLIAE_PROFILE.species,
+      species: this.#visual.profile.species,
       cultivar: this.cultivar,
       seed: this.seed,
       maxYears: this.maxYears,

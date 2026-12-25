@@ -1,0 +1,545 @@
+{
+ "plant": "packera",
+ "class": "Packera",
+ "peakAge": 5,
+ "peakDay": 120,
+ "stats": {
+  "heads": "visibleHeads",
+  "flowers": "visibleFlowers",
+  "stems": "visibleStems",
+  "seedHeads": "visibleSeedHeads",
+  "height": "dimensions.heightM"
+ },
+ "sources": [
+  {
+   "id": "mobot",
+   "name": "Missouri Botanical Garden Plant Finder, Packera aurea",
+   "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?kempercode=l350",
+   "reputable": true,
+   "shows": "height 0.5-2.5 ft, spread 0.5-1.5 ft, bloom April, sun full to part, water medium to wet, basal foliage evergreen to semi-evergreen in zones 6-8, photo gallery (read via curl; browser redirects to plantfinder.mobot.org)",
+   "license": "unknown",
+   "published": "undated",
+   "checked": "2026-12-09",
+   "status": "ok (WebFetch gave certificate error; curl and browser worked)"
+  },
+  {
+   "id": "mobot-img-131706",
+   "name": "MoBot gallery: Landscape view (in flower, early spring)",
+   "url": "https://plantfinder.mobot.org/FullImageDisplay.aspx?documentid=131706",
+   "reputable": true,
+   "shows": "whole mat in flower",
+   "license": "unknown",
+   "published": "undated",
+   "checked": "2026-12-09",
+   "status": "ok"
+  },
+  {
+   "id": "mobot-img-132250",
+   "name": "MoBot gallery: Landscape view (in flower)",
+   "url": "https://plantfinder.mobot.org/FullImageDisplay.aspx?documentid=132250",
+   "reputable": true,
+   "shows": "whole mat in flower",
+   "license": "unknown",
+   "published": "undated",
+   "checked": "2026-12-09",
+   "status": "ok"
+  },
+  {
+   "id": "mobot-img-132249",
+   "name": "MoBot gallery: Overall plant (in flower, close frame)",
+   "url": "https://plantfinder.mobot.org/FullImageDisplay.aspx?documentid=132249",
+   "reputable": true,
+   "shows": "stalks, stem leaves, heads",
+   "license": "unknown",
+   "published": "undated",
+   "checked": "2026-12-09",
+   "status": "ok"
+  },
+  {
+   "id": "mobot-img-135908",
+   "name": "MoBot gallery: Landscape view, spring (stalks emerging)",
+   "url": "https://plantfinder.mobot.org/FullImageDisplay.aspx?documentid=135908",
+   "reputable": true,
+   "shows": "early spring mat with litter and dark purple rising stalks",
+   "license": "unknown",
+   "published": "undated",
+   "checked": "2026-12-09",
+   "status": "ok"
+  },
+  {
+   "id": "ncsu",
+   "name": "NC State Extension Plant Toolbox, Packera aurea",
+   "url": "https://plants.ces.ncsu.edu/plants/packera-aurea/common-name/golden-ragwort",
+   "reputable": true,
+   "shows": "height 0.5-2.5 ft, width 0.5-1.5 ft, leaves 2-4 in heart-shaped reddish purple below, broadleaf evergreen / semi-evergreen, basal leaves remain in mild winter, moist to occasionally wet, full sun to partial shade, growth rate Medium",
+   "license": "unknown",
+   "published": "undated",
+   "checked": "2026-12-09",
+   "status": "ok"
+  },
+  {
+   "id": "umd",
+   "name": "University of Maryland Extension, golden groundsel or golden ragwort",
+   "url": "https://extension.umd.edu/resource/golden-groundsel-or-golden-ragwort",
+   "reputable": true,
+   "shows": "foliage to 6 in, flowering stems to 2.5 ft, April-May, spreads slowly by rhizomes",
+   "license": "unknown",
+   "published": "2023-03-06",
+   "checked": "2026-12-09",
+   "status": "ok"
+  },
+  {
+   "id": "psu",
+   "name": "Penn State Extension, rain garden plants: golden ragwort",
+   "url": "https://extension.psu.edu/rain-garden-plants-golden-ragwort",
+   "reputable": true,
+   "shows": "12 in, April to May, evergreen basal leaves with purple tint beneath, wet/moist",
+   "license": "unknown",
+   "published": "2026-06-25",
+   "checked": "2026-12-09",
+   "status": "ok"
+  },
+  {
+   "id": "npt",
+   "name": "Native Plant Trust Plant Finder, Packera aurea",
+   "url": "https://plantfinder.nativeplanttrust.org/plant/Packera-aurea",
+   "reputable": true,
+   "shows": "8-16 in tall, 10-30 in spread, wet to average, sun to part shade",
+   "license": "unknown",
+   "published": "undated",
+   "checked": "2026-12-09",
+   "status": "ok"
+  },
+  {
+   "id": "lbj",
+   "name": "Lady Bird Johnson Wildflower Center, Packera aurea",
+   "url": "https://www.wildflower.org/plants/result.php?id_plant=PAAU3",
+   "reputable": true,
+   "shows": "stems 1-3 ft, bloom Mar-Aug (range-wide), evergreen, sun/part shade/shade, moist, divide in spring",
+   "license": "unknown",
+   "published": "2026-06-30",
+   "checked": "2026-12-09",
+   "status": "ok"
+  },
+  {
+   "id": "illwf",
+   "name": "Illinois Wildflowers, Golden Ragwort",
+   "url": "https://illinoiswildflowers.info/woodland/plants/gold_ragwort.htm",
+   "reputable": true,
+   "shows": "rosette 6-8 in across, blades 2-3 in long and 2 in wide, petiole as long as blade, 2-3 alternate stem leaves, 6-16 rays, bloom about 3 weeks mid to late spring, rhizomes or stolons",
+   "license": "unknown",
+   "published": "undated",
+   "checked": "2026-12-09",
+   "status": "ok (head width garbled in fetch)"
+  },
+  {
+   "id": "mnwf",
+   "name": "Minnesota Wildflowers, Golden Ragwort",
+   "url": "https://www.minnesotawildflowers.info/flower/golden-ragwort",
+   "reputable": false,
+   "shows": "12-30 in, head about 3/4 in, 8-13 rays, May-July (northern range)",
+   "license": "unknown",
+   "published": "undated",
+   "checked": "2026-12-09",
+   "status": "ok"
+  },
+  {
+   "id": "mdc",
+   "name": "Missouri Department of Conservation, Ragworts (Groundsels)",
+   "url": "https://mdc.mo.gov/discover-nature/field-guide/ragworts-groundsels",
+   "reputable": true,
+   "shows": "to 2.5 ft, April-June, stolons and self-seeding, marble-sized fuzzy seed heads",
+   "license": "unknown",
+   "published": "undated",
+   "checked": "2026-12-09",
+   "status": "ok"
+  },
+  {
+   "id": "tnyards",
+   "name": "UT Gardens / Tennessee Smart Yards",
+   "url": "https://tnyards.utk.edu/packera-aurea-senecio-aureus/",
+   "reputable": true,
+   "shows": "1-3 ft, moderate rhizome spread, forms large colonies",
+   "license": "unknown",
+   "published": "2021-02-09",
+   "checked": "2026-12-09",
+   "status": "ok"
+  },
+  {
+   "id": "jerseyyards",
+   "name": "Jersey-Friendly Yards, Packera aurea",
+   "url": "https://www.jerseyyards.org/plant/packera-aurea/",
+   "reputable": true,
+   "shows": "0.5-2.5 ft, spread 0.5-1.5 ft, growth rate Fast, semi-evergreen",
+   "license": "unknown",
+   "published": "2020-04-10",
+   "checked": "2026-12-09",
+   "status": "ok"
+  },
+  {
+   "id": "inat-hist",
+   "name": "iNaturalist weekly flowering histogram, Packera aurea (taxon 116329), Ohio (place 31)",
+   "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=116329&place_id=31&term_id=12&term_value_id=13&date_field=observed&interval=week_of_year",
+   "reputable": true,
+   "shows": "weekly Flowers-annotated counts",
+   "license": "CC (per observation)",
+   "published": "undated",
+   "observed": "all years to 2026-12-09; recent five complete years 2021-2025",
+   "checked": "2026-12-09",
+   "status": "ok"
+  },
+  {
+   "id": "inat-winter-2021",
+   "name": "iNaturalist observation 67862949, Madison OH, 10 Jan 2021 (photo viewed via image host)",
+   "url": "https://www.inaturalist.org/observations/67862949",
+   "reputable": true,
+   "shows": "green rosette leaves in January on leaf litter",
+   "license": "per observation",
+   "published": "2021-01-10",
+   "checked": "2026-12-09",
+   "status": "page is Cloudflare 403; photo host loaded"
+  },
+  {
+   "id": "inat-winter-2024",
+   "name": "iNaturalist observation 200735951, Geauga Co. OH, 16 Feb 2024 (photo viewed via image host)",
+   "url": "https://www.inaturalist.org/observations/200735951",
+   "reputable": true,
+   "shows": "green rosette leaves in February among oak leaf litter",
+   "license": "per observation",
+   "published": "2024-02-16",
+   "checked": "2026-12-09",
+   "status": "page is Cloudflare 403; photo host loaded"
+  },
+  {
+   "id": "owner",
+   "name": "Owner decisions and plant list",
+   "url": "",
+   "reputable": false,
+   "shows": "1-2 ft, part shade to sun, medium to moist, April-May, clumps at least 3 years old, spread wider more than taller",
+   "license": "owner",
+   "published": "undated",
+   "checked": "2026-12-09",
+   "status": "ok"
+  },
+  {
+   "id": "mgnv",
+   "name": "Master Gardeners of Northern Virginia (Virginia Cooperative Extension program), Packera aurea sheet",
+   "url": "https://mgnv.org/wp-content/uploads/2026/02/Packera_aurea.2026.pdf",
+   "reputable": true,
+   "shows": "evergreen only with adequate moisture and in milder winters; stalks about 2 ft; spreads by rhizomes and often stolons",
+   "license": "unknown",
+   "published": "Jan 2026",
+   "checked": "2026-12-09",
+   "status": "ok"
+  },
+  {
+   "id": "mdc-ragworts",
+   "name": "Missouri Department of Conservation field guide, ragworts and groundsels",
+   "url": "https://mdc.mo.gov/discover-nature/field-guide/ragworts-groundsels",
+   "reputable": true,
+   "shows": "genus-level: basal rosette may or may not be present at flowering; seed heads look like marble-sized fuzzy dandelion heads",
+   "license": "unknown",
+   "published": "undated",
+   "checked": "2026-12-09",
+   "status": "ok"
+  },
+  {
+   "id": "gobotany",
+   "name": "Go Botany (Native Plant Trust), Packera aurea",
+   "url": "https://gobotany.nativeplanttrust.org/species/packera/aurea/",
+   "reputable": true,
+   "shows": "four or more flower heads per flowering stem; stolons on some plants",
+   "license": "unknown",
+   "published": "undated",
+   "checked": "2026-12-09",
+   "status": "ok"
+  },
+  {
+   "id": "usanpn",
+   "name": "USA National Phenology Network, Packera aurea",
+   "url": "https://mynpn.usanpn.org/npnapps/species/Packera/aurea",
+   "reputable": true,
+   "shows": "fruit has a tuft of white fluff and changes to brown",
+   "license": "unknown",
+   "published": "undated",
+   "checked": "2026-12-09",
+   "status": "ok"
+  },
+  {
+   "id": "tnky-atlas",
+   "name": "Tennessee-Kentucky Plant Atlas, Packera aurea",
+   "url": "https://tennessee-kentucky.plantatlas.usf.edu/plant/species/1574",
+   "reputable": true,
+   "shows": "lists the leaf as deciduous (conflicts with other sources)",
+   "license": "unknown",
+   "published": "undated",
+   "checked": "2026-12-09",
+   "status": "ok"
+  },
+  {
+   "id": "louisville-msd",
+   "name": "Louisville and Jefferson County MSD, golden ragwort",
+   "url": "https://louisvillemsd.org/node/28818",
+   "reputable": true,
+   "shows": "basal foliage as groundcover through the growing season",
+   "license": "unknown",
+   "published": "undated",
+   "checked": "2026-12-09",
+   "status": "ok"
+  },
+  {
+   "id": "dawes",
+   "name": "Dawes Arboretum, Packera aurea",
+   "url": "https://dawesarb.arboretumexplorer.org/taxon-18955.aspx",
+   "reputable": true,
+   "shows": "Ohio arboretum record: bloom April, purple underside, zone 3",
+   "license": "unknown",
+   "published": "record updated 2 Dec 2026",
+   "checked": "2026-12-09",
+   "status": "ok"
+  },
+  {
+   "id": "chadwick",
+   "name": "Chadwick Arboretum (Ohio State), native plant chart 2020",
+   "url": "https://chadwickarboretum.osu.edu/sites/chadwick/files/imce/pdf/NATIVE_chart_grow-condition_pollinators_2020.pdf",
+   "reputable": true,
+   "shows": "Ohio list gives bloom April to July",
+   "license": "unknown",
+   "published": "2020",
+   "checked": "2026-12-09",
+   "status": "ok"
+  },
+  {
+   "id": "loudoun",
+   "name": "Loudoun Wildlife Conservancy, golden ragwort article",
+   "url": "https://loudounwildlife.org/2017/07/golden-groundsel-ragwort-packera-aurea/",
+   "reputable": true,
+   "shows": "semi-evergreen; divide in very early spring",
+   "license": "unknown",
+   "published": "1 Jul 2017",
+   "checked": "2026-12-09",
+   "status": "ok"
+  },
+  {
+   "id": "plantaddicts",
+   "name": "Plant Addicts, golden ragwort (nursery)",
+   "url": "https://plantaddicts.com/golden-ragwort",
+   "reputable": false,
+   "shows": "mat 18-24 in wide; pot sizes (nursery, supporting source only)",
+   "license": "unknown",
+   "published": "undated",
+   "checked": "2026-12-09",
+   "status": "ok"
+  },
+  {
+   "id": "sciotogardens",
+   "name": "Scioto Gardens (Delaware, OH), golden ragwort (nursery)",
+   "url": "https://shop.sciotogardens.com/products/packera-senecio-aurea-1",
+   "reputable": false,
+   "shows": "1 gal at $14.99, in stock 9 Dec 2026; no plant size given (nursery, supporting source only)",
+   "license": "unknown",
+   "published": "checked 9 Dec 2026",
+   "checked": "2026-12-09",
+   "status": "ok"
+  },
+  {
+   "id": "prairiemoon",
+   "name": "Prairie Moon Nursery, Packera aurea",
+   "url": "https://www.prairiemoon.com/packera-aurea-golden-ragwort",
+   "reputable": false,
+   "shows": "plug and pot sizes (nursery, not local)",
+   "license": "unknown",
+   "published": "undated",
+   "checked": "2026-12-09",
+   "status": "ok"
+  },
+  {
+   "id": "inat-month",
+   "name": "iNaturalist API monthly flowering histogram, Ohio",
+   "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=116329&place_id=31&date_field=observed&interval=month_of_year",
+   "reputable": true,
+   "shows": "Ohio observations by month: Apr 1474, May 1252, Jun 151, Jul 51, Aug 31, Sep 33, Oct 70, Nov 24 (observation counts, not bloom amount)",
+   "license": "CC BY-NC (per observer)",
+   "published": "API",
+   "checked": "2026-12-09",
+   "status": "ok"
+  },
+  {
+   "id": "owner-photos",
+   "name": "Owner-supplied reference photos (provenance not stated)",
+   "url": null,
+   "reputable": false,
+   "shows": "three spring-in-bloom photographs sent by Karen on 10 Dec 2026: whole clump, close head, side view of a corymb; not copied",
+   "license": "owner",
+   "published": "10 Dec 2026",
+   "checked": "2026-12-10",
+   "status": "ok",
+   "note": "viewed in chat, not stored"
+  }
+ ],
+ "bloomData": {
+  "place": {
+   "name": "Ohio, US",
+   "inaturalistPlaceId": 31
+  },
+  "weeklyFloweringObservations": {
+   "13": 2,
+   "14": 5,
+   "15": 15,
+   "16": 17,
+   "17": 60,
+   "18": 45,
+   "19": 50,
+   "20": 40,
+   "21": 24,
+   "22": 8,
+   "23": 3,
+   "24": 3,
+   "27": 2
+  },
+  "weeklyFloweringObservationsLast5Years2021to2025": {
+   "14": 3,
+   "15": 3,
+   "16": 6,
+   "17": 28,
+   "18": 18,
+   "19": 27,
+   "20": 13,
+   "21": 8,
+   "22": 5,
+   "23": 1
+  },
+  "note": "Weekly sums equal the API totals (274 all years, 112 for 2021-2025). Week = floor((day-1)/7)+1: week 14 = Apr 2-8, 17 = Apr 23-29, 18 = Apr 30-May 6, 22 = May 28-Jun 3. Median week 18 in both sets. Counts show when people post photos. The single week-27 record is an outlier (possible second bloom or misdated)."
+ },
+ "checks": [
+  {
+   "id": "bloom-median",
+   "label": "Median flowering week (Ohio iNaturalist)",
+   "type": "bloomPercentile",
+   "tier": "gate",
+   "origin": "sourced",
+   "sources": [
+    "inat-hist"
+   ],
+   "params": {
+    "q": 0.5,
+    "tolerance": 2,
+    "weeks": [
+     13,
+     24
+    ]
+   }
+  },
+  {
+   "id": "bloom-end",
+   "label": "Last week with at least 10 percent of peak: week 22 (all years) or 22 (2021-2025)",
+   "type": "bloomEnd",
+   "tier": "gate",
+   "origin": "tolerance",
+   "sources": [
+    "inat-hist"
+   ],
+   "params": {
+    "fraction": 0.1,
+    "range": [
+     21,
+     23
+    ]
+   }
+  },
+  {
+   "id": "bloom-owner",
+   "label": "Owner decision: April to May bloom (weeks 14-22)",
+   "type": "bloomEnd",
+   "tier": "advisory",
+   "origin": "owner",
+   "sources": [
+    "owner",
+    "umd",
+    "psu",
+    "mobot"
+   ],
+   "params": {
+    "fraction": 0.1,
+    "range": [
+     21,
+     22
+    ]
+   }
+  },
+  {
+   "id": "bloom-correlation",
+   "label": "Weekly shape correlation with iNaturalist Ohio",
+   "type": "bloomCorrelation",
+   "tier": "advisory",
+   "origin": "tolerance",
+   "sources": [
+    "inat-hist"
+   ],
+   "params": {
+    "weeks": [
+     13,
+     24
+    ],
+    "minR": 0.75
+   }
+  },
+  {
+   "id": "flower-stem-height",
+   "label": "Flowering stem height, typical 1 to 2 ft (MoBot stems 1-2 ft; overlap of MoBot, NC State, NPT is 8-16 in total plant)",
+   "type": "heightMean",
+   "tier": "advisory",
+   "origin": "sourced",
+   "sources": [
+    "mobot",
+    "ncsu",
+    "npt",
+    "lbj"
+   ],
+   "params": {
+    "range": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "flower-stem-max",
+   "label": "Tallest flowering stem about 2.5 ft",
+   "type": "heightMax",
+   "tier": "gate",
+   "origin": "sourced",
+   "sources": [
+    "umd",
+    "mdc",
+    "ncsu",
+    "mobot"
+   ],
+   "params": {
+    "max": 2.5
+   }
+  },
+  {
+   "id": "winter-leaves",
+   "label": "Basal leaves stay green in winter, within about 0.25 m of ground (UMD foliage to 6 in)",
+   "type": "winterLeaves",
+   "tier": "advisory",
+   "origin": "tolerance",
+   "sources": [
+    "mobot",
+    "ncsu",
+    "inat-winter-2021",
+    "inat-winter-2024",
+    "umd"
+   ],
+   "params": {
+    "day": 20,
+    "minCount": 10,
+    "maxHeightM": 0.25,
+    "minShare": 0.9
+   }
+  }
+ ],
+ "note": "Draft written before any build, then edited at plan review on 9 Dec 2026 (ranges fixed before any build is scored). peakAge 5 (the age the catalog height is read at) and peakDay 120 (Apr 30, start of iNaturalist median week 18; peak week 17 is Apr 23-29). Dropped checks: head-width (headWidth is not a gate check type; head width 0.75 to 1 in is tested in the plant's own test and by eye), winterStanding and seed head checks (no source says stalks or seed fluff stand through winter), stem and head ramps (no source gives stems per plant by age or per-year spread; heads per stalk 6 to 12 is an eyeballed photo count plus Go Botany 4+ and FNA 6-20+ snippet, so it is a modeling decision, not a gate range), leaf-geometry checks (headFraction, leavesLow, leafFreeTop, leafElevation): a groundcover rosette with a flat corymb does not fit them. Kept: bloom median, bloom end, bloom correlation, flowering stem max, flowering stem height and winterLeaves (advisory). Moisture and sun belong to the catalog only. Owner (Karen) says the plant fades in summer; no source confirms it, so it is an owner observation. Owner clumps are at least 3 years old; no per-year width or stalk count exists in any source or from the owner.",
+ "visual": "Judged by eye. Karen's verdicts (24 Dec 2026): after four look changes the heads read as soft separate-rayed golden daisies ('much better'), the leaf mat is a low dense carpet wider than the stalk patch, and 'the rest looks great'; brown litter that floated above the soil was fixed; early-spring stalks now start brown-purple (about #4E2D30, eyeballed from MoBot photo 135909 and her observation), green from the base up by about day 110, and she confirmed 'looks right'. Not yet judged: planner lighting (step 5a), ray tip curl (not modelled), summer fade depth (owner observation, unsourced), seed fluff duration (unsourced), age 1 bloom (a guess). Reference: owner-supplied photos, provenance not stated."
+}

@@ -53,6 +53,16 @@ const PLANTS = readdirSync(join(REPO, 'src/lib/plants'), {
   .sort();
 
 /**
+ * A second species in a genus folder has its own entry file: `[folder, file, class]`.
+ * Great blue lobelia is a copy of cardinal flower's spike class and is swept by name.
+ */
+const EXTRA_PLANTS = Object.freeze({
+  'lobelia-siphilitica': ['lobelia', 'lobelia-siphilitica', 'LobeliaSiphilitica'],
+});
+PLANTS.push(...Object.keys(EXTRA_PLANTS));
+PLANTS.sort();
+
+/**
  * The bakes each species is swept at, as `[seed, dayOfYear]`.
  *
  * Enough of the calendar to reach every organ kind the library bakes: eight of
@@ -140,9 +150,18 @@ const EXPECTED = Object.freeze({
   'pycnanthemum/heads': ['subset'],
   'pycnanthemum/leaves': ['subset'],
   'pycnanthemum/stems': ['subset'],
+  'lobelia-siphilitica/flowers': ['subset'],
+  'lobelia-siphilitica/leaves': ['subset'],
+  'lobelia-siphilitica/stems': ['subset'],
+  'solidago/heads': ['subset'],
+  'solidago/leaves': ['subset'],
+  'solidago/stems': ['subset'],
   'monarda/heads': ['subset'],
   'monarda/leaves': ['subset'],
   'monarda/stems': ['subset'],
+  'packera/heads': ['subset'],
+  'packera/leaves': ['subset'],
+  'packera/stems': ['subset'],
   'ratibida/heads': ['subset'],
   'ratibida/leaves': ['subset'],
   'ratibida/stems': ['subset'],
@@ -199,10 +218,15 @@ const EXPECTED = Object.freeze({
 const DEGENERATE_AXIS = Object.freeze({ 'thuja/sprays': 2 });
 
 async function createPlant(name, options = {}) {
+  const [folder, file, className] = EXTRA_PLANTS[name] ?? [
+    name,
+    name,
+    name[0].toUpperCase() + name.slice(1),
+  ];
   const module = await import(
-    new URL(`../src/lib/plants/${name}/${name}.js`, import.meta.url).href
+    new URL(`../src/lib/plants/${folder}/${file}.js`, import.meta.url).href
   );
-  const Plant = module[name[0].toUpperCase() + name.slice(1)];
+  const Plant = module[className];
   return new Plant({ ageYears: 5, ...options });
 }
 
@@ -667,7 +691,7 @@ test('the compositional path has a majority of organ kinds to serve', () => {
     [],
     'a kind stopped composing; it cannot share one allocation across its bands',
   );
-  assert.equal(Object.keys(EXPECTED).length, 54);
+  assert.equal(Object.keys(EXPECTED).length, 63);
 });
 
 test('the reconstruction margin is reported, not merely asserted', () => {

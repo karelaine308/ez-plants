@@ -1,6 +1,6 @@
 {
   "note": "Where agents could and could not fetch sources, and why. Entries come from agent reports and are unverified until a person or a later run confirms them. access: ok, sometimes-blocked, always-blocked. cause: site-block (the site refused the agent), tool-limit (the fetch tool could not handle it), agent-error (the agent used a wrong address or id). A host marked always-blocked is dropped from the preferred list. Only site-block entries are places the owner has to visit; the rest are fixed by changing how the work is done.",
-  "updated": "2026-12-09",
+  "updated": "2026-12-25",
   "hosts": [
     {
       "host": "www.inaturalist.org",
@@ -8,8 +8,8 @@
       "reputable": true,
       "access": "sometimes-blocked",
       "cause": "site-block",
-      "seen": "2026-12-05",
-      "observed": "observation grid pages returned a 403 bot challenge; not bypassed; 29 Nov 2026 wild bergamot observation pages: Cloudflare 403 in the browser pane; image hosts loaded fine; 5 Dec 2026 cardinal flower observation page 241130242: Cloudflare 403 in the browser pane, not bypassed",
+      "seen": "2026-12-09",
+      "observed": "observation grid pages returned a 403 bot challenge; not bypassed; 29 Nov 2026 wild bergamot observation pages: Cloudflare 403 in the browser pane; image hosts loaded fine; 5 Dec 2026 cardinal flower observation page 241130242: Cloudflare 403 in the browser pane, not bypassed; 9 Dec 2026 golden ragwort: observation pages 403 again; the API (histogram, counts) and image hosts worked",
       "worksInstead": null,
       "humanNeeds": "photographs and observation lists for a plant, place and month"
     },
@@ -52,9 +52,9 @@
       "reputable": true,
       "access": "sometimes-blocked",
       "cause": "site-block",
-      "seen": "2026-12-05",
-      "observed": "certificate error on both plant-finder addresses; only search snippets were read; certificate error twice on two addresses (Joe Pye review, 2026-11-27); 29 Nov 2026 wild bergamot: certificate error on an address the agent guessed from memory (agent error possible); 5 Dec 2026 cardinal flower: certificate error twice on the plant finder address from a search result (taxonid=278870)",
-      "worksInstead": "a web.archive copy of the plant finder page",
+      "seen": "2026-12-09",
+      "observed": "certificate error on both plant-finder addresses; only search snippets were read; certificate error twice on two addresses (Joe Pye review, 2026-11-27); 29 Nov 2026 wild bergamot: certificate error on an address the agent guessed from memory (agent error possible); 5 Dec 2026 cardinal flower: certificate error twice on the plant finder address from a search result (taxonid=278870); 9 Dec 2026 (golden ragwort): WebFetch certificate error again, but curl and the browser pane read the page; 9 Dec 2026 smooth blue aster page (kempercode g420): certificate error, so the site refused the agent again; the 2009 copy at webarchive.library.unt.edu returned empty",
+      "worksInstead": "plantfinder.mobot.org (FullImageDisplay.aspx?documentid=<id> pages open in the browser pane); curl",
       "humanNeeds": "plant finder page text: height, spread, bloom, winter"
     },
     {
@@ -63,8 +63,8 @@
       "reputable": true,
       "access": "sometimes-blocked",
       "cause": "tool-limit",
-      "seen": "2026-12-05",
-      "observed": "plant guide PDF redirects to plants.sc.egov.usda.gov and the fetch tool could not read it; 5 Dec 2026 cardinal flower plant guide PDF redirects to plants.sc.egov.usda.gov and only opened with pdftotext (tool limit)",
+      "seen": "2026-12-09",
+      "observed": "plant guide PDF redirects to plants.sc.egov.usda.gov and the fetch tool could not read it; 5 Dec 2026 cardinal flower plant guide PDF redirects to plants.sc.egov.usda.gov and only opened with pdftotext (tool limit); 9 Dec 2026 great blue lobelia: plant guide PDF address redirects to plants.sc.egov.usda.gov; the PDF text was read with pdftotext (fetch tool could not read PDFs); 9 Dec 2026 SYLA3 profile and plants.sc.egov.usda.gov plantguide pg_sylal3.pdf: page shell only, script-rendered, no plant text (USDA data not obtained)",
       "worksInstead": null,
       "humanNeeds": "the plant guide PDF text"
     },
@@ -85,10 +85,10 @@
       "reputable": true,
       "access": "sometimes-blocked",
       "cause": "unknown",
-      "seen": "2026-11-26",
-      "observed": "a native plant fact page came back empty",
+      "seen": "2026-12-09",
+      "observed": "a native plant fact page came back empty; 9 Dec 2026 great blue lobelia: the native plants fact sheet PDF (Great_blue_lobelia.pdf) returned an empty fetch, and curl got an HTML page, not a PDF (refused or challenge); not retried by other means; 9 Dec 2026 smooth blue aster plant facts page https://www.canr.msu.edu/nativeplants/plant_facts/smooth_blue_aster empty to the fetch tool a third time (and its .../uploads/files/1Native_Plants_reupload/Smooth_blue_aster.pdf); the spread line came from the owner",
       "worksInstead": null,
-      "humanNeeds": "height, spread, bloom, winter"
+      "humanNeeds": "height, spread, bloom, winter; height, spread, bloom, winter, first-flowering wording for smooth blue aster (seed 2nd-3rd year, plugs 1st-2nd)"
     },
     {
       "host": "www.prairiemoon.com",
@@ -96,8 +96,8 @@
       "reputable": false,
       "access": "ok",
       "cause": "agent-error",
-      "seen": "2026-11-26",
-      "observed": "a 404 came from a guessed address; use the address from a search result, never guess one",
+      "seen": "2026-12-25",
+      "observed": "a 404 came from a guessed address; use the address from a search result, never guess one; 25 Dec 2026 a guessed smooth blue aster species address returned 404 (agent error); the address from search results (symphyotrichum-laeve-smooth-blue-aster) was read",
       "worksInstead": null,
       "humanNeeds": null
     },
@@ -162,8 +162,8 @@
       "reputable": false,
       "access": "ok",
       "cause": null,
-      "seen": "2026-11-26",
-      "observed": "worked in the coneflower runs",
+      "seen": "2026-12-09",
+      "observed": "worked in the coneflower runs; 9 Dec 2026 great blue lobelia: guessed address gt_bl_lobelia.htm gave 404; the working address is /wetland/plants/gb_lobeliax.htm",
       "worksInstead": null,
       "humanNeeds": null
     },
@@ -173,8 +173,8 @@
       "reputable": false,
       "access": "ok",
       "cause": null,
-      "seen": "2026-11-26",
-      "observed": "worked in the coneflower runs",
+      "seen": "2026-12-09",
+      "observed": "worked in the coneflower runs; 9 Dec 2026 great blue lobelia: guessed address /flower/great-blue-lobelia gave 404; the working address is /flower/blue-lobelia",
       "worksInstead": null,
       "humanNeeds": null
     },
@@ -228,8 +228,8 @@
       "reputable": true,
       "access": "sometimes-blocked",
       "cause": "tool-limit",
-      "seen": "2026-11-29",
-      "observed": "returned an empty page twice to the fetch tool; very slow to load even for the owner; 29 Nov 2026 USDA wild bergamot plant guide (cs_mofi.pdf) copy came back empty",
+      "seen": "2026-12-09",
+      "observed": "returned an empty page twice to the fetch tool; very slow to load even for the owner; 29 Nov 2026 USDA wild bergamot plant guide (cs_mofi.pdf) copy came back empty; 9 Dec 2026 great blue lobelia: the 2008 Missouri Botanical Garden plant finder copy returned an empty page; search snippet only; 9 Dec 2026 2009 archive copy of the Missouri Botanical Garden smooth blue aster page returned empty",
       "worksInstead": null,
       "humanNeeds": "a screenshot of the plant page"
     },
@@ -404,8 +404,8 @@
       "reputable": true,
       "access": "always-blocked",
       "cause": "site-block",
-      "seen": "2026-11-30",
-      "observed": "Cloudflare challenge in the browser pane on the calico aster treatment; not bypassed. Karen saved the treatment as a PDF on 1 Dec 2026, which was read instead.",
+      "seen": "2026-12-09",
+      "observed": "Cloudflare challenge in the browser pane on the calico aster treatment; not bypassed. Karen saved the treatment as a PDF on 1 Dec 2026, which was read instead.; 9 Dec 2026 smooth blue aster var. laeve treatment: 403 to the fetch tool and the browser pane (site refused)",
       "worksInstead": "the owner saved a PDF copy",
       "humanNeeds": "flora treatments (leaf base, variety traits)"
     },
@@ -415,8 +415,8 @@
       "reputable": true,
       "access": "sometimes-blocked",
       "cause": "tool-limit",
-      "seen": "2026-11-30",
-      "observed": "403 to the fetch tool on a guessed taxon address (the guess was the agent error)",
+      "seen": "2026-12-09",
+      "observed": "403 to the fetch tool on a guessed taxon address (the guess was the agent error); 9 Dec 2026 smooth blue aster taxon page flora_id=1 taxon_id=250066665: Cloudflare \"Just a moment\" bot challenge, not bypassed (site refused)",
       "worksInstead": null,
       "humanNeeds": "flora treatments"
     },
@@ -426,8 +426,8 @@
       "reputable": false,
       "access": "sometimes-blocked",
       "cause": "tool-limit",
-      "seen": "2026-11-30",
-      "observed": "403 to the fetch tool",
+      "seen": "2026-12-25",
+      "observed": "403 to the fetch tool; 25 Dec 2026 smooth blue aster page: cookie-banner page with no usable whole-plant photo",
       "worksInstead": null,
       "humanNeeds": null
     },
@@ -441,6 +441,248 @@
       "observed": "connection refused",
       "worksInstead": null,
       "humanNeeds": null
+    },
+    {
+      "host": "www.mountvernon.org",
+      "kind": "historic garden plant finder",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "site-block",
+      "seen": "2026-12-09",
+      "observed": "9 Dec 2026 great blue lobelia: plant finder page returned 403",
+      "worksInstead": null,
+      "humanNeeds": "plant finder page text for great blue lobelia"
+    },
+    {
+      "host": "www.journals.uchicago.edu",
+      "kind": "publisher",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "site-block",
+      "seen": "2026-12-09",
+      "observed": "9 Dec 2026 great blue lobelia: two pollination journal pages (doi 10.1086/718386 and 688961) returned 403",
+      "worksInstead": null,
+      "humanNeeds": "Johnston 1991 and other pollination papers (flower duration)"
+    },
+    {
+      "host": "apps.allencentennialgarden.wisc.edu",
+      "kind": "university garden",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "tool-limit",
+      "seen": "2026-12-09",
+      "observed": "9 Dec 2026 great blue lobelia: page returned navigation only, no plant text",
+      "worksInstead": null,
+      "humanNeeds": null
+    },
+    {
+      "host": "dnr.maryland.gov",
+      "kind": "state agency PDF",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "site-block",
+      "seen": "2026-12-09",
+      "observed": "403 to WebFetch (Maryland DNR habichat golden ragwort PDF and news.maryland.gov post); a curl retry with a browser user agent was not made (refused by the permission layer)",
+      "worksInstead": null,
+      "humanNeeds": "golden ragwort native plant profile"
+    },
+    {
+      "host": "news.maryland.gov",
+      "kind": "state agency news",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "site-block",
+      "seen": "2026-12-09",
+      "observed": "403 to WebFetch (post 33112)",
+      "worksInstead": null,
+      "humanNeeds": "golden ragwort profile text"
+    },
+    {
+      "host": "biorepo.neonscience.org",
+      "kind": "herbarium portal mirroring Flora of North America",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "site-block",
+      "seen": "2026-12-09",
+      "observed": "403 to WebFetch; FNA text (6-20+ heads per stem) known by snippet only",
+      "worksInstead": null,
+      "humanNeeds": "Flora of North America text for Packera aurea"
+    },
+    {
+      "host": "www.adkinsarboretum.org",
+      "kind": "arboretum nature calendar",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "agent-error",
+      "seen": "2026-12-09",
+      "observed": "404 on an address taken from a search result; page gone",
+      "worksInstead": null,
+      "humanNeeds": "nature calendar entry for ragwort"
+    },
+    {
+      "host": "fandm.edu",
+      "kind": "college page",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "agent-error",
+      "seen": "2026-12-09",
+      "observed": "404 on an address taken from a search result; page gone",
+      "worksInstead": null,
+      "humanNeeds": "golden ragwort page"
+    },
+    {
+      "host": "corpora.tika.apache.org",
+      "kind": "mirror of a USDA document",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "tool-limit",
+      "seen": "2026-12-09",
+      "observed": "DNS failure; not retried",
+      "worksInstead": null,
+      "humanNeeds": "USDA golden ragwort document copy"
+    },
+    {
+      "host": "www.naturehills.com",
+      "kind": "nursery",
+      "reputable": false,
+      "access": "sometimes-blocked",
+      "cause": "site-block",
+      "seen": "2026-12-09",
+      "observed": "429 rate limit",
+      "worksInstead": null,
+      "humanNeeds": "nursery plant size and spacing"
+    },
+    {
+      "host": "dep.wv.gov",
+      "kind": "state agency PDF",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "agent-error",
+      "seen": "2026-12-09",
+      "observed": "404 on an address from a search result",
+      "worksInstead": null,
+      "humanNeeds": "golden ragwort PDF"
+    },
+    {
+      "host": "www.ncwildflower.org",
+      "kind": "native plant society",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "agent-error",
+      "seen": "2026-12-09",
+      "observed": "404 on an address from a search result",
+      "worksInstead": null,
+      "humanNeeds": "golden ragwort page"
+    },
+    {
+      "host": "plantfinder.mobot.org",
+      "kind": "botanical garden image and plant pages",
+      "reputable": true,
+      "access": "ok",
+      "cause": null,
+      "seen": "2026-12-09",
+      "observed": "FullImageDisplay.aspx?documentid=<id> photo pages opened in the browser pane without a challenge (golden ragwort gallery 131706, 132249, 132250, 135908 to 135910, 188344)",
+      "worksInstead": null,
+      "humanNeeds": null
+    },
+    {
+      "host": "cdnsciencepub.com",
+      "kind": "journal (Biology of Canadian Weeds 130, Solidago nemoralis)",
+      "reputable": true,
+      "access": "always-blocked",
+      "cause": "site-block",
+      "seen": "2026-12-10",
+      "observed": "WebFetch 403, then the browser showed a Cloudflare 'Just a moment' challenge; not bypassed. Karen copied the PDF into review/gray-goldenrod and it was read with pdftotext",
+      "worksInstead": null,
+      "humanNeeds": "the PDF of doi 10.4141/P03-200 (rhizome length, spread rate, stems per caudex, first-year bloom)"
+    },
+    {
+      "host": "fsus.ncbg.unc.edu",
+      "kind": "Flora of the Southeast (Lepidoptera host records)",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "site-block",
+      "seen": "2026-12-10",
+      "observed": "403 once for taxon 6398; not retried",
+      "worksInstead": null,
+      "humanNeeds": "the moth and butterfly host count for Solidago nemoralis"
+    },
+    {
+      "host": "www.leavesforwildlife.com",
+      "kind": "retailer product page",
+      "reputable": false,
+      "access": "sometimes-blocked",
+      "cause": "tool-limit",
+      "seen": "2026-12-25",
+      "observed": "the fetch returned only the page title; the wildlife wording came from Karen's pasted quote; 25 Dec 2026 https://www.leavesforwildlife.com/shop is a dynamic product list that could not be read; Karen pasted the smooth aster text (2 to 3 ft tall, spread 1 to 3 ft) on 10 Dec 2026",
+      "worksInstead": "Karen's pasted text; text pasted by the owner",
+      "humanNeeds": "the smooth aster product page text and date"
+    },
+    {
+      "host": "powo.science.kew.org",
+      "kind": "botanical database (Kew)",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "site-block",
+      "seen": "2026-12-09",
+      "observed": "9 Dec 2026 taxon urn:lsid:ipni.org:names:247114-2: 403 (site refused); content seen only as search snippets",
+      "worksInstead": null,
+      "humanNeeds": "native range and nativity of Symphyotrichum laeve"
+    },
+    {
+      "host": "genebank.ilri.org",
+      "kind": "gene bank taxon database (USDA GRIN mirror)",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "tool-limit",
+      "seen": "2026-12-09",
+      "observed": "9 Dec 2026 taxonomydetail?id=406893 timed out at 30 seconds",
+      "worksInstead": null,
+      "humanNeeds": "taxonomy and distribution of Symphyotrichum laeve"
+    },
+    {
+      "host": "uwaterloo.ca",
+      "kind": "university herbarium key (Astereae Lab)",
+      "reputable": true,
+      "access": "ok",
+      "cause": "agent-error",
+      "seen": "2026-12-09",
+      "observed": "9 Dec 2026 a guessed var-concinnum address returned 404 (the agent guessed it); the var. laeve page was read",
+      "worksInstead": null,
+      "humanNeeds": null
+    },
+    {
+      "host": "natlands.org",
+      "kind": "land trust (Natural Lands)",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "tool-limit",
+      "seen": "2026-12-25",
+      "observed": "25 Dec 2026 smooth blue aster page: cookie-banner page with no usable whole-plant photo",
+      "worksInstead": null,
+      "humanNeeds": "a whole-plant photograph in flower"
+    },
+    {
+      "host": "cornellbotanicgardens.org",
+      "kind": "botanical garden",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "tool-limit",
+      "seen": "2026-12-25",
+      "observed": "25 Dec 2026 smooth blue aster page: cookie-banner page with no usable whole-plant photo",
+      "worksInstead": null,
+      "humanNeeds": "a whole-plant photograph in flower"
+    },
+    {
+      "host": "plants.sc.egov.usda.gov",
+      "kind": "government plant guide PDF host",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "tool-limit",
+      "seen": "2026-12-09",
+      "observed": "9 Dec 2026 plantguide pg_sylal3.pdf: page shell only, no plant text",
+      "worksInstead": null,
+      "humanNeeds": "plant guide text: hardiness, wetland status, flowering from seed"
     }
   ]
 }

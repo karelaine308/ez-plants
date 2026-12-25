@@ -186,11 +186,46 @@ export {
   NOVAE_ANGLIAE_CALENDAR_PROVENANCE,
   NOVAE_ANGLIAE_PHASE_ASSUMPTIONS,
   NOVAE_ANGLIAE_SEASON_PROFILES,
+  getLaeveCalendar,
+  getLaeveCareHints,
+  getLaevePhenology,
+  LAEVE_CALENDAR,
+  LAEVE_CALENDAR_PROVENANCE,
+  LAEVE_PHASE_ASSUMPTIONS,
 } from './plants/symphyotrichum/phenology.js';
 export {
   createNovaeAngliaeModel,
   evaluateNovaeAngliaeModel,
+  createSymphyotrichumModel,
+  evaluateSymphyotrichumModel,
+  SYMPHYOTRICHUM_SPECIES_KEYS,
 } from './plants/symphyotrichum/model.js';
+export {
+  LAEVE_MODEL_PARAMS,
+  LAEVE_PROFILE,
+  LAEVE_RENDER_ASSUMPTIONS,
+  LAEVE_SOURCES,
+} from './plants/symphyotrichum/laeve.js';
+
+export { Solidago } from './plants/solidago/solidago.js';
+export {
+  NEMORALIS_PROFILE,
+  NEMORALIS_RENDER_ASSUMPTIONS,
+  NEMORALIS_SOURCES,
+} from './plants/solidago/nemoralis.js';
+export {
+  getNemoralisPhenology,
+  getNemoralisCareHints,
+  getNemoralisCalendar,
+  NEMORALIS_CALENDAR,
+  NEMORALIS_CALENDAR_PROVENANCE,
+  NEMORALIS_PHASE_ASSUMPTIONS,
+  NEMORALIS_SEASON_PROFILES,
+} from './plants/solidago/phenology.js';
+export {
+  createNemoralisModel,
+  evaluateNemoralisModel,
+} from './plants/solidago/model.js';
 
 export { Monarda } from './plants/monarda/monarda.js';
 export {
@@ -270,6 +305,44 @@ export {
   createTenuifoliumModel,
   evaluateTenuifoliumModel,
 } from './plants/pycnanthemum/model.js';
+export { LobeliaSiphilitica } from './plants/lobelia/lobelia-siphilitica.js';
+export {
+  SIPHILITICA_PROFILE,
+  SIPHILITICA_RENDER_ASSUMPTIONS,
+  SIPHILITICA_SOURCES,
+} from './plants/lobelia/siphilitica.js';
+export {
+  getSiphiliticaPhenology,
+  getSiphiliticaCareHints,
+  getSiphiliticaCalendar,
+  SIPHILITICA_CALENDAR,
+  SIPHILITICA_CALENDAR_PROVENANCE,
+  SIPHILITICA_PHASE_ASSUMPTIONS,
+  SIPHILITICA_SEASON_PROFILES,
+} from './plants/lobelia/siphilitica-phenology.js';
+export {
+  createSiphiliticaModel,
+  evaluateSiphiliticaModel,
+} from './plants/lobelia/siphilitica-model.js';
+export { Packera } from './plants/packera/packera.js';
+export {
+  AUREA_PROFILE,
+  AUREA_RENDER_ASSUMPTIONS,
+  AUREA_SOURCES,
+} from './plants/packera/aurea.js';
+export {
+  getAureaPhenology,
+  getAureaCareHints,
+  getAureaCalendar,
+  AUREA_CALENDAR,
+  AUREA_CALENDAR_PROVENANCE,
+  AUREA_PHASE_ASSUMPTIONS,
+  AUREA_SEASON_PROFILES,
+} from './plants/packera/phenology.js';
+export {
+  createAureaModel,
+  evaluateAureaModel,
+} from './plants/packera/model.js';
 
 export { Schizachyrium } from './plants/schizachyrium/schizachyrium.js';
 export {

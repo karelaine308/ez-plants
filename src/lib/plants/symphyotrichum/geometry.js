@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 
+import { createLeafCardGeometry } from '../../leaf-geometry.js';
 import { finishGeometry, validatePositiveInteger } from '../../organ-geometry.js';
 
 const clamp01 = (value) => Math.max(0, Math.min(1, value));
@@ -24,23 +25,40 @@ function finishTexture(data, width, height, name) {
 }
 
 /**
+ * A leaf card bent along its diagonal: the same four vertices and two triangles
+ * as the flat card, with two opposite corners lifted, so no viewing direction is
+ * edge-on to the whole blade and it never reads as a thread. Costs nothing.
+ */
+export function createBentLeafCardGeometry(options = {}) {
+  const geometry = createLeafCardGeometry(options);
+  const position = geometry.getAttribute('position');
+  // Vertices run top-left, bottom-left, bottom-right, top-right; the diagonal is 0-2.
+  const bend = options.bend ?? 0.45;
+  const w = options.width ?? 1;
+  position.setZ(1, position.getZ(1) + bend * w);
+  position.setZ(3, position.getZ(3) + bend * w);
+  position.needsUpdate = true;
+  geometry.computeVertexNormals();
+  geometry.computeBoundingSphere();
+  return geometry;
+}
+
+/**
  * Procedural leaf plate: a lance-shaped blade, widest about a third of the way
  * up and tapering to a point (v = 1), on a base (v = 0) that spreads into two
  * rounded ear-like lobes that clasp the stem. Neutral so instance colour sets
  * the hue; a pale midrib and a soft hairy mottle. The card is about 0.34 as
  * wide as it is long (blade 0.26, with room for the ears).
  */
-export function createClaspingLeafTexture({ width = 130, height = 384 } = {}) {
+export function createClaspingLeafTexture({ width = 130, height = 384, earHalfWidth = 0.95, earHeight = 0.075, earCentre = 0.055 } = {}) {
   validatePositiveInteger(width, 'width');
   validatePositiveInteger(height, 'height');
   const data = new Uint8Array(width * height * 4);
-  const earCentre = 0.055;
-  const earHeight = 0.075;
   for (let y = 0; y < height; y += 1) {
     const v = (y + 0.5) / height;
     const blade = Math.pow(Math.sin(Math.PI * Math.pow(clamp01(v), 0.72)), 0.95) * 0.74;
     const earT = Math.abs(v - earCentre) / earHeight;
-    const ear = earT < 1 ? 0.95 * Math.sqrt(1 - earT * earT) : 0;
+    const ear = earT < 1 ? earHalfWidth * Math.sqrt(1 - earT * earT) : 0;
     // A narrow waist where the lobes meet the blade.
     const halfWidth = Math.max(blade, ear);
     for (let x = 0; x < width; x += 1) {
@@ -68,7 +86,6 @@ export function createClaspingLeafTexture({ width = 130, height = 384 } = {}) {
   return finishTexture(data, width, height, 'Symphyotrichum_ClaspingLeaf');
 }
 
-const RAYS = 55;
 /** The ray star fills this share of its half of the plate, leaving room for a hexagonal fan. */
 const STAR_FILL = 0.8;
 
@@ -82,8 +99,10 @@ const STAR_FILL = 0.8;
  * (rule 9): the 55 rays (the sources say 40-100) and the puff's hairs cost
  * no triangles.
  */
-export function createAsterHeadTexture({ size = 128 } = {}) {
+export function createAsterHeadTexture({ size = 128, rays = 55, rayFill = 0.88, name = 'Symphyotrichum_HeadPlate' } = {}) {
   validatePositiveInteger(size, 'size');
+  validatePositiveInteger(rays, 'rays');
+  const RAYS = rays;
   const width = size * 2;
   const data = new Uint8Array(width * size * 4);
   const step = (Math.PI * 2) / RAYS;
@@ -102,7 +121,7 @@ export function createAsterHeadTexture({ size = 128 } = {}) {
         const delta = theta - j * step;
         const id = ((j % RAYS) + RAYS) % RAYS;
         const length = 0.97 - 0.08 * hash2(id, 3, 7);
-        const halfArc = step * 0.5 * 0.88 * (1 - 0.25 * r) * r;
+        const halfArc = step * 0.5 * rayFill * (1 - 0.25 * r) * r;
         const across = Math.abs(delta) * r;
         if (r < 0.2) {
           alpha = 1;
@@ -131,23 +150,26 @@ export function createAsterHeadTexture({ size = 128 } = {}) {
       data[index + 3] = Math.round(clamp01(alpha) * 255);
     }
   }
-  return finishTexture(data, width, size, 'Symphyotrichum_HeadPlate');
+  return finishTexture(data, width, size, name);
 }
 
 // Vertex colours; the stage tint multiplies them. Rays violet, paler toward
 // the disc; the disc golden yellow; the puff grey-tan.
-const RAY_CENTRE = new THREE.Color(0xa583cf);
-const RAY_TIP = new THREE.Color(0x8451b8);
-const DISC_BASE = new THREE.Color(0xd9b43a);
-const DISC_APEX = new THREE.Color(0xe4bd3c);
-const PUFF_COLOUR = new THREE.Color(0xcbbd9f);
+const DEFAULT_HEAD_STYLE = Object.freeze({
+  rayCentre: 0xa583cf,
+  rayTip: 0x8451b8,
+  discBase: 0xd9b43a,
+  discApex: 0xe4bd3c,
+  puff: 0xcbbd9f,
+  budGreen: 0x6f9448,
+  budTipMix: 0x8451b8,
+  budTipAmount: 0.35,
+});
 
 // The closed bud the same head folds into: a green ovoid (sticky green bracts)
 // with a slightly purple tip, about 1.1 cm wide in head units. Ray and disc
 // vertices each carry a bud-state position and colour; the renderer moves them
 // there while the head is still a bud and eases them back as the rays open.
-const BUD_GREEN = new THREE.Color(0x6f9448);
-const BUD_TIP = new THREE.Color(0x6f9448).lerp(new THREE.Color(0x8451b8), 0.35);
 const BUD_RADIUS = 0.0056;
 const BUD_EQUATOR = 0.0065;
 const BUD_TOP = 0.0135;
@@ -162,7 +184,7 @@ function pushVertex(buffers, point, colour, ray, head = 0, uv = null, bud = null
   buffers.positions.push(point.x, point.y, point.z);
   // Bud-state position and colour; the puff has none (it is hidden on a bud).
   const budPoint = bud?.point ?? new THREE.Vector3();
-  const budColour = bud?.colour ?? BUD_GREEN;
+  const budColour = bud?.colour ?? buffers.budDefault;
   buffers.budPositions.push(budPoint.x, budPoint.y, budPoint.z);
   buffers.budColors.push(budColour.r, budColour.g, budColour.b);
   buffers.colors.push(colour.r, colour.g, colour.b);
@@ -190,7 +212,15 @@ function pushVertex(buffers, point, colour, ray, head = 0, uv = null, bud = null
  * `magnusHead`, so they show only on heads whose instance red carries the head
  * flag (the seed and winter stages).
  */
-export function createAsterHeadGeometry({ sides = 6, discSides = 3, puff = 2 } = {}) {
+export function createAsterHeadGeometry({ sides = 6, discSides = 3, puff = 2, style = null } = {}) {
+  const look = { ...DEFAULT_HEAD_STYLE, ...(style ?? {}) };
+  const RAY_CENTRE = new THREE.Color(look.rayCentre);
+  const RAY_TIP = new THREE.Color(look.rayTip);
+  const DISC_BASE = new THREE.Color(look.discBase);
+  const DISC_APEX = new THREE.Color(look.discApex);
+  const PUFF_COLOUR = new THREE.Color(look.puff);
+  const BUD_GREEN = new THREE.Color(look.budGreen);
+  const BUD_TIP = new THREE.Color(look.budGreen).lerp(new THREE.Color(look.budTipMix), look.budTipAmount);
   if (!Number.isInteger(sides) || (sides !== 0 && (sides < 5 || sides > 24))) {
     throw new RangeError('sides must be 0 (a quad) or an integer from 5 to 24.');
   }
@@ -198,7 +228,7 @@ export function createAsterHeadGeometry({ sides = 6, discSides = 3, puff = 2 } =
     throw new RangeError('discSides must be an integer from 0 to 8.');
   }
   if (![0, 1, 2].includes(puff)) throw new RangeError('puff must be 0, 1 (an upright card) or 2 (crossed cards).');
-  const buffers = { positions: [], colors: [], indices: [], rayWeights: [], headWeights: [], normals: [], uvs: [], budPositions: [], budColors: [] };
+  const buffers = { budDefault: BUD_GREEN, positions: [], colors: [], indices: [], rayWeights: [], headWeights: [], normals: [], uvs: [], budPositions: [], budColors: [] };
   const rim = -0.0015;
   if (sides === 0) {
     const corners = [

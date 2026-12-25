@@ -58,6 +58,14 @@ import { TARGET_DRAWS, TARGET_TRIANGLES } from './geometry-budget.test.js';
 const SEED = 'budget';
 
 /**
+ * Species that share a genus folder with another and have their own entry file, as
+ * `[folder, file, class]` (see the sibling file).
+ */
+const EXTRA_PLANTS = Object.freeze({
+  'lobelia-siphilitica': ['lobelia', 'lobelia-siphilitica', 'LobeliaSiphilitica'],
+});
+
+/**
  * The worst (age, day) found for each plant, and what it cost there.
  *
  * Measured 2026-09-06 by sweeping ages 3/5/8 across every fifteenth day of the
@@ -194,6 +202,16 @@ const PEAKS = Object.freeze({
     triangles: [22235, 8837, 4470],
     draws: [3, 3, 3],
   },
+  // Smooth blue aster (second species in the symphyotrichum folder), swept over ages 3, 5
+  // and 8, every fifth day, on the budget seed. Far inside rule 9 (about 300 small heads of
+  // 11 triangles, about 550 leaf cards). Three draws at every band for the reason the sibling
+  // file gives: stems, leaves and heads are three instanced kinds and the plant has no wood.
+  'symphyotrichum:laeve': {
+    age: 5,
+    day: 230,
+    triangles: [23492, 9508, 4814],
+    draws: [3, 3, 3],
+  },
   // Calico aster, full clump with litter. Swept over ages 3, 5 and 8, every tenth
   // day from 60 to 345 on the budget seed and every fifteenth on four more, and
   // again at age 5 on four more seeds: worst on day 270 at age 5 on the budget seed, with the bloom cards at full strength (seed heads on
@@ -240,10 +258,41 @@ const PEAKS = Object.freeze({
     triangles: [19414, 7634, 3764],
     draws: [3, 3, 3],
   },
+  // Great blue lobelia, swept at ages 3, 5 and 8 every 10 days (draw target 3 / 3 / 3, herbaceous).
+  // Heaviest at age 3 late in the season, when the late spikes and capsules are all on the plant.
+  'lobelia-siphilitica': {
+    age: 3,
+    day: 265,
+    triangles: [17077, 4284, 1486],
+    draws: [3, 3, 3],
+  },
   monarda: {
     age: 5,
     day: 255,
     triangles: [12012, 3820, 1856],
+    draws: [3, 3, 3],
+  },
+  // Swept over ages 3, 5 and 8, every fifth day on the budget seed, and eight
+  // seeds at ages 5, 8 and 12 (the model holds its age-8 size after that):
+  // worst on day 70 at age 8, when last year's stalks still lie as litter, the
+  // new stalks are up with every bud and pedicel drawn, and old and new leaves
+  // overlap. The most any swept seed gave was 23,644 / 7,037 / 3,590 (age 12,
+  // day 65 to 75), after the dense-sheet and curved-pedicel change. Three draws at every band for the reason the sibling file gives.
+  packera: {
+    age: 8,
+    day: 70,
+    triangles: [22090, 6585, 3440],
+    draws: [3, 3, 3],
+  },
+  // Swept over ages 3, 5 and 8, every tenth day on the budget seed: the cost is
+  // the cluster cards, which are all drawn from bud to seed, so the worst is the
+  // fullest clump (age 5, five stems), flat from late summer to cutting at day
+  // 255 to 275. Recorded at day 255, the peak bloom. About a tenth of the
+  // allowance; three draws at every band for the reason the sibling file gives.
+  solidago: {
+    age: 5,
+    day: 255,
+    triangles: [2774, 1234, 1020],
     draws: [3, 3, 3],
   },
   // Swept over ages 3, 5 and 8, every tenth day and five seeds (the budget
@@ -277,12 +326,19 @@ function triangleCount(geometry) {
   return attribute ? attribute.count / 3 : 0;
 }
 
-async function createPlant(name, ageYears, dayOfYear) {
+async function createPlant(entry, ageYears, dayOfYear) {
+  // `folder:species` measures a second species that lives in the folder.
+  const [name, species] = entry.split(':');
+  const [folder, file, className] = EXTRA_PLANTS[name] ?? [
+    name,
+    name,
+    name[0].toUpperCase() + name.slice(1),
+  ];
   const module = await import(
-    new URL(`../src/lib/plants/${name}/${name}.js`, import.meta.url).href
+    new URL(`../src/lib/plants/${folder}/${file}.js`, import.meta.url).href
   );
-  const Plant = module[name[0].toUpperCase() + name.slice(1)];
-  return new Plant({ seed: SEED, ageYears, dayOfYear });
+  const Plant = module[className];
+  return new Plant({ seed: SEED, ageYears, dayOfYear, ...(species ? { species } : {}) });
 }
 
 /** Identical accounting to the sibling file: one part per drawn organ kind. */
@@ -393,6 +449,7 @@ test('every plant in the library has a recorded peak', async () => {
   })
     .filter((entry) => entry.isDirectory())
     .map((entry) => entry.name)
+    .concat(Object.keys(EXTRA_PLANTS))
     .sort();
 
   const missing = plants.filter((name) => !PEAKS[name]);

@@ -43,6 +43,24 @@ const PLANTS = readdirSync(join(REPO, 'src/lib/plants'), {
   .sort();
 
 /**
+ * A second species can live in a genus folder: `[folder, file, class]` for each plant whose entry file
+ * is not `<folder>/<folder>.js`. Great blue lobelia is a copy of cardinal flower's spike class with its
+ * own files, so it is measured by name here and the folder scan above sees only cardinal flower.
+ */
+const EXTRA_PLANTS = Object.freeze({
+  'lobelia-siphilitica': ['lobelia', 'lobelia-siphilitica', 'LobeliaSiphilitica'],
+});
+PLANTS.push(...Object.keys(EXTRA_PLANTS));
+
+/**
+ * A second species that lives in a plant's folder is measured as `folder:species`
+ * (the renderer takes a `species` option, default the folder's first species).
+ */
+const SPECIES_ENTRIES = Object.freeze(['symphyotrichum:laeve']);
+PLANTS.push(...SPECIES_ENTRIES);
+PLANTS.sort();
+
+/**
  * Triangles per plant, per band. Rounded up from the heaviest EZ-Tree preset,
  * whose ladder is 22,566 / 9,240 / 5,364.
  */
@@ -192,6 +210,11 @@ const RECORDED = Object.freeze({
   // the sibling herbaceous plants give. Recorded from the head build; the clump,
   // litter and winter work that follows may move it.
   lateriflorum: { triangles: [18680, 5502, 3609], draws: [3, 3, 3] },
+  'symphyotrichum:laeve': { triangles: [23492, 9508, 4814], draws: [3, 3, 3] },
+
+  // Great blue lobelia: herbaceous, so the 3 / 3 / 3 draw target (stems, leaves, flowers) like echinacea.
+  // Measured at age 5, day 230 on the ratchet's seed.
+  'lobelia-siphilitica': { triangles: [2734, 828, 398], draws: [3, 3, 3] },
 
   // Slender mountain mint: three parts at every band for the reason Echinacea
   // gives above (herbaceous, no wood, so its stems are an instanced kind and the
@@ -210,6 +233,12 @@ const RECORDED = Object.freeze({
   // for the reason the sibling plants give (a head is the plant's signature
   // and is not dropped).
   monarda: { triangles: [11988, 3816, 1854], draws: [3, 3, 3] },
+
+  // Gray goldenrod: up to five arching stems, each carrying about 32 instanced
+  // cluster cards of eight painted heads, so the heads are a texture and the whole
+  // plant is about a tenth of the allowance. Three draws at every band for the
+  // reason the sibling herbaceous plants give.
+  solidago: { triangles: [2774, 1234, 1020], draws: [3, 3, 3] },
 
   // Bands 1 and 2 came down when the culms stopped thinning: their segments
   // now stay put at every band and drop from a six-triangle tube to a
@@ -236,15 +265,22 @@ function triangleCount(geometry) {
   return attribute ? attribute.count / 3 : 0;
 }
 
-async function createPlant(name) {
+async function createPlant(entry) {
+  const [name, species] = entry.split(':');
+  const [folder, file, className] = EXTRA_PLANTS[name] ?? [
+    name,
+    name,
+    name[0].toUpperCase() + name.slice(1),
+  ];
   const module = await import(
-    new URL(`../src/lib/plants/${name}/${name}.js`, import.meta.url).href
+    new URL(`../src/lib/plants/${folder}/${file}.js`, import.meta.url).href
   );
-  const Plant = module[name[0].toUpperCase() + name.slice(1)];
+  const Plant = module[className];
   return new Plant({
     seed: 'budget',
     ageYears: AGE_YEARS,
     dayOfYear: DAY_OF_YEAR,
+    ...(species ? { species } : {}),
   });
 }
 
