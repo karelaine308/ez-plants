@@ -52,8 +52,8 @@
       "reputable": true,
       "access": "sometimes-blocked",
       "cause": "site-block",
-      "seen": "2026-12-09",
-      "observed": "certificate error on both plant-finder addresses; only search snippets were read; certificate error twice on two addresses (Joe Pye review, 2026-11-27); 29 Nov 2026 wild bergamot: certificate error on an address the agent guessed from memory (agent error possible); 5 Dec 2026 cardinal flower: certificate error twice on the plant finder address from a search result (taxonid=278870); 9 Dec 2026 (golden ragwort): WebFetch certificate error again, but curl and the browser pane read the page; 9 Dec 2026 smooth blue aster page (kempercode g420): certificate error, so the site refused the agent again; the 2009 copy at webarchive.library.unt.edu returned empty",
+      "seen": "2026-12-10",
+      "observed": "certificate error on both plant-finder addresses; only search snippets were read; certificate error twice on two addresses (Joe Pye review, 2026-11-27); 29 Nov 2026 wild bergamot: certificate error on an address the agent guessed from memory (agent error possible); 5 Dec 2026 cardinal flower: certificate error twice on the plant finder address from a search result (taxonid=278870); 9 Dec 2026 (golden ragwort): WebFetch certificate error again, but curl and the browser pane read the page; 9 Dec 2026 smooth blue aster page (kempercode g420): certificate error, so the site refused the agent again; the 2009 copy at webarchive.library.unt.edu returned empty; 10 Dec 2026 slender mountain mint (kempercode r690 and r69): certificate error; did not open for Karen either",
       "worksInstead": "plantfinder.mobot.org (FullImageDisplay.aspx?documentid=<id> pages open in the browser pane); curl",
       "humanNeeds": "plant finder page text: height, spread, bloom, winter"
     },
@@ -349,8 +349,8 @@
       "reputable": true,
       "access": "sometimes-blocked",
       "cause": "site-block",
-      "seen": "2026-12-05",
-      "observed": "Plant ID species page 1626 returned 403 to the fetch tool (5 Dec 2026, cardinal flower)",
+      "seen": "2026-12-10",
+      "observed": "Plant ID species page 1626 returned 403 to the fetch tool (5 Dec 2026, cardinal flower); 10 Dec 2026 slender mountain mint species 3452: 403 twice",
       "worksInstead": null,
       "humanNeeds": "the page text for the species"
     },
@@ -683,6 +683,39 @@
       "observed": "9 Dec 2026 plantguide pg_sylal3.pdf: page shell only, no plant text",
       "worksInstead": null,
       "humanNeeds": "plant guide text: hardiness, wetland status, flowering from seed"
+    },
+    {
+      "host": "ncbg.unc.edu",
+      "kind": "botanical garden",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "site-block",
+      "seen": "2026-12-10",
+      "observed": "10 Dec 2026 slender mountain mint: 403 twice on ncbg.unc.edu/?p=3384; Karen read and pasted the page",
+      "worksInstead": null,
+      "humanNeeds": "the page text"
+    },
+    {
+      "host": "sweetgum.nybg.org",
+      "kind": "herbarium flora text",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "tool-limit",
+      "seen": "2026-12-10",
+      "observed": "10 Dec 2026 slender mountain mint: timeout twice (another address 401); Karen read and pasted the text",
+      "worksInstead": null,
+      "humanNeeds": "flora description text"
+    },
+    {
+      "host": "bonap.net",
+      "kind": "county distribution maps",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "tool-limit",
+      "seen": "2026-12-10",
+      "observed": "10 Dec 2026 slender mountain mint: the county map is an image the agent could not read; Franklin County presence unconfirmed",
+      "worksInstead": null,
+      "humanNeeds": "county map for Ohio"
     }
   ]
 }

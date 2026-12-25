@@ -78,13 +78,14 @@ export const TENUIFOLIUM_RENDER_ASSUMPTIONS = Object.freeze([
   'durations of bud, opening, fading, after-flowers and seed stages are assumptions (no source); stage colours are eyeballed from thumbnails',
   'clump base against top width: stems lean 4-13 degrees outward at the base section (about 15-20 degrees by the tip), each in its own direction, and base footprints widen with age (the 1.0 and 0.6 width ratios are owner decisions from the photograph)',
   'spread at ages 0-3 (4 in, 10 in, 1 ft 6 in, 2 ft) is an assumption; age 5 is 2.5 ft (research, spread overlap 2-3 ft)',
-  'leaves up 85 percent of the stem, 38 node pairs (each leaf one triangle) plus a short leafy side branch sprays (NYBG), are assumptions; blade size 0.8-2 in by 0.08-0.25 in is read (NYBG, Missouri DC)',
+  'leaves up 85 percent of the stem, 24 node pairs plus short leafy side branches (short axillary branches are read, NYBG; the counts are assumptions); blade size 0.8-2 in by 0.08-0.25 in is read (NYBG, Missouri DC)',
   'RENDER CHOICE (age 0 look, 24 Dec 2026): the first-year plug is drawn as a denser tuft so it reads in the planner: 10 basal leaf fans a stem held a little upward, leaf fans on the stems at twice the adult scale, lighter and thicker stems, a fresher green than the adult leaf (the sourced seedling gray-green #8e9f84 at the start of the season); each needle stays within 2 in by 0.25 in',
   'RENDER CHOICE (look round 24 Dec 2026): each leaf instance is a fan of five needles in one triangle (needle length and width unchanged), 24 node pairs of fans on the stem plus 18 leafy side branches of 6 fans from 17 percent of the height up, drawn as leaves only; edge stems stand up to 20 percent shorter (dome) and lean up to about 20 degrees at the tip',
   'clusters sit on the top 55 percent of the height (owner decision, one photograph); the side-branch lengths of 5 to 16 cm are assumptions',
   'leaf litter is assumed slow (leafLitterDecomposition: slow); fallen leaves stay until emergence, about day 105-135 (no source for the date)',
   'a few low green shoots persist through autumn and winter (one photograph, assumption) and grow into spring leaves; no rosette is sourced',
   'cutback in late winter, days 60-75 (default window); emergence from day 105',
+  'PLANNER OBSERVATION (Sproutline, 24 Dec 2026, one screenshot each, not compared with photographs): age 3 in July and age 5 in July and October read as a full clump with frothy clusters and then pale seed balls; January shows dark seed heads over brown litter; April shows litter with low new shoots; the owner said the fixed age 0 plug reads as a plant. Leaves read darker olive than in the demo; the clump base looks nearly as wide as the top',
 ]);
 
 /** Species profile for one maintained plant in a central-Ohio garden. */

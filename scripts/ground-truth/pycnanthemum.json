@@ -236,10 +236,10 @@
     },
     {
       "id": "owner-pending",
-      "name": "Owner decision still to be made at plan review",
+      "name": "Owner decisions made at plan review and after",
       "url": "owner",
       "reputable": false,
-      "shows": "first-year bloom of seed-grown plants; whether to keep Jul-Sep or use sourced Jun-Sep; spreading rate",
+      "shows": "no first-year bloom; June to September bloom kept from sources; stem and cluster counts by age; clump shape from one photograph",
       "license": "look-only",
       "published": "n/a",
       "checked": "2026-12-10",
@@ -299,6 +299,17 @@
       "published": "observations Jul 2020, Sep to Nov 2026",
       "checked": "2026-12-10",
       "status": "ok, no observation ids or counts"
+    },
+    {
+      "id": "owner-clump-photo",
+      "name": "Photograph of a mature clump supplied by Karen (one image, Google Lens icon, no scale; origin unknown)",
+      "url": "owner",
+      "reputable": false,
+      "shows": "rounded clump about as wide as tall at head height, narrower at the base, dense narrow leaves; basis for the cluster size, cluster count and shape decisions",
+      "license": "look-only",
+      "published": "unknown",
+      "checked": "2026-12-10",
+      "status": "ok, provenance unknown"
     }
   ],
   "bloomData": {
