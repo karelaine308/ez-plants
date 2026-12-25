@@ -43,7 +43,7 @@ const headProfile = () => {
   const g = (k) => { const v = profileMod[names[k]]; if (v === undefined) throw new NotChecked(`${gt.profileEntry} has no export ${names[k]}`); return v; };
   return { layouts: g('layouts'), starRadius: g('starRadius'), drawnWidth: g('drawnWidth'), diameters: gt.headDiametersM ?? (() => { throw new NotChecked('data file has no headDiametersM'); })() };
 };
-const make = (seed, age, day) => new Plant({ seed, ageYears: age, dayOfYear: day });
+const make = (seed, age, day) => new Plant({ ...(gt.options ?? {}), seed, ageYears: age, dayOfYear: day }); // gt.options: extra constructor options, e.g. { species: 'laeve' }
 const statVal = (p, name) => {
   const path = gt.stats?.[name];
   if (!path) throw new NotChecked(`no stat mapped for "${name}"`);

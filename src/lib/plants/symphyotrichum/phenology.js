@@ -1,5 +1,6 @@
 import { dayOfYear, monthDayToDay } from '../../calendar.js';
 import { NOVAE_ANGLIAE_SOURCES } from './novaeangliae.js';
+import { LAEVE_SOURCES } from './laeve.js';
 
 const clamp01 = (value) => Math.max(0, Math.min(1, value));
 const progress = (value, start, end) =>
@@ -51,6 +52,10 @@ export const NOVAE_ANGLIAE_PHASE_ASSUMPTIONS = Object.freeze({
 });
 
 function createCalendar(seasonProfile = 'typical', offsetDays = 0) {
+  return createCalendarFrom(NOVAE_ANGLIAE_PHASE_ASSUMPTIONS.baseline, seasonProfile, offsetDays);
+}
+
+function createCalendarFrom(baseline, seasonProfile = 'typical', offsetDays = 0) {
   if (!Object.hasOwn(NOVAE_ANGLIAE_SEASON_PROFILES, seasonProfile)) {
     throw new RangeError("seasonProfile must be 'typical', 'early' or 'late'");
   }
@@ -61,7 +66,7 @@ function createCalendar(seasonProfile = 'typical', offsetDays = 0) {
   const shift = (day) => Math.max(1, Math.min(365, day + total));
   return Object.freeze(
     Object.fromEntries(
-      Object.entries(NOVAE_ANGLIAE_PHASE_ASSUMPTIONS.baseline).map(([key, day]) => [key, shift(day)]),
+      Object.entries(baseline).map(([key, day]) => [key, shift(day)]),
     ),
   );
 }
@@ -93,28 +98,33 @@ function seasonFor(day) {
   return 'winter';
 }
 
-function stageFor(day, c) {
+function stageFor(day, c, rayWord = 'violet') {
   if (day < c.stemBreakStart) return ['standing-dry', 'Dry stems and tan seed heads standing, dead brown leaves clinging', '97'];
   if (day < c.emergenceStart) return ['stem-breakdown', 'Old stems breaking down over leaf litter', '00'];
   if (day < c.stemElongationStart) return ['emergence', 'Upright leafy shoots coming up through the litter', '09'];
   if (day < c.budStart) return ['stem-elongation', 'Leafy stems climbing, lower leaves yellowing from midsummer', '31'];
   if (day < c.floweringStart) return ['flower-bud', 'Leafy panicles forming green buds', '55'];
-  if (day < c.floweringPeak - 14) return ['early-flowering', 'First violet heads opening', '61'];
-  if (day < c.floweringPeak + 14) return ['peak-flowering', 'Peak bloom: dense clusters of violet heads with yellow discs', '65'];
+  if (day < c.floweringPeak - 14) return ['early-flowering', `First ${rayWord} heads opening`, '61'];
+  if (day < c.floweringPeak + 14) return ['peak-flowering', `Peak bloom: dense clusters of ${rayWord} heads with yellow discs`, '65'];
   if (day < c.floweringEnd) return ['late-flowering', 'Late heads among tan seed heads', '69'];
   if (day < c.dryFull) return ['senescence', 'Leaves browning and clinging, seed heads fluffing', '93'];
   return ['standing-dry', 'Dry stems and tan seed heads standing, dead brown leaves clinging', '97'];
 }
 
 /** Continuous state for one leap-neutral calendar day. */
-export function getNovaeAngliaePhenology(value = 266, { seasonProfile = 'typical', offsetDays = 0 } = {}) {
+const NOVAE_SPECIES_CALENDAR = Object.freeze({
+  baseline: NOVAE_ANGLIAE_PHASE_ASSUMPTIONS.baseline,
+  rayWord: 'violet',
+});
+
+function phenologyFor(species, value, { seasonProfile = 'typical', offsetDays = 0 } = {}) {
   const day = dayOfYear(value);
-  const calendar = createCalendar(seasonProfile, offsetDays);
-  const [phase, label, bbch] = stageFor(day, calendar);
+  const calendar = createCalendarFrom(species.baseline, seasonProfile, offsetDays);
+  const [phase, label, bbch] = stageFor(day, calendar, species.rayWord);
   const breakProgress = progress(day, calendar.stemBreakStart, calendar.stemBreakEnd);
   const beforeSpringBreak = day < calendar.stemBreakEnd;
   const lateDryStand = day >= calendar.dryFull;
-  const base = NOVAE_ANGLIAE_PHASE_ASSUMPTIONS.baseline;
+  const base = species.baseline;
   return Object.freeze({
     dayOfYear: day,
     season: seasonFor(day),
@@ -148,6 +158,11 @@ export function getNovaeAngliaePhenology(value = 266, { seasonProfile = 'typical
     foliageDeciduous: true,
     winterSeedHeadsRetained: true,
   });
+}
+
+/** Continuous state for one leap-neutral calendar day. */
+export function getNovaeAngliaePhenology(value = 266, options = {}) {
+  return phenologyFor(NOVAE_SPECIES_CALENDAR, value, options);
 }
 
 const hint = (id, category, priority, title, message, source) =>
@@ -191,6 +206,95 @@ export function getNovaeAngliaeCareHints(value = 266, { seasonProfile = 'typical
         'Leave the stems and leaves standing for winter',
         'Seed heads stand for weeks after frost and the old stems shelter overwintering insects; the fallen leaves stay as mulch.',
         NOVAE_ANGLIAE_SOURCES.mtCubaTrial.url,
+      ),
+    );
+  }
+  return Object.freeze(hints);
+}
+
+// ---------------------------------------------------------------------------
+// Smooth blue aster, Symphyotrichum laeve. Same machinery, its own calendar.
+// ---------------------------------------------------------------------------
+
+/**
+ * Calendar for smooth blue aster in central Ohio. Observed: bloom late August
+ * to about 21 October with a mid-September peak (owner decision 9 Dec 2026,
+ * Ohio iNaturalist weeks 36-42), stems standing through winter, green leaves
+ * still on in late November and dead brown ones clinging (photographs, research
+ * report section 3). Every other date is a declared assumption.
+ */
+export const LAEVE_PHASE_ASSUMPTIONS = Object.freeze({
+  baseline: Object.freeze({
+    // Cut back late winter (assumed 1 to 31 March; the owner has no plants yet).
+    stemBreakStart: monthDayToDay(3, 1),
+    stemBreakEnd: monthDayToDay(3, 31),
+    // Emergence 10 April: earliest Ohio records are in April; no source gives a date.
+    emergenceStart: monthDayToDay(4, 10),
+    leafExpansionStart: monthDayToDay(4, 20),
+    stemElongationStart: monthDayToDay(4, 20),
+    foliageFullExpansion: monthDayToDay(6, 30),
+    // Round 6 (Karen, 24 Dec 2026): the rosette and lowest stem leaves stay green through bloom so
+    // stem bottoms are not bare (assumed; no source dates the withering of the basal leaves).
+    lowerLeafDropStart: monthDayToDay(9, 20),
+    basalWitherStart: monthDayToDay(9, 25),
+    basalWitherEnd: monthDayToDay(11, 5),
+    budStart: monthDayToDay(8, 10),
+    floweringStart: monthDayToDay(8, 26),
+    stemFullHeight: monthDayToDay(8, 23),
+    floweringPeak: monthDayToDay(9, 15),
+    // No winter tuft: these two are unused but kept so every plant has the same keys.
+    tuftStart: monthDayToDay(11, 20),
+    tuftEnd: monthDayToDay(11, 30),
+    autumnStart: monthDayToDay(10, 23),
+    firstFrost: monthDayToDay(10, 22),
+    floweringEnd: monthDayToDay(10, 21),
+    leafFallStart: monthDayToDay(11, 10),
+    dryFull: monthDayToDay(11, 25),
+  }),
+  deadLeafDropDays: 100,
+  note: 'Bloom 26 August to about 21 October with a 15 September peak, standing winter stems and cut-back in late winter are owner decisions or observations; emergence, elongation, lower-leaf drop, frost, leaf colour dates and the +/-10-day season brackets are renderer assumptions.',
+});
+
+export const LAEVE_CALENDAR = createCalendarFrom(LAEVE_PHASE_ASSUMPTIONS.baseline);
+
+export const LAEVE_CALENDAR_PROVENANCE = Object.freeze({
+  observationProfile:
+    'Late August to about 21 October bloom, peak mid September (Ohio iNaturalist: 82 percent of dated records fall 27 August to 21 October; research report section 2); stems standing through winter; April first records',
+  seasonProfiles: NOVAE_ANGLIAE_SEASON_PROFILES,
+  assumptions: LAEVE_PHASE_ASSUMPTIONS,
+  sources: Object.freeze(
+    [LAEVE_SOURCES.msuSheet.url, LAEVE_SOURCES.ncState.url].filter(Boolean),
+  ),
+});
+
+const LAEVE_SPECIES_CALENDAR = Object.freeze({
+  baseline: LAEVE_PHASE_ASSUMPTIONS.baseline,
+  rayWord: 'pale blue-violet',
+});
+
+export function getLaeveCalendar({ seasonProfile = 'typical', offsetDays = 0 } = {}) {
+  return createCalendarFrom(LAEVE_PHASE_ASSUMPTIONS.baseline, seasonProfile, offsetDays);
+}
+
+/** Continuous state for one leap-neutral calendar day. */
+export function getLaevePhenology(value = 258, options = {}) {
+  return phenologyFor(LAEVE_SPECIES_CALENDAR, value, options);
+}
+
+/** Care guidance relevant to the selected day. */
+export function getLaeveCareHints(value = 258, { seasonProfile = 'typical', offsetDays = 0 } = {}) {
+  const day = dayOfYear(value);
+  const c = createCalendarFrom(LAEVE_PHASE_ASSUMPTIONS.baseline, seasonProfile, offsetDays);
+  const hints = [];
+  if (day >= c.leafFallStart || day < c.stemBreakEnd) {
+    hints.push(
+      hint(
+        'leave-winter-stems',
+        'winter-interest',
+        'recommended',
+        'Leave the stems standing for winter',
+        'The sturdy stems give erect structure through winter and the seed heads feed goldfinches; cut them back in late winter.',
+        LAEVE_SOURCES.pnwGabis.title,
       ),
     );
   }

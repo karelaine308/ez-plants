@@ -1,0 +1,660 @@
+{
+  "class": "Symphyotrichum",
+  "plant": "smooth-blue-aster",
+  "species": "Symphyotrichum laeve (var. laeve in Ohio)",
+  "peakAge": 5,
+  "peakDay": 258,
+  "stats": {
+    "heads": "visibleHeads",
+    "flowers": "visibleFlowers",
+    "stems": "visibleStems",
+    "seedHeads": "visibleSeedHeads",
+    "height": "dimensions.heightM"
+  },
+  "note": "Draft written 2026-12-09 by the research agent. All ranges were written from sources BEFORE any build exists. Existing symphyotrichum class to be reused: clasping leaves, panicle of heads, winter standing stems match New England aster; parameters differ (height 2-4 ft, 15-30 rays, 1/2-1 in head, smooth blue-green leaves). peakDay 258 (15 Sep) is a tolerance between the annotated median (week 36-37) and all-observation peak (week 38); the annotated Ohio data is only 31 observations, so bloom checks are advisory. Head size, ray count, canopy width and leaf attachment have NO gate type and need code before they count. No heads-per-plant check: no source gives one. Stems-at-maturity check rests on a wild prairie count (NDSU 2017). No shape proportion check: no cultivated whole-clump photograph could be measured. Stats left empty for the orchestrator. winterLeaves and winterStanding rest on non-Ohio and single photographs (Ohio has no winter observations of this species). Gate run by orchestrator 10 Dec 2026 after the build: the leafBase check (no check type exists) was removed and left to the by-eye board; options {species:laeve} added so the gate builds the laeve species; ranges were written before the build (blind) except none changed after.",
+  "sources": [
+    {
+      "id": "owner",
+      "name": "Owner (Karen): 303 AC bed chart row 'Need (winter sown, jug 4)'",
+      "url": "",
+      "reputable": true,
+      "shows": "height 2-4 ft; full sun to part shade; dry to medium; bloom Aug-Oct on sheet, Sep-Oct per owner brief; sky blue; back row between coneflower and bergamot; sown 28 Nov 2026 in winter-sowing jug",
+      "license": "look-only",
+      "published": "2026-11-28",
+      "checked": "2026-12-09",
+      "status": "owner (Karen); owner decision"
+    },
+    {
+      "id": "ncsu",
+      "name": "NC State Extension Plant Toolbox, Symphyotrichum laeve",
+      "url": "https://plants.ces.ncsu.edu/plants/symphyotrichum-laeve/",
+      "reputable": true,
+      "shows": "height 2-4 ft, width 2-4 ft (plant space 12 in-3 ft); full sun to partial shade; dry to medium well-drained, adaptable soils (clay, loam, sand); zones 4a-8b; clumping, erect, spreading; growth rate rapid; maintenance low; leaves alternate, lance to egg shaped, smooth margin, blue-green, partly encircle stem; rays violet to blue, yellow disc; bloom late summer to late fall; seed Oct-Nov; pearl crescent host",
+      "license": "look-only",
+      "published": "undated",
+      "checked": "2026-12-09",
+      "status": "ok (READ via fetch tool; height line re-checked with curl)"
+    },
+    {
+      "id": "lbj",
+      "name": "Lady Bird Johnson Wildflower Center, Symphyotrichum laeve",
+      "url": "https://www.wildflower.org/plants/result.php?id_plant=SYLA3",
+      "reputable": true,
+      "shows": "up to about 4 ft; bloom Aug, Sep, Oct; blue; sun; dry; bright green foliage very smooth to touch; special value to native bees (Xerces); range throughout much of North America except Florida, California, far north",
+      "license": "look-only",
+      "published": "record modified 0000-00-00 (placeholder)",
+      "checked": "2026-12-09",
+      "status": "ok (READ via fetch tool; height re-checked with curl)"
+    },
+    {
+      "id": "psu",
+      "name": "Penn State Extension, rain garden plants: smooth aster",
+      "url": "https://extension.psu.edu/rain-garden-plants-smooth-aster",
+      "reputable": true,
+      "shows": "height 36-48 in; August to October; sun/partial shade; dry shallow-rocky soil, tolerates drought and erosion; spreading, self-seeds; leaves smooth to touch; blue to purple daisy with yellow centre; pearl crescent host; may need staking; colour after hard frost",
+      "license": "look-only",
+      "published": "2026-07-09",
+      "checked": "2026-12-09",
+      "status": "ok (READ via fetch tool; height re-checked with curl)"
+    },
+    {
+      "id": "mdc",
+      "name": "Missouri Department of Conservation, New World asters (American asters)",
+      "url": "https://mdc.mo.gov/discover-nature/field-guide/new-world-asters-american-asters",
+      "reputable": true,
+      "shows": "smooth blue aster foliage bluish green, smooth nearly waxy, rough margins; stem leaves taper to a point, widest at base, strongly clasp the stem; deer browse basal rosettes of asters in winter (general)",
+      "license": "look-only",
+      "published": "undated (2026 footer)",
+      "checked": "2026-12-09",
+      "status": "ok (READ via fetch tool; clasp line re-checked with curl)"
+    },
+    {
+      "id": "npt",
+      "name": "Native Plant Trust Plant Finder, Symphyotrichum laeve",
+      "url": "https://plantfinder.nativeplanttrust.org/plant/Symphyotrichum-laeve",
+      "reputable": true,
+      "shows": "height 12-36 in; spread 12-18 in; sun and part shade; dry and average moisture; zones 3-9; purple; metallic blue-gray leaves attractive all season; drought tolerant; pearl crescent",
+      "license": "look-only",
+      "published": "undated (2026 footer)",
+      "checked": "2026-12-09",
+      "status": "ok (READ via fetch tool; height re-checked with curl)"
+    },
+    {
+      "id": "gobotany",
+      "name": "Go Botany (Native Plant Trust), Symphyotrichum laeve",
+      "url": "https://gobotany.nativeplanttrust.org/species/symphyotrichum/laeve/",
+      "reputable": true,
+      "shows": "free-standing stems, caudex or rhizome; leaves sessile or clasping, 7-200 x 1-45 mm, underside waxy bloom; head 8-12 mm wide at base; rays blue to purple; three or more cycles of bracts, tips acute to obtuse; disk blue-purple, pink-red or yellow",
+      "license": "look-only",
+      "published": "undated (2026 footer)",
+      "checked": "2026-12-09",
+      "status": "ok (READ via fetch tool)"
+    },
+    {
+      "id": "bwsr",
+      "name": "Minnesota BWSR Featured Plant: Smooth Blue Aster",
+      "url": "https://bwsr.state.mn.us/sites/default/files/2018-12/FeaturedPlant_SmoothBlueAster_Oct2017.pdf",
+      "reputable": true,
+      "shows": "blooming August to October; stems smooth, light green to bluish or reddish; leaves 5 times longer than wide, clasp stem; heads 1/2 to 1 in; 15-30 rays light to medium blue to light purple; yellow disk darkens through season; spreads by underground rhizomes and seed; dry mesic to wet mesic; New England aster has hairy stems and leaves, up to 100 rays",
+      "license": "look-only",
+      "published": "2017-10",
+      "checked": "2026-12-09",
+      "status": "ok (READ via pdftotext of the fetch tool's saved copy)"
+    },
+    {
+      "id": "cbg36",
+      "name": "Chicago Botanic Garden, Plant Evaluation Notes 36: A Comparative Study of Cultivated Asters (Hawke)",
+      "url": "https://ChicagoBotanic.org/downloads/planteval_notes/no36_asters.pdf",
+      "reputable": true,
+      "shows": "S. laeve species: lavender, 1 in, early Sep-mid Oct, coverage fair, 44 in tall x 39 in wide; 'Bluebird' violet-blue 1 in, late Aug-mid Oct, 49 x 36 in, blue-green leaves; 'Calliope' 57 x 60 in, vigorously spreading; 'Kurt' 16 x 12 in; species deer-browsed; prefers moist soil but more tolerant of dry sites",
+      "license": "look-only",
+      "published": "2013",
+      "checked": "2026-12-09",
+      "status": "ok (READ via pdftotext of the owner's PDF in review/calico-aster)"
+    },
+    {
+      "id": "mtcuba",
+      "name": "Mt Cuba Center Research Report: Asters for the Mid-Atlantic Region",
+      "url": "https://publuu.com/flip-book/948685/2087270",
+      "reputable": true,
+      "shows": "'Bluebird': stout upright 3-4 ft stems, smooth leathery slightly glossy bluish-green leaves reduced in size up the stem, medium violet-blue (RHS 90D) 1 1/4-1 1/2 in flowers on loose panicles late Sep-late Oct, peak 27 Sep, 48 x 40 in, rating 4.8, pest-free foliage, usually no staking, drought tolerant, may grow taller on rich soil; trial 2003-2005, plants at most 3 years old (cultivar)",
+      "license": "look-only",
+      "published": "2009-07-29 (PDF created)",
+      "checked": "2026-12-09",
+      "status": "ok (READ via pdftotext of the owner's PDF in review/new-england-aster)"
+    },
+    {
+      "id": "waterloo",
+      "name": "University of Waterloo Astereae Lab, Symphyotrichum laeve",
+      "url": "https://uwaterloo.ca/astereae-lab/research/asters/symphyotrichum/symphyotrichum-heterophylli/symphyotrichum-laeve/var-laeve",
+      "reputable": true,
+      "shows": "leaves glaucous, thick, firm, somewhat fleshy; basal leaves usually withering by flowering (persistent in var. purpuratum); var. laeve: leaves lanceolate to ovate, conspicuously auriculate-clasping, phyllaries strongly unequal with diamond-shaped green apical zones, northeastern onto prairies race; var. concinnum: eastern race, basal leaves gone by flowering, linear-lanceolate leaves",
+      "license": "look-only",
+      "published": "2025-05-13",
+      "checked": "2026-12-09",
+      "status": "ok (READ via fetch tool)"
+    },
+    {
+      "id": "bonap-laeve",
+      "name": "BONAP county map, Symphyotrichum laeve var. laeve",
+      "url": "http://bonap.net/MapGallery/County/Symphyotrichum%20laeve%20var.%20laeve.png",
+      "reputable": true,
+      "shows": "Ohio counties shown native-present (read by eye from the map image)",
+      "license": "look-only",
+      "published": "2014-11-02 (map generated)",
+      "checked": "2026-12-09",
+      "status": "ok (viewed in the browser pane; by-eye reading)"
+    },
+    {
+      "id": "bonap-concinnum",
+      "name": "BONAP county map, Symphyotrichum laeve var. concinnum",
+      "url": "http://bonap.net/MapGallery/County/Symphyotrichum%20laeve%20var.%20concinnum.png",
+      "reputable": true,
+      "shows": "Ohio and Indiana shown absent; present in the Southeast, Appalachians and Michigan (read by eye)",
+      "license": "look-only",
+      "published": "2014-11-02 (map generated)",
+      "checked": "2026-12-09",
+      "status": "ok (viewed in the browser pane; by-eye reading)"
+    },
+    {
+      "id": "pnw",
+      "name": "Purdue Northwest Gabis Arboretum native plant sale: Smooth Blue Aster",
+      "url": "https://www.pnw.edu/gabis-arboretum/events-and-programs/native-plant-sale/smooth-blue-aster/",
+      "reputable": true,
+      "shows": "height 4 ft; August to October; full to partial sun; stems sturdy, if left standing give erect winter structure and seed for goldfinches",
+      "license": "look-only",
+      "published": "2026-03-06",
+      "checked": "2026-12-09",
+      "status": "ok (READ via fetch tool only; curl text-match did not find the winter phrase)"
+    },
+    {
+      "id": "uw-esrm412",
+      "name": "University of Washington ESRM 412 propagation protocol, Smooth Blue Aster (student document)",
+      "url": "https://courses.washington.edu/esrm412/protocols/2026/SYLA3.pdf",
+      "reputable": true,
+      "shows": "February greenhouse sowing for spring outplanting; 10-12 weeks to fill a 10 cu in container; container plants lined out produced seed in the first year; zone 3-8, pH 5.5-7.5 (unverified, student cited)",
+      "license": "look-only",
+      "published": "2026",
+      "checked": "2026-12-09",
+      "status": "ok (READ via pdftotext of the fetch tool's saved copy); student-written, treat as weak"
+    },
+    {
+      "id": "msu-snippet",
+      "name": "Michigan State University native plant sheet: Smooth blue aster",
+      "url": "https://www.canr.msu.edu/nativeplants/plant_facts/smooth_blue_aster",
+      "reputable": true,
+      "shows": "search summary only: seed-grown plants flower in year 2 or 3, plugs in year 1 or 2",
+      "license": "look-only",
+      "published": "undated",
+      "checked": "2026-12-09",
+      "status": "blocked (empty to fetch tool); SNIPPET only; the spread line came from the owner, see msu-sheet"
+    },
+    {
+      "id": "ndsu",
+      "name": "NDSU Dickinson Research Extension Center DREC 17-1130 (Manske 2017), smooth blue aster, wild prairie",
+      "url": "https://ndsu.edu/agriculture/sites/default/files/2022-10/Smooth%20blue%20aster%202017%20Drec%201130.pdf",
+      "reputable": true,
+      "shows": "one or usually groups of 5 to 10 stout reddish erect stems, unbranched below, widely branched above, from a thick persistent crown; stems 30-100 cm; large basal leaves early deciduous by flowering",
+      "license": "look-only",
+      "published": "2017",
+      "checked": "2026-12-09",
+      "status": "ok (internal: read in the New England aster report via pdftotext; not re-read here)"
+    },
+    {
+      "id": "ilww",
+      "name": "Illinois Wildflowers, smooth blue aster",
+      "url": "https://www.illinoiswildflowers.info/prairie/plantx/sm_asterx.htm",
+      "reputable": false,
+      "shows": "1.5-3 ft; stems light green or light blue, glabrous, glaucous; leaves up to 6 x 1.5 in, typically half; both lower and upper leaves clasp; head 1/2-1 in with 15-30 rays light lavender or light blue-violet; disk whitish yellow to purplish red then brown; phyllaries light green or bluish green in several series; fibrous rhizomatous roots, small woody caudices; blooms 3-4 weeks per colony",
+      "license": "look-only",
+      "published": "undated",
+      "checked": "2026-12-09",
+      "status": "ok (READ via fetch tool); individual-run"
+    },
+    {
+      "id": "mnww",
+      "name": "Minnesota Wildflowers, smooth blue aster",
+      "url": "https://www.minnesotawildflowers.info/flower/smooth-blue-aster",
+      "reputable": false,
+      "shows": "1-3 ft; August-October; head about 1 in, 15 to 30 rays; leaves up to 4 x 1 1/2 in smooth almost waxy; bracts 4-6 layers, narrow, appressed, light green; photos: basal rosette in May, whole plants (Chayka 2009, Dziuk 2007)",
+      "license": "look-only",
+      "published": "undated (comments to 2026-08-20)",
+      "checked": "2026-12-09",
+      "status": "ok (READ via fetch tool; rays line re-checked with curl; photographs viewed in pane)"
+    },
+    {
+      "id": "eloise",
+      "name": "Friends of Eloise Butler Wildflower Garden, smooth aster",
+      "url": "https://friendsofeloisebutler.org/pages/plants/smoothaaster.html",
+      "reputable": false,
+      "shows": "stems 20-60 in; heads 1-1 3/8 in; several flower stems per plant; short rhizomatous root system with thick woody caudex; leaves alternate, thick",
+      "license": "look-only",
+      "published": "undated",
+      "checked": "2026-12-09",
+      "status": "ok (READ via fetch tool)"
+    },
+    {
+      "id": "prairiemoon",
+      "name": "Prairie Moon Nursery, Symphyotrichum laeve",
+      "url": "https://prairiemoon.com/symphyotrichum-laeve-smooth-blue-aster",
+      "reputable": false,
+      "shows": "4 ft; Aug-Oct; zones 3-9; non-aggressive rhizomatous root system spreads slowly; Q&A: may bloom first year from seed, not guaranteed",
+      "license": "look-only",
+      "published": "undated (2026 footer)",
+      "checked": "2026-12-09",
+      "status": "ok (READ via fetch tool); nursery"
+    },
+    {
+      "id": "inat-hist",
+      "name": "iNaturalist API: Ohio (place 31) smooth blue aster (taxon 129607) weekly histogram, Flowers annotation",
+      "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=129607&place_id=31&term_id=12&term_value_id=13&date_field=observed&interval=week_of_year",
+      "reputable": true,
+      "shows": "31 annotated observations all years, 21 in 2021-2025; peak week 36",
+      "license": "look-only",
+      "published": "observed 2005-2026 (retrieved 2026-12-09)",
+      "checked": "2026-12-09",
+      "status": "ok"
+    },
+    {
+      "id": "inat-photos",
+      "name": "iNaturalist observations (photographs viewed in the pane)",
+      "url": "https://www.inaturalist.org/observations/67544536",
+      "reputable": false,
+      "shows": "winter stand Ontario 3 Jan 2021 (67544536); dead stem Kentucky 8 Dec 2024 (254726410); Hocking Co OH 27 Nov 2019 (36172634); seed heads NYC 22 Oct 2026 (410272838); heads Ohio 7 Sep 2025 (312189789); Toledo Zoo 20 Sep 2021 (95556716)",
+      "license": "look-only",
+      "published": "observed 2019-2026",
+      "checked": "2026-12-09",
+      "status": "ok for photographs; observation pages return Cloudflare 403 (use API)"
+    },
+    {
+      "id": "leavesforwildlife",
+      "name": "Leaves for Wildlife (nursery, Sunbury, Ohio): smooth aster",
+      "url": "https://www.leavesforwildlife.com/shop",
+      "reputable": false,
+      "shows": "text pasted by Karen: grows 2 to 3 ft tall, spread 1 to 3 ft, blooms at the top of a mature plant. Used for the catalog spread (nearest source to central Ohio).",
+      "license": "look-only (owner-pasted text, not copied into the repo beyond these figures)",
+      "published": "not read (pasted text carries no date)",
+      "checked": "2026-12-10 (text pasted by Karen; the page itself was not read)",
+      "status": "owner-supplied; page unreadable (dynamic product list)"
+    },
+    {
+      "id": "msu-sheet",
+      "name": "Michigan State University native plant facts sheet: Smooth blue aster (spread source)",
+      "url": "https://www.canr.msu.edu/nativeplants/plant_facts/smooth_blue_aster",
+      "reputable": true,
+      "shows": "owner-supplied line: spread 1 to 2 ft, head width 0.75 to 1.25 in; search summary: seed-grown plants flower in year 2 or 3, plugs in year 1 or 2. Sheet pasted-by-owner values; the page was empty to the fetch tool (see msu-snippet)",
+      "license": "look-only",
+      "published": "not read (undated in the research report)",
+      "checked": "2026-12-09 (blocked page); owner line supplied 2026-12-09",
+      "status": "owner-supplied; page not read by any agent"
+    },
+    {
+      "id": "scioto",
+      "name": "Scioto Gardens (Delaware, Ohio) retail availability list",
+      "url": "https://sciotogardens.com/wp-content/uploads/2026/10/retail-10-23-26.pdf",
+      "reputable": false,
+      "shows": "lists 'Aster [Symphyotrichum] laevis, Smooth Aster', 1 gal, Ohio FACU, $14.99; no spacing or size data",
+      "license": "look-only",
+      "published": "2026-10-23",
+      "checked": "2026-12-09",
+      "status": "ok (READ as PDF); no spacing"
+    },
+    {
+      "id": "spacing-nurseries",
+      "name": "Prairie Moon Nursery, Izel Plants and Pure Air Natives product pages (spacing 18 to 24 in)",
+      "url": "https://www.prairiemoon.com/symphyotrichum-laeve-smooth-blue-aster ; https://www.izelplants.com/symphyotrichum-laeve-smooth-blue-aster/ ; https://www.pureairnatives.com/shop/seeds-plants/wildflowers/symphyotrichum-laeve-smooth-blue-aster/",
+      "reputable": false,
+      "shows": "spacing 18 to 24 in on centre on all three (search-result snippets only; pages not read). Owner approved 18 to 24 in. Prairie Moon page also read separately, see prairiemoon",
+      "license": "look-only",
+      "published": "not read (undated)",
+      "checked": "2026-12-09",
+      "status": "SNIPPET only; nurseries, not reputable-tier on their own"
+    },
+    {
+      "id": "mnww-photos",
+      "name": "Minnesota Wildflowers photographs supplied by Karen (wild clumps; copyright Peter M. Dziuk for one)",
+      "url": "https://www.minnesotawildflowers.info/flower/smooth-blue-aster",
+      "reputable": false,
+      "shows": "wild whole-clump photographs (Dziuk 2007, Pope Co., MN; Chayka 2009 single-stem frames) used by eye for proportions and cluster shape; plants look leaner than bed-grown ones",
+      "license": "copyright Peter M. Dziuk for one photograph; other photographers' terms not recorded; local copies kept for comparison only, never published",
+      "published": "photographs dated 2007 and 2009; page undated",
+      "checked": "2026-12-10",
+      "status": "owner-supplied copies; looked at only"
+    },
+    {
+      "id": "commons-bed",
+      "name": "Wikimedia Commons: Symphyotrichum laeve, Washington, D.C. (bed-grown plant)",
+      "url": "https://commons.wikimedia.org/wiki/File:Symphyotrichum_laeve,_Washington,_D.C.jpg",
+      "reputable": false,
+      "shows": "one bed-grown clump in flower, used on 25 Dec 2026 to judge fullness (Karen: full enough); linked on the board, not copied",
+      "license": "CC0 (author Nvss132)",
+      "published": "2025-11-11",
+      "checked": "2026-12-25",
+      "status": "ok (looked at; one photograph)"
+    },
+    {
+      "id": "inat-ohio",
+      "name": "iNaturalist Ohio observations of smooth blue aster (taxon 129607, place 31)",
+      "url": "https://www.inaturalist.org/observations?place_id=31&taxon_id=129607",
+      "reputable": false,
+      "shows": "721 Ohio observations in all years (106 research grade), 31 with a Flowers annotation; Ohio photographs 312189789 (7 Sep 2025) and 36172634 (Hocking Co., 27 Nov 2019). Observation pages return a Cloudflare 403 in the browser pane; counts come from the API (see inat-hist)",
+      "license": "per observer (mixed); look-only",
+      "published": "observed 2005-2026",
+      "checked": "2026-12-09",
+      "status": "ok via API; observation pages blocked"
+    }
+  ],
+  "bloomData": {
+    "place": {
+      "name": "Ohio",
+      "inaturalistPlaceId": 31
+    },
+    "taxonId": 129607,
+    "weeklyFloweringObservations": {
+      "22": 1,
+      "28": 1,
+      "34": 2,
+      "35": 1,
+      "36": 9,
+      "37": 2,
+      "38": 5,
+      "39": 3,
+      "40": 4,
+      "41": 1,
+      "42": 2
+    },
+    "weeklyFloweringObservations2021to2025": {
+      "28": 1,
+      "34": 2,
+      "35": 1,
+      "36": 9,
+      "37": 1,
+      "38": 3,
+      "39": 1,
+      "40": 1,
+      "42": 2
+    },
+    "weeklyAllObservationsNotAnnotated": {
+      "14": 1,
+      "15": 1,
+      "16": 4,
+      "17": 4,
+      "19": 3,
+      "20": 3,
+      "21": 2,
+      "22": 4,
+      "23": 4,
+      "24": 5,
+      "25": 9,
+      "26": 4,
+      "27": 2,
+      "28": 8,
+      "29": 4,
+      "30": 7,
+      "31": 8,
+      "32": 9,
+      "33": 7,
+      "34": 16,
+      "35": 30,
+      "36": 54,
+      "37": 99,
+      "38": 146,
+      "39": 120,
+      "40": 80,
+      "41": 36,
+      "42": 22,
+      "43": 11,
+      "44": 4,
+      "45": 4,
+      "46": 3,
+      "47": 1,
+      "48": 1
+    },
+    "retrieval": "Retrieved 2026-12-09 from the iNaturalist API. Flowers annotation (term 12 value 13): all years API total 31, weekly sum 31; 2021-2025 total 21, sum 21. Weeks with zero not listed. Second series 'weeklyAllObservationsNotAnnotated' is every dated Ohio observation (716), NOT the Flowers annotation. Peak week 36 annotated (wk 38 all-observation); last week at least 10 percent of peak = 42 in both. Week numbers floor((day-1)/7)+1. Ohio has zero observations in Dec-Mar. Counts show photograph timing, not bloom amount."
+  },
+  "checks": [
+    {
+      "id": "height-mean-owner",
+      "label": "Mature height (ft), owner chart 2-4 ft",
+      "type": "heightMean",
+      "tier": "gate",
+      "origin": "owner decision (sheet agrees with sources)",
+      "sources": [
+        "owner",
+        "ncsu",
+        "lbj",
+        "psu",
+        "cbg36",
+        "mtcuba"
+      ],
+      "params": {
+        "range": [
+          2,
+          4
+        ]
+      },
+      "note": "NC State 2-4 ft, Lady Bird up to about 4 ft, Penn State 3-4 ft, CBG trial species 3 ft 8 in, Mt Cuba cultivar 3-4 ft. Native Plant Trust 1-3 ft is the low outlier."
+    },
+    {
+      "id": "height-max",
+      "label": "No plant above 5 ft",
+      "type": "heightMax",
+      "tier": "advisory",
+      "origin": "tolerance",
+      "sources": [
+        "eloise",
+        "ilww"
+      ],
+      "params": {
+        "max": 5
+      },
+      "note": "Eloise Butler stems to 60 in in the wild; Illinois to 3 ft; no reputable source above 4 ft."
+    },
+    {
+      "id": "width-canopy",
+      "label": "Canopy width at maturity (ft)",
+      "type": "heightMean",
+      "tier": "advisory",
+      "origin": "sourced",
+      "sources": [
+        "ncsu",
+        "cbg36",
+        "mtcuba",
+        "npt"
+      ],
+      "params": {
+        "range": [
+          2,
+          3.3
+        ],
+        "stat": "width"
+      },
+      "note": "NOT a defined gate type; proposal (needs gate code). NC State 2-4 ft and CBG trial 39 in (3 ft 3 in) overlap at 2-3.3 ft; Mt Cuba cultivar 40 in; Native Plant Trust 12-18 in is the low outlier. Conflict kept, see report."
+    },
+    {
+      "id": "head-width",
+      "label": "Open head width (in)",
+      "type": "headWidth",
+      "tier": "advisory",
+      "origin": "sourced",
+      "sources": [
+        "bwsr",
+        "cbg36",
+        "ilww",
+        "mnww",
+        "mtcuba"
+      ],
+      "params": {
+        "rangeIn": [
+          0.5,
+          1.0
+        ]
+      },
+      "note": "NEW check type, needs gate code. BWSR 1/2-1 in (READ), CBG species 1 in; Illinois 1/2-1 in and Minnesota about 1 in agree (not reputable); cultivar 'Bluebird' 1 1/4-1 1/2 in (Mt Cuba) is an outlier."
+    },
+    {
+      "id": "head-rays",
+      "label": "Ray florets per head",
+      "type": "headRays",
+      "tier": "advisory",
+      "origin": "sourced",
+      "sources": [
+        "bwsr",
+        "ilww",
+        "mnww"
+      ],
+      "params": {
+        "range": [
+          15,
+          30
+        ]
+      },
+      "note": "NEW check type. BWSR 15-30 (READ); Illinois and Minnesota agree (not reputable). Not 40-100 as in New England aster."
+    },
+    {
+      "id": "stems-mature",
+      "label": "Stems per mature clump",
+      "type": "ramp",
+      "tier": "advisory",
+      "origin": "sourced (wild prairie count)",
+      "sources": [
+        "ndsu",
+        "eloise"
+      ],
+      "params": {
+        "stat": "stems",
+        "ages": [
+          5
+        ],
+        "range": [
+          5,
+          10
+        ]
+      },
+      "note": "NDSU 2017 'one or usually groups of 5 to 10' (wild stand, internal READ); Eloise Butler 'several flower stems per plant'. Not a garden count; counted-from-photo wild clump (Minnesota Wildflowers, Dziuk 2007) shows about 6-8 stems."
+    },
+    {
+      "id": "bloom-median",
+      "label": "Median week of annotated flowering observations, Ohio",
+      "type": "bloomPercentile",
+      "tier": "advisory",
+      "origin": "tolerance",
+      "sources": [
+        "inat-hist"
+      ],
+      "params": {
+        "q": 0.5,
+        "tolerance": 2,
+        "weeks": [
+          34,
+          43
+        ]
+      },
+      "note": "Median week 37 (all years) and 36 (2021-2025); n=31 and 21, weak. All-observation median week 38."
+    },
+    {
+      "id": "bloom-start",
+      "label": "10th percentile week",
+      "type": "bloomPercentile",
+      "tier": "advisory",
+      "origin": "tolerance",
+      "sources": [
+        "inat-hist"
+      ],
+      "params": {
+        "q": 0.1,
+        "tolerance": 2,
+        "weeks": [
+          34,
+          43
+        ]
+      },
+      "note": "Week 34 in both series (20-26 Aug); sources say Aug-Oct, owner says Sep-Oct."
+    },
+    {
+      "id": "bloom-end",
+      "label": "Last week with at least 10 percent of the peak week, Ohio",
+      "type": "bloomEnd",
+      "tier": "advisory",
+      "origin": "tolerance",
+      "sources": [
+        "inat-hist"
+      ],
+      "params": {
+        "fraction": 0.1,
+        "range": [
+          41,
+          43
+        ]
+      },
+      "note": "Last such week is 42 (15-21 Oct) in the annotated set (all years and 2021-2025) and in the all-observation series. Stragglers into November exist (Germantown OH 20 Nov 2023)."
+    },
+    {
+      "id": "bloom-correlation",
+      "label": "Weekly flowering shape vs Ohio observations",
+      "type": "bloomCorrelation",
+      "tier": "advisory",
+      "origin": "tolerance",
+      "sources": [
+        "inat-hist"
+      ],
+      "params": {
+        "weeks": [
+          34,
+          43
+        ],
+        "minR": 0.75
+      },
+      "note": "Photograph timing, weak proof; n=31."
+    },
+    {
+      "id": "winter-standing",
+      "label": "Dead flowering stems with seed heads still standing in January",
+      "type": "winterStanding",
+      "tier": "advisory",
+      "origin": "tolerance",
+      "sources": [
+        "pnw",
+        "inat-photos"
+      ],
+      "params": {
+        "stat": "seedHeads",
+        "day": 20,
+        "min": 4
+      },
+      "note": "PNW arboretum: sturdy stems give erect winter structure; Ontario photograph 3 Jan 2021 shows standing stems with spent heads. Ohio has no winter photographs."
+    },
+    {
+      "id": "winter-leaves",
+      "label": "Dead leaves hang on the stems in winter, few at the ground",
+      "type": "winterLeaves",
+      "tier": "advisory",
+      "origin": "tolerance",
+      "sources": [
+        "inat-photos"
+      ],
+      "params": {
+        "day": 20,
+        "minCount": 10,
+        "maxHeightM": 0.25,
+        "minShare": 0.3
+      },
+      "note": "One Ohio photograph (Hocking Co. 27 Nov 2019) shows dark brown dead leaves still on a standing stem; litter decay speed unknown (treated as slow); basal winter behaviour unknown. Single photograph; tolerance."
+    }
+  ],
+  "ownerDecisions": {
+    "firstYearBloom": "Open: winter-sown plant; no source covers it. Suggest none at age 0.",
+    "bloomMonths": "Sheet Aug-Oct; owner brief Sep-Oct (model start); sources Aug-Oct; Ohio photographs mostly late Aug-21 Oct.",
+    "spread": "Open: 2 ft (NC State/CBG overlap low end) to 3 ft 3 in (CBG trial) for spacing."
+  },
+  "visual": "Judged by eye: pale blue-violet ray colour and yellow-to-purplish-red disc change, blue-green smooth leaf colour, green bract tips, clasping leaf base, panicle shape (heads on the upper 25-45 percent of the stem), tan pappus seed heads, brown winter stems. Colour hexes in the report are eyeballed from photographs, not sampled.",
+  "assumptions": [
+    "Winter-sown seed germinates in spring 2027 (age 0 plug) and does not flower in its first season: owner decision, no source.",
+    "Leaf litter decay speed unknown: treated as slow.",
+    "Winter rosette behaviour in zone 6b unknown."
+  ],
+  "options": {
+    "species": "laeve"
+  },
+  "entry": "src/lib/plants/symphyotrichum/symphyotrichum.js"
+}

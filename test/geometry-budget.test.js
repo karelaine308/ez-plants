@@ -51,6 +51,13 @@ const EXTRA_PLANTS = Object.freeze({
   'lobelia-siphilitica': ['lobelia', 'lobelia-siphilitica', 'LobeliaSiphilitica'],
 });
 PLANTS.push(...Object.keys(EXTRA_PLANTS));
+
+/**
+ * A second species that lives in a plant's folder is measured as `folder:species`
+ * (the renderer takes a `species` option, default the folder's first species).
+ */
+const SPECIES_ENTRIES = Object.freeze(['symphyotrichum:laeve']);
+PLANTS.push(...SPECIES_ENTRIES);
 PLANTS.sort();
 
 /**
@@ -203,6 +210,7 @@ const RECORDED = Object.freeze({
   // the sibling herbaceous plants give. Recorded from the head build; the clump,
   // litter and winter work that follows may move it.
   lateriflorum: { triangles: [18680, 5502, 3609], draws: [3, 3, 3] },
+  'symphyotrichum:laeve': { triangles: [23492, 9508, 4814], draws: [3, 3, 3] },
 
   // Great blue lobelia: herbaceous, so the 3 / 3 / 3 draw target (stems, leaves, flowers) like echinacea.
   // Measured at age 5, day 230 on the ratchet's seed.
@@ -247,7 +255,8 @@ function triangleCount(geometry) {
   return attribute ? attribute.count / 3 : 0;
 }
 
-async function createPlant(name) {
+async function createPlant(entry) {
+  const [name, species] = entry.split(':');
   const [folder, file, className] = EXTRA_PLANTS[name] ?? [
     name,
     name,
@@ -261,6 +270,7 @@ async function createPlant(name) {
     seed: 'budget',
     ageYears: AGE_YEARS,
     dayOfYear: DAY_OF_YEAR,
+    ...(species ? { species } : {}),
   });
 }
 

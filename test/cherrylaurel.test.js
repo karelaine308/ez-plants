@@ -165,6 +165,8 @@ function loadPlantRegistry() {
     SIPHILITICA_SOURCES: publicApi.SIPHILITICA_SOURCES,
     AUREA_PROFILE: publicApi.AUREA_PROFILE,
     AUREA_SOURCES: publicApi.AUREA_SOURCES,
+    LAEVE_PROFILE: publicApi.LAEVE_PROFILE,
+    LAEVE_SOURCES: publicApi.LAEVE_SOURCES,
     Miscanthus: capturedPlant('Miscanthus'),
     Pennisetum: capturedPlant('Pennisetum'),
     ROTUNDIFOLIA_PROFILE: publicApi.ROTUNDIFOLIA_PROFILE,

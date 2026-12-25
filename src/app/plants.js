@@ -3,6 +3,8 @@ import {
   CARDINALIS_PROFILE,
   CARDINALIS_SOURCES,
   CALICO_PROFILE,
+  LAEVE_PROFILE,
+  LAEVE_SOURCES,
   CALICO_SOURCES,
   SIPHILITICA_PROFILE,
   SIPHILITICA_SOURCES,
@@ -831,6 +833,77 @@ export const PLANTS = Object.freeze({
       '<strong>A persistent crown and entirely annual top growth.</strong> Leafy stems flare out of a tight crown, lose their lower leaves by bloom and branch in the top two fifths into dense clusters of violet heads from August to October. Dry stems, seed heads and clinging brown leaves stand through winter over a small green tuft and slow litter until the stems break down in spring.',
     create(state) {
       return new Symphyotrichum({
+        seed: state.seed ?? 1790,
+        leafWind: state.leafWind,
+        maxYears: 20,
+        ageYears: state.age,
+        dayOfYear: state.day,
+        seasonProfile: state.phenologyProfile,
+      });
+    },
+  }),
+
+  'symphyotrichum-laeve': Object.freeze({
+    id: 'symphyotrichum-laeve',
+    label: 'Smooth blue aster',
+    labelPl: 'Aster gładki',
+    cultivar: 'Species',
+    species: LAEVE_PROFILE.species,
+    kicker: 'Garden digital twin · Sproutline 05',
+    profile: LAEVE_PROFILE,
+    sources: LAEVE_SOURCES,
+    defaults: Object.freeze({ age: 5, day: 258 }),
+    maxYears: 20,
+    size: Object.freeze({
+      heightM: LAEVE_PROFILE.architecture.matureHeightM,
+      radiusM: LAEVE_PROFILE.architecture.matureRadiusM,
+    }),
+    bedRadiusM: 0.3,
+    profileControl: Object.freeze({
+      key: 'seasonProfile',
+      label: 'Season timing',
+      options: Object.freeze([
+        ['typical', 'Typical'],
+        ['early', 'Early'],
+        ['late', 'Late'],
+      ]),
+    }),
+    seasons: Object.freeze([
+      { label: 'Winter stand', day: 25 },
+      { label: 'Emerging', day: 125 },
+      { label: 'Leafy stems', day: 190 },
+      { label: 'Buds', day: 232 },
+      { label: 'Opening', day: 246 },
+      { label: 'Peak bloom', day: 258 },
+      { label: 'Fading', day: 285 },
+      { label: 'Seed heads', day: 315 },
+      { label: 'Winter', day: 345 },
+    ]),
+    stats: Object.freeze([
+      { key: 'visibleStems', label: 'Stems' },
+      { key: 'visibleLeaves', label: 'Leaves' },
+      { key: 'visibleFlowers', label: 'Open heads' },
+      { key: 'visibleFlowerBuds', label: 'Buds' },
+      { key: 'visibleFadedHeads', label: 'Fading heads' },
+      { key: 'visibleSeedHeads', label: 'Seed heads' },
+      { key: 'visibleLitterLeaves', label: 'Litter leaves' },
+    ]),
+    yieldLine: Object.freeze({
+      label: 'Modelled height × spread',
+      key: 'dimensions',
+      unit: 'm',
+      format: (value) =>
+        value
+          ? `${value.heightM.toFixed(2)} × ${value.spreadM.toFixed(2)} m`
+          : '—',
+      note: 'Each head is one instance: about 0.9 in across, 20 pale blue-violet rays around a yellow disc that darkens with age.',
+    }),
+    actions: Object.freeze([]),
+    modelNote:
+      '<strong>An upright vase of smooth blue-green stems.</strong> Clasping leaves run up the whole stem; a loose panicle of pale blue-violet heads opens down each stem from late August to about 21 October, peaking mid September. Dry stems stand through winter over bare ground and slow brown litter until they are cut back in late winter.',
+    create(state) {
+      return new Symphyotrichum({
+        species: 'laeve',
         seed: state.seed ?? 1790,
         leafWind: state.leafWind,
         maxYears: 20,
