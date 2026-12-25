@@ -1,0 +1,662 @@
+{
+  "plant": "pycnanthemum",
+  "class": "Pycnanthemum",
+  "peakAge": 5,
+  "peakDay": 200,
+  "_peakNote": "peakDay 200 is 19 Jul (week 29 median of the Ohio iNaturalist flowering series, Karen approved 10 Dec 2026). peakAge 5 is the age the catalog height is read at. Set before any build was scored.",
+  "stats": {
+    "heads": "visibleHeads",
+    "flowers": "visibleFlowers",
+    "stems": "visibleStems",
+    "seedHeads": "visibleSeedHeads",
+    "height": "dimensions.heightM",
+    "spread": "dimensions.spreadM",
+    "litterLeaves": "visibleLitterLeaves"
+  },
+  "sources": [
+    {
+      "id": "wfc",
+      "name": "Lady Bird Johnson Wildflower Center (UT Austin) Native Plants Database: Pycnanthemum tenuifolium",
+      "url": "https://www.wildflower.org/plants/result.php?id_plant=PYTE",
+      "reputable": true,
+      "shows": "height normally 2 ft up to 4 ft; bloom Jun-Sep; white, whitish to lavender with purple spots; sun/part shade; dry to moist; acidic pH<6.8; begins blooming at about one foot wide; divisions late fall or early spring; seed collect after first frosts",
+      "license": "look-only",
+      "published": "record modified 2026-06-17",
+      "checked": "2026-12-10",
+      "status": "ok"
+    },
+    {
+      "id": "ncsu",
+      "name": "NC State Extension Gardener Plant Toolbox: Pycnanthemum tenuifolium",
+      "url": "https://plants.ces.ncsu.edu/plants/pycnanthemum-tenuifolium/",
+      "reputable": true,
+      "shows": "height 2-4 ft, width 2-3 ft, rapid growth, zones 4a-8b, acid pH<6.0, blooms start at about 1 ft wide, black capsule Sep-Oct, distribution list includes OH, photo captions (Form; Late Fall leaves)",
+      "license": "look-only",
+      "published": "undated (page content; some photos 2021)",
+      "checked": "2026-12-10",
+      "status": "ok"
+    },
+    {
+      "id": "usda-guide",
+      "name": "USDA NRCS Plant Guide: narrowleaf mountainmint (Sheahan, Cape May Plant Materials Center)",
+      "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_pyte.pdf",
+      "reputable": true,
+      "shows": "2-3 ft tall and equally wide, taproot and rhizomes, forms colonies and can be aggressive, flowers July-August, seeds mature late September, seeds germinate without pretreatment, divide in dormancy",
+      "license": "look-only",
+      "published": "2012 (cited accessed 17 Apr 2012); fetched via address plants.usda.gov/DocumentLibrary/plantguide/pdf/pg_pyte.pdf which redirects here; read with pdftotext on the fetch tool's saved copy",
+      "checked": "2026-12-10",
+      "status": "ok"
+    },
+    {
+      "id": "usda-fs",
+      "name": "USDA NRCS Plant Fact Sheet: narrowleaf mountainmint",
+      "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/factsheet/pdf/fs_pyte.pdf",
+      "reputable": true,
+      "shows": "same text as plant guide: 2-3 ft, rhizomes, July-August, dry to medium wet, full sun to partial shade",
+      "license": "look-only",
+      "published": "published July 2012; read with pdftotext on the fetch tool's saved copy",
+      "checked": "2026-12-10",
+      "status": "ok"
+    },
+    {
+      "id": "mdc",
+      "name": "Missouri Department of Conservation Field Guide: Slender Mountain Mint",
+      "url": "https://mdc.mo.gov/discover-nature/field-guide/slender-mountain-mint",
+      "reputable": true,
+      "shows": "much-branched, smooth square stems, leaves linear almost needlelike 1.5-2 in by up to 1/4 in, bracts long nearly linear below the heads, flowers in dense half-round heads, white or very light lavender with purple spots, to 3 ft, blooms June-September, bees wasps flies butterflies",
+      "license": "look-only",
+      "published": "undated (footer 2026)",
+      "checked": "2026-12-10",
+      "status": "ok"
+    },
+    {
+      "id": "illwf",
+      "name": "Illinois Wildflowers: Slender Mountain Mint",
+      "url": "https://m.illinoiswildflowers.info/prairie/plantx/slm_mintx.htm",
+      "reputable": false,
+      "shows": "1-3 ft, bushy; flat heads at stem tips; flowers white with purple dots, 1/4 in long, anthers purple; blooms early to mid-summer for 1 to 1.5 months; taproot and rhizomes; colonies of closely bunched plants; compared with P. virginianum; three photographs viewed (flowering plant, close-up of flowerheads, leaves)",
+      "license": "look-only",
+      "published": "undated (photographs Meadowbrook Park, Urbana IL, no dates)",
+      "checked": "2026-12-10",
+      "status": "ok"
+    },
+    {
+      "id": "pennstate",
+      "name": "Penn State Extension: Mountain Mint, A Pollinator Powerhouse (D'Aurora)",
+      "url": "https://extension.psu.edu/mountain-mint-a-pollinator-powerhouse",
+      "reputable": true,
+      "shows": "let seed heads remain for winter interest; tenuifolium 2-3 ft upright clump, very thin needle-like leaves; muticum has silvery bracts, spreads more; flowers July-September",
+      "license": "look-only",
+      "published": "updated 2025-02-24",
+      "checked": "2026-12-10",
+      "status": "ok"
+    },
+    {
+      "id": "phipps",
+      "name": "Phipps Conservatory plant sheet: Pycnanthemum tenuifolium (POP)",
+      "url": "https://www.phipps.conservatory.org/assets/documents/Pycnanthemum_tenuifolium_POP.pdf",
+      "reputable": true,
+      "shows": "2-3 ft, spacing 12-18 in, June-September, zones 4-8, spreads readily via rhizomes, can be pushy",
+      "license": "look-only",
+      "published": "undated; read with pdftotext on the fetch tool's saved copy",
+      "checked": "2026-12-10",
+      "status": "ok"
+    },
+    {
+      "id": "lsu",
+      "name": "LSU AgCenter: Narrow leaf mountain mint (Shields et al.)",
+      "url": "https://www.lsuagcenter.com/profiles/lblack/articles/page1719939204249",
+      "reputable": true,
+      "shows": "2-4 ft tall and 2-3 ft wide, spreading; dies back in the winter",
+      "license": "look-only",
+      "published": "2024-07-02",
+      "checked": "2026-12-10",
+      "status": "ok"
+    },
+    {
+      "id": "chicago",
+      "name": "Chicago Botanic Garden Plant Finder: Pycnanthemum tenuifolium",
+      "url": "https://www.chicagobotanic.org/plant-information/plant-finder/pycnanthemum-tenuifolium-slender-mountain-mint",
+      "reputable": true,
+      "shows": "July-August and September-October bloom; white; full sun to partial shade; zone 4-8; upright",
+      "license": "look-only",
+      "published": "page says content captured before February 2022 and no longer updated",
+      "checked": "2026-12-10",
+      "status": "ok"
+    },
+    {
+      "id": "nptrust",
+      "name": "Native Plant Trust Plant Finder: Pycnanthemum tenuifolium",
+      "url": "https://plantfinder.nativeplanttrust.org/plant/Pycnanthemum-tenuifolium",
+      "reputable": true,
+      "shows": "height 8-16 in (outlier), spread 12-36 in, zone 4-8, sun/part shade, average to dry, thread-like leaves, blooms much of summer",
+      "license": "look-only",
+      "published": "undated (footer 2026)",
+      "checked": "2026-12-10",
+      "status": "ok"
+    },
+    {
+      "id": "gobotany",
+      "name": "Go Botany (Native Plant Trust): Pycnanthemum tenuifolium",
+      "url": "https://gobotany.nativeplanttrust.org/species/pycnanthemum/tenuifolium/",
+      "reputable": true,
+      "shows": "leaves sessile linear 20-50 mm by 2-5.5 mm, plant 50-80 cm, stems hairless between nodes (vs P. virginianum hairy angles, blades 3-12 mm), inflorescence 3-8 mm wide, bracts firm and leathery",
+      "license": "look-only",
+      "published": "undated (footer 2026)",
+      "checked": "2026-12-10",
+      "status": "ok"
+    },
+    {
+      "id": "kswf",
+      "name": "Kansas Wildflowers and Grasses (Kansas Wildflower Society)",
+      "url": "https://kswildflower.org/plants/pycnanthemum-tenuifolium",
+      "reputable": false,
+      "shows": "16-40 in; July-September; whitish or occasionally pale lavender, lower lip purple-spotted; forms dense colonies",
+      "license": "look-only",
+      "published": "last updated 2026-07-16",
+      "checked": "2026-12-10",
+      "status": "ok"
+    },
+    {
+      "id": "moplants",
+      "name": "Missouri Plants (S. R. Turner photographs): Pycnanthemum tenuifolium",
+      "url": "https://missouriplants.com/Pycnanthemum_tenuifolium_page.html",
+      "reputable": false,
+      "shows": "stem strongly ascending to erect to 80 cm; blades 1.5-5.5 cm by 1.0-5.5 mm; inflorescences relatively dense, often flat-topped; bracts 2.5-4.0 mm, not whitened, grayish green, densely pubescent; corolla white or less commonly pale lavender; photographs of whole plants, stem, leaf, inflorescence (Shaw Nature Reserve, 15 Jun 2007)",
+      "license": "look-only",
+      "published": "photographs 2007-06-15; page undated",
+      "checked": "2026-12-10",
+      "status": "ok"
+    },
+    {
+      "id": "prairiemoon",
+      "name": "Prairie Moon Nursery: Slender Mountain Mint",
+      "url": "https://prairiemoon.com/pycnanthemum-tenuifolium-slender-mountain-mint",
+      "reputable": false,
+      "shows": "2-4 ft; July-September; faint lavender spots; spacing 12-18 in; silvery green needle-like leaves; spreads rhizomatously to form small colonies; potted plants typically 4-9 months old when they ship; seed photograph",
+      "license": "look-only",
+      "published": "undated (footer 2026)",
+      "checked": "2026-12-10",
+      "status": "ok"
+    },
+    {
+      "id": "seedling-guide",
+      "name": "USDA NRCS Plant Materials Seedling ID Guide for Native Prairie Plants (local copy)",
+      "url": "file:/Users/kmonty/Code/Sproutline/review/sources/usda-nrcs-seedling-id-guide-native-prairie-plants.pdf",
+      "reputable": true,
+      "shows": "seedling and juvenile photographs of slender mountain mint (pages 74-75): grey-green ovate first leaves; juvenile single unbranched stem with narrow opposite leaves; easy to establish from seed; up to 2.5 ft; June-September",
+      "license": "look-only",
+      "published": "PDF created 2005-12-06, modified 2007-06-29 (metadata)",
+      "checked": "2026-12-10",
+      "status": "ok"
+    },
+    {
+      "id": "nps-cuva",
+      "name": "NPS NPSpecies profile, Cuyahoga Valley National Park (Ohio): Pycnanthemum tenuifolium",
+      "url": "https://irma.nps.gov/NPSpecies/Species/Profile/115211",
+      "reputable": true,
+      "shows": "present, native, rare in park; data source: plant list compiled by BONAP",
+      "license": "look-only",
+      "published": "record modified 2005-04-07",
+      "checked": "2026-12-10",
+      "status": "ok"
+    },
+    {
+      "id": "odnr-rare",
+      "name": "Ohio DNR Division of Natural Areas and Preserves: 2024-25 Ohio Rare Native Plants Status List",
+      "url": "https://dam.assets.ohio.gov/image/upload/odnr/natural-areas/2024-25_Ohio_Rare_Native_Plants_Status_List_FINAL_draft.pdf",
+      "reputable": true,
+      "shows": "P. loomisii (U) and P. pilosum (P) are listed; P. tenuifolium is not listed",
+      "license": "look-only",
+      "published": "effective 2024-12-26; read with pdftotext on the fetch tool's saved copy",
+      "checked": "2026-12-10",
+      "status": "ok"
+    },
+    {
+      "id": "inat",
+      "name": "iNaturalist API (api.inaturalist.org), taxon 126891 Pycnanthemum tenuifolium, Ohio place 31",
+      "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=126891&place_id=31&term_id=12&term_value_id=13&date_field=observed&interval=week_of_year",
+      "reputable": true,
+      "shows": "weekly Flowers-annotated counts, all years and 2021-2025",
+      "license": "look-only",
+      "published": "observed all years to 2026-12-10 (retrieved 2026-12-10)",
+      "checked": "2026-12-10",
+      "status": "ok"
+    },
+    {
+      "id": "owner",
+      "name": "Karen's plant chart row (read-only spreadsheet, 29 Nov 2026)",
+      "url": "owner",
+      "reputable": false,
+      "shows": "2-3 ft; full sun to part shade; dry to medium; Jul-Sep; white; spreads slowly by roots; chart says strongly scented leaves deter browsers; seed from Seed Vault",
+      "license": "look-only",
+      "published": "2026-11-29",
+      "checked": "2026-12-10",
+      "status": "ok"
+    },
+    {
+      "id": "owner-pending",
+      "name": "Owner decision still to be made at plan review",
+      "url": "owner",
+      "reputable": false,
+      "shows": "first-year bloom of seed-grown plants; whether to keep Jul-Sep or use sourced Jun-Sep; spreading rate",
+      "license": "look-only",
+      "published": "n/a",
+      "checked": "2026-12-10",
+      "status": "ok"
+    },
+    {
+      "id": "usgs-plantid",
+      "name": "USGS PlantID: Pycnanthemum tenuifolium",
+      "url": "https://warcapps.usgs.gov/PlantID/Species/Details/3452",
+      "reputable": true,
+      "shows": "NOT READ: 403 twice from the fetch tool",
+      "license": "look-only",
+      "published": "n/a",
+      "checked": "2026-12-10",
+      "status": "blocked 403"
+    },
+    {
+      "id": "moBot",
+      "name": "Missouri Botanical Garden Plant Finder (kempercode r690)",
+      "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?kempercode=r690",
+      "reputable": true,
+      "shows": "NOT READ: certificate error twice",
+      "license": "look-only",
+      "published": "n/a",
+      "checked": "2026-12-10",
+      "status": "blocked certificate error"
+    },
+    {
+      "id": "nybg-gc",
+      "name": "NYBG Gleason and Cronquist monograph entry (SNIPPET only: heads hemispheric 3-8 mm wide on peduncles 3-15 mm, corolla 5-8 mm)",
+      "url": "https://sweetgum.nybg.org/science/vh/monographs-details/?irn=8928",
+      "reputable": true,
+      "shows": "Flora text (Gleason and Cronquist via NYBG): stems 5-8 dm (1 ft 8 in to 2 ft 7 in), very leafy, many short axillary branches; hairless; leaves 2-5 cm by 2-4 mm; heads very numerous and dense, hemispheric 3-8 mm wide on peduncles 3-15 mm; outer bracts sometimes surpass heads; inner bracts firm, long-pointed with a stiff spine-like tip; calyx lobes 1-1.5 mm, finely hairy; corolla 5-8 mm; nearly inodorous",
+      "license": "look-only",
+      "published": "n/a",
+      "checked": "2026-12-10",
+      "status": "ok (text pasted by Karen 10 Dec 2026)"
+    },
+    {
+      "id": "ncbg",
+      "name": "North Carolina Botanical Garden: Narrow-leaf mountain-mint",
+      "url": "https://ncbg.unc.edu/?p=3384",
+      "reputable": true,
+      "shows": "Seed heads persist on the plant long after leaves drop; dark gray seed heads over fading yellow foliage in late fall and winter; compact mounding form, fairly well-behaved unlike aggressive mints; moist to dry well-drained soil, full sun to partial shade; flowers from mid-summer through end of summer; says aromatic leaves make it deer and rabbit resistant",
+      "license": "look-only",
+      "published": "posted 2019-05-30, updated 2024-03-26",
+      "checked": "2026-12-10",
+      "status": "ok (text pasted by Karen 10 Dec 2026; page blocks automated fetch)"
+    },
+    {
+      "id": "owner-inat-screenshots",
+      "name": "Karen's screenshots of the iNaturalist Ohio grid for taxon 126891 (observer pages blocked to automation)",
+      "url": "https://www.inaturalist.org/observations?taxon_id=126891&place_id=31",
+      "reputable": false,
+      "shows": "thumbnails Jul 2020 and Jul to Nov 2026: white flowers on gray-green balls (Jul), pale green balls (Sep to Oct), dark gray spiky seed balls (Oct to Nov), olive to yellow-green narrow leaves in fall, thin dark stems in winter, fresh green leafy shoots among brown leaf litter in Nov 2026",
+      "license": "look-only",
+      "published": "observations Jul 2020, Sep to Nov 2026",
+      "checked": "2026-12-10",
+      "status": "ok, no observation ids or counts"
+    }
+  ],
+  "bloomData": {
+    "place": {
+      "name": "Ohio (state; Franklin County alone is too thin)",
+      "inaturalistPlaceId": 31,
+      "placeCheck": "api.inaturalist.org/v1/places/31 returned name Ohio"
+    },
+    "taxon": {
+      "id": 126891,
+      "name": "Pycnanthemum tenuifolium",
+      "commonName": "narrowleaf mountainmint",
+      "check": "taxa?q=Pycnanthemum tenuifolium&rank=species returned id 126891"
+    },
+    "weeklyFloweringObservations": {
+      "25": 2,
+      "26": 4,
+      "27": 6,
+      "28": 7,
+      "29": 5,
+      "30": 6,
+      "31": 5,
+      "32": 3,
+      "34": 2,
+      "35": 1,
+      "36": 1,
+      "37": 2,
+      "38": 1
+    },
+    "weeklyFloweringObservationsLast5CompleteYears": {
+      "years": "2021-2025",
+      "25": 1,
+      "26": 3,
+      "27": 2,
+      "28": 3,
+      "29": 3,
+      "30": 1,
+      "31": 4,
+      "34": 1,
+      "35": 1,
+      "36": 1,
+      "37": 1
+    },
+    "weeklySumVsApiTotal": {
+      "all": {
+        "weeklySum": 45,
+        "apiTotal": 45,
+        "agree": true
+      },
+      "last5": {
+        "weeklySum": 21,
+        "apiTotal": 21,
+        "agree": true
+      }
+    },
+    "otherAnnotations": {
+      "flowerBuds(value 15)": "18 observations, weeks 24-31, 35, 36",
+      "fruitsOrSeeds(value 14)": "6 observations, weeks 33, 36, 38, 43, 44, 46"
+    },
+    "supplementaryAllVerifiableObservations": {
+      "note": "no Flowers annotation filter; includes vegetative photographs, so the early weeks are leaf-out not bloom; used to cross-check the tail only",
+      "all": {
+        "total": 1130,
+        "peakWeek": 29,
+        "peakCount": 106,
+        "lastWeekAtLeast10pct": 46,
+        "firstWeekAtLeast10pct": 17
+      },
+      "last5": {
+        "total": 721,
+        "peakWeek": 26,
+        "peakCount": 71,
+        "lastWeekAtLeast10pct": 46
+      }
+    },
+    "tail": {
+      "floweringSeries": {
+        "peakWeek": 28,
+        "peakCount": 7,
+        "median": 29,
+        "firstWeekAtLeast10pct": 25,
+        "lastWeekAtLeast10pct": 38,
+        "q10": 26,
+        "q90": 35
+      },
+      "last5floweringSeries": {
+        "peakWeek": 31,
+        "peakCount": 4,
+        "median": 29,
+        "firstWeekAtLeast10pct": 25,
+        "lastWeekAtLeast10pct": 37,
+        "q10": 26,
+        "q90": 35
+      },
+      "note": "only 45 annotated observations (21 in 2021-2025): thin and noisy; weeks 33 and 39 are zero inside the tail"
+    },
+    "retrieval": "Retrieved 10 Dec 2026 with curl against api.inaturalist.org. Week numbers are iNaturalist week_of_year; the gate's floor((day-1)/7)+1 may be off by one. Counts show when people post photographs, not how much is in bloom. Only 45 of 1,140 Ohio observations carry the Flowers annotation."
+  },
+  "checks": [
+    {
+      "id": "height-mean",
+      "label": "Mature height (ft): overlap of reputable pages is 2 to 3 ft; range widened for 1 ft to 4 ft pages",
+      "type": "heightMean",
+      "tier": "gate",
+      "origin": "tolerance",
+      "sources": [
+        "usda-guide",
+        "usda-fs",
+        "ncsu",
+        "phipps",
+        "pennstate",
+        "mdc",
+        "illwf",
+        "lsu",
+        "wfc",
+        "owner"
+      ],
+      "params": {
+        "range": [
+          1.75,
+          3.25
+        ]
+      },
+      "note": "sourced overlap 2-3 ft (USDA NRCS 2-3, Phipps 2-3, Penn State 2-3, NC State 2-4, LSU 2-4, Wildflower Center normally 2, Illinois 1-3, Missouri DC to 3); owner's sheet 2-3 ft agrees; widened by 3 in each side (tolerance). Outliers: Native Plant Trust 8-16 in, Kansas 16-40 in."
+    },
+    {
+      "id": "height-max",
+      "label": "Tallest plausible plant (ft)",
+      "type": "heightMax",
+      "tier": "advisory",
+      "origin": "sourced",
+      "sources": [
+        "ncsu",
+        "wfc",
+        "prairiemoon",
+        "lsu"
+      ],
+      "params": {
+        "max": 4.0
+      },
+      "note": "4 ft in rich soil (NC State, Wildflower Center, Prairie Moon, LSU)"
+    },
+    {
+      "id": "bloom-median",
+      "label": "Median flowering week, Ohio iNaturalist",
+      "type": "bloomPercentile",
+      "tier": "gate",
+      "origin": "sourced",
+      "sources": [
+        "inat"
+      ],
+      "params": {
+        "q": 0.5,
+        "tolerance": 2,
+        "weeks": [
+          25,
+          38
+        ]
+      },
+      "note": "median week 29 in both all years and 2021-2025; n=45 so keep tolerance"
+    },
+    {
+      "id": "bloom-end",
+      "label": "Last week with at least 10 percent of peak open flowers",
+      "type": "bloomEnd",
+      "tier": "gate",
+      "origin": "sourced",
+      "sources": [
+        "inat",
+        "pennstate",
+        "wfc"
+      ],
+      "params": {
+        "fraction": 0.1,
+        "range": [
+          36,
+          39
+        ]
+      },
+      "note": "iNaturalist tail is week 38 (all years) and 37 (2021-2025); Wildflower Center, Prairie Moon, Penn State, Missouri DC all say through September; the owner's chart also ends in September. Not set by overlap of references."
+    },
+    {
+      "id": "bloom-correlation",
+      "label": "Weekly shape against iNaturalist (timing only)",
+      "type": "bloomCorrelation",
+      "tier": "advisory",
+      "origin": "sourced",
+      "sources": [
+        "inat"
+      ],
+      "params": {
+        "weeks": [
+          24,
+          38
+        ],
+        "minR": 0.7
+      },
+      "note": "minR is a tolerance; n=45 is thin"
+    },
+    {
+      "id": "seedheads-winter",
+      "label": "Dried seed heads or stems still standing in winter",
+      "type": "winterStanding",
+      "tier": "advisory",
+      "origin": "sourced",
+      "sources": [
+        "pennstate",
+        "ncbg"
+      ],
+      "params": {
+        "stat": "seedHeads",
+        "day": 20,
+        "min": 1
+      },
+      "note": "Penn State says seed heads can remain for winter interest (genus-level sentence, 2025); NCBG said so in a SNIPPET (page blocked). min 1 only means some stand; no source gives a count or a break date. Update 10 Dec: NCBG text read by Karen: seed heads persist long after leaves drop; dark gray."
+    },
+    {
+      "id": "winter-leaves",
+      "label": "Leaves or litter drawn in winter and share near the ground",
+      "type": "winterLeaves",
+      "tier": "advisory",
+      "origin": "owner decision (litter slow, assumption)",
+      "sources": [
+        "lsu"
+      ],
+      "params": {
+        "day": 20,
+        "minCount": 10,
+        "maxHeightM": 0.25,
+        "minShare": 0.9
+      },
+      "note": "NO SOURCE for rosette, leaf fall or litter; the params are the brief's example shape only. LSU says the plant dies back in winter. Treat as slow-decomposing litter per brief (unknown is slow). Orchestrator and owner to set."
+    },
+    {
+      "id": "stems-age3",
+      "label": "Stems at age 3",
+      "type": "ramp",
+      "tier": "gate",
+      "origin": "owner decision, no source",
+      "sources": [
+        "owner"
+      ],
+      "params": {
+        "stat": "stems",
+        "ages": [
+          3
+        ],
+        "range": [
+          34,
+          46
+        ]
+      },
+      "note": "Karen's plan review decision of 10 Dec 2026 (table approved before the build), range is plan value plus or minus about 15 percent (tolerance). No source gives stem or cluster counts."
+    },
+    {
+      "id": "stems-age5",
+      "label": "Stems at age 5",
+      "type": "ramp",
+      "tier": "gate",
+      "origin": "owner decision, no source",
+      "sources": [
+        "owner"
+      ],
+      "params": {
+        "stat": "stems",
+        "ages": [
+          5
+        ],
+        "range": [
+          51,
+          69
+        ]
+      },
+      "note": "Karen's plan review decision of 10 Dec 2026 (table approved before the build), range is plan value plus or minus about 15 percent (tolerance). No source gives stem or cluster counts."
+    },
+    {
+      "id": "heads-age1",
+      "label": "Clusters at age 1 (peak day)",
+      "type": "ramp",
+      "tier": "gate",
+      "origin": "owner decision, no source",
+      "sources": [
+        "owner"
+      ],
+      "params": {
+        "stat": "heads",
+        "ages": [
+          1
+        ],
+        "range": [
+          20,
+          30
+        ]
+      },
+      "note": "CHANGED 10 Dec 2026 after the first build was scored, on Karen's approval, from her mature-clump photograph (source unknown, one image, counted by eye: about 45 to 60 clusters visible on the front, so about 100 to 130 per plant). First-build range was 15 percent around 60 / 240 / 360. Owner decision, no source."
+    },
+    {
+      "id": "heads-age3",
+      "label": "Clusters at age 3 (peak day)",
+      "type": "ramp",
+      "tier": "gate",
+      "origin": "owner decision, no source",
+      "sources": [
+        "owner"
+      ],
+      "params": {
+        "stat": "heads",
+        "ages": [
+          3
+        ],
+        "range": [
+          64,
+          96
+        ]
+      },
+      "note": "CHANGED 10 Dec 2026 after the first build was scored, on Karen's approval, from her mature-clump photograph (source unknown, one image, counted by eye: about 45 to 60 clusters visible on the front, so about 100 to 130 per plant). First-build range was 15 percent around 60 / 240 / 360. Owner decision, no source."
+    },
+    {
+      "id": "heads-age5",
+      "label": "Clusters at age 5 (peak day)",
+      "type": "ramp",
+      "tier": "gate",
+      "origin": "owner decision, no source",
+      "sources": [
+        "owner"
+      ],
+      "params": {
+        "stat": "heads",
+        "ages": [
+          5
+        ],
+        "range": [
+          90,
+          140
+        ]
+      },
+      "note": "CHANGED 10 Dec 2026 after the first build was scored, on Karen's approval, from her mature-clump photograph (source unknown, one image, counted by eye: about 45 to 60 clusters visible on the front, so about 100 to 130 per plant). First-build range was 15 percent around 60 / 240 / 360. Owner decision, no source."
+    },
+    {
+      "id": "age0-no-bloom",
+      "label": "Age 0 has no clusters",
+      "type": "absent",
+      "tier": "gate",
+      "origin": "owner decision, no source",
+      "sources": [
+        "owner"
+      ],
+      "params": {
+        "age": 0,
+        "stats": [
+          "heads",
+          "flowers"
+        ]
+      },
+      "note": "Karen's decision: seed-grown age 0 does not bloom; no source covers first-year bloom."
+    }
+  ],
+  "note": "Draft by the research agent, 10 Dec 2026, ranges written before any build was measured. Origin labels: sourced, owner, tolerance, counted from photo, owner decision pending. Not set because no source: stems or shoots by age 0 to 3 and mature clump (one count only: a single unbranched stem at the juvenile stage, NRCS seedling guide photograph), heads per stem, flowers per head, cluster width in inches (Go Botany 3-8 mm is for the head, Gleason and Cronquist SNIPPET), bud-to-seed stage durations, first-year bloom of seed-grown plants, winter base and litter behaviour, spring emergence date. Karen's chart says spreads slowly by roots; USDA NRCS, NC State, Phipps, Kansas and Prairie Moon say rhizomes, colonies, rapid or aggressive, so the owner decides. Her chart says white or whitish bracts, silver look: Missouri Plants says bracts are not whitened but grayish green and densely hairy, Penn State gives silvery bracts to P. muticum; photographs show pale gray-green fuzzy heads, so the model should not carry a silver bract. A bloom-start check was left out because the gate has no such type; the sourced start is iNaturalist week 25 (about 18-24 Jun) and June on five reputable pages. Final file 10 Dec 2026: stems and cluster ranges are Karen's approved plan values written before the build was scored (owner decision, no source). Sourced checks (height, bloom week, bloom end) unchanged from the draft. Cluster-count ranges were changed after the first build (see heads-age1, heads-age3, heads-age5) so they are not blind.",
+  "visual": "Judged by eye on the by-eye board: dense much-branched upright clump; narrow needle-like green to gray-green leaves along most of the stem; small grayish-green hairy ball-like heads in flat-topped clusters at stem tips with a few white purple-dotted two-lipped flowers open at a time; black seed; head and leaf colours are eyeballed, not sampled.",
+  "entry": "src/lib/plants/pycnanthemum/pycnanthemum.js"
+}

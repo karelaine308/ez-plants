@@ -35,6 +35,7 @@ import {
   PINNATA_PROFILE,
   PINNATA_SOURCES,
   Pennisetum,
+  Pycnanthemum,
   Ratibida,
   ROTUNDIFOLIA_PROFILE,
   ROTUNDIFOLIA_SOURCES,
@@ -44,6 +45,8 @@ import {
   SMARAGD_PROFILE,
   SMARAGD_SOURCES,
   Symphyotrichum,
+  TENUIFOLIUM_PROFILE,
+  TENUIFOLIUM_SOURCES,
   TISEL_PROFILE,
   TISEL_SOURCES,
   Thuja,
@@ -899,6 +902,82 @@ export const PLANTS = Object.freeze({
     create(state) {
       return new Lateriflorum({
         seed: state.seed ?? 1790,
+        leafWind: state.leafWind,
+        maxYears: 20,
+        ageYears: state.age,
+        dayOfYear: state.day,
+        seasonProfile: state.phenologyProfile,
+      });
+    },
+  }),
+
+  'pycnanthemum-tenuifolium': Object.freeze({
+    id: 'pycnanthemum-tenuifolium',
+    label: 'Slender mountain mint',
+    labelPl: 'Slender mountain mint',
+    cultivar: 'Species',
+    species: TENUIFOLIUM_PROFILE.species,
+    kicker: 'Garden digital twin · Sproutline 06',
+    profile: TENUIFOLIUM_PROFILE,
+    sources: TENUIFOLIUM_SOURCES,
+    defaults: Object.freeze({ age: 4, day: 200 }),
+    maxYears: 20,
+    size: Object.freeze({
+      heightM: TENUIFOLIUM_PROFILE.architecture.matureHeightM,
+      radiusM: TENUIFOLIUM_PROFILE.architecture.matureRadiusM,
+    }),
+    bedRadiusM: 0.4,
+    // Close views that aim at one flower cluster, found by the plant itself.
+    focusViews: Object.freeze([
+      ['head', 'Cluster'],
+      ['head-top', 'Cluster top'],
+      ['head-side', 'Cluster side'],
+    ]),
+    profileControl: Object.freeze({
+      key: 'seasonProfile',
+      label: 'Season timing',
+      options: Object.freeze([
+        ['typical', 'Typical'],
+        ['early', 'Early'],
+        ['late', 'Late'],
+      ]),
+    }),
+    seasons: Object.freeze([
+      { label: 'Winter stand', day: 20 },
+      { label: 'Cut back', day: 85 },
+      { label: 'Emerging', day: 125 },
+      { label: 'Leafy stems', day: 150 },
+      { label: 'Buds', day: 160 },
+      { label: 'Opening', day: 175 },
+      { label: 'Peak bloom', day: 200 },
+      { label: 'Tail', day: 245 },
+      { label: 'Seed balls', day: 285 },
+      { label: 'Winter', day: 340 },
+    ]),
+    stats: Object.freeze([
+      { key: 'visibleStems', label: 'Stems' },
+      { key: 'visibleLeaves', label: 'Leaves' },
+      { key: 'visibleFlowers', label: 'Open clusters' },
+      { key: 'visibleFlowerBuds', label: 'Bud clusters' },
+      { key: 'visibleFadedHeads', label: 'Fading clusters' },
+      { key: 'visibleSeedHeads', label: 'Seed clusters' },
+    ]),
+    yieldLine: Object.freeze({
+      label: 'Modelled height × spread',
+      key: 'dimensions',
+      unit: 'm',
+      format: (value) =>
+        value
+          ? `${value.heightM.toFixed(2)} × ${value.spreadM.toFixed(2)} m`
+          : '—',
+      note: 'Each flat-topped cluster is one instance, about 1 to 2 in across (assumption); the gray-green balls and white flowers with purple dots are painted in two generated plates.',
+    }),
+    actions: Object.freeze([]),
+    modelNote:
+      '<strong>Up to 60 thin leafy stems from a crown that widens into a patch.</strong> Narrow gray-green opposite leaves go up most of each stem; the stem tip and short upper branches end in flat-topped clusters of gray-green hairy balls with white flowers dotted purple. Clusters turn pale green, then dark gray seed balls that stand through winter; Karen cuts the stems in late winter and leaves the fallen leaves where they lie.',
+    create(state) {
+      return new Pycnanthemum({
+        seed: state.seed ?? 1827,
         leafWind: state.leafWind,
         maxYears: 20,
         ageYears: state.age,

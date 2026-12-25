@@ -251,6 +251,26 @@ export {
   evaluateLateriflorumModel,
 } from './plants/lateriflorum/model.js';
 
+export { Pycnanthemum } from './plants/pycnanthemum/pycnanthemum.js';
+export {
+  TENUIFOLIUM_PROFILE,
+  TENUIFOLIUM_RENDER_ASSUMPTIONS,
+  TENUIFOLIUM_SOURCES,
+} from './plants/pycnanthemum/tenuifolium.js';
+export {
+  getTenuifoliumPhenology,
+  getTenuifoliumCareHints,
+  getTenuifoliumCalendar,
+  TENUIFOLIUM_CALENDAR,
+  TENUIFOLIUM_CALENDAR_PROVENANCE,
+  TENUIFOLIUM_PHASE_ASSUMPTIONS,
+  TENUIFOLIUM_SEASON_PROFILES,
+} from './plants/pycnanthemum/phenology.js';
+export {
+  createTenuifoliumModel,
+  evaluateTenuifoliumModel,
+} from './plants/pycnanthemum/model.js';
+
 export { Schizachyrium } from './plants/schizachyrium/schizachyrium.js';
 export {
   SCOPARIUM_PROFILE,

@@ -226,6 +226,20 @@ const PEAKS = Object.freeze({
     triangles: [17604, 3748, 1668],
     draws: [3, 3, 3],
   },
+  // Slender mountain mint. Swept over ages 3, 5 and 8, every fifth day on the
+  // budget seed, and every tenth day on seven more seeds at the same ages:
+  // worst on day 275 at age 5, when every cluster is still on the plant as a
+  // pale or dark seed ball and every leaf is still up (about 110 clusters of
+  // 70 triangles, then about 160 one-triangle needle fans a stem, then 3-sided
+  // stems). The heaviest seed swept (seed-12, 68 stems and the most clusters)
+  // reaches 23,456 / 9,311 / 4,327, inside rule 9 on every band; band 0 is
+  // the one to watch if clusters, stems or leaves gain triangles. Three draws at every band for the reason the sibling file gives.
+  pycnanthemum: {
+    age: 5,
+    day: 275,
+    triangles: [19414, 7634, 3764],
+    draws: [3, 3, 3],
+  },
   monarda: {
     age: 5,
     day: 255,
