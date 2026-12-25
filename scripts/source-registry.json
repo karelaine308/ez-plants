@@ -1,6 +1,6 @@
 {
   "note": "Where agents could and could not fetch sources, and why. Entries come from agent reports and are unverified until a person or a later run confirms them. access: ok, sometimes-blocked, always-blocked. cause: site-block (the site refused the agent), tool-limit (the fetch tool could not handle it), agent-error (the agent used a wrong address or id). A host marked always-blocked is dropped from the preferred list. Only site-block entries are places the owner has to visit; the rest are fixed by changing how the work is done.",
-  "updated": "2026-11-29",
+  "updated": "2026-12-24",
   "hosts": [
     {
       "host": "www.inaturalist.org",
@@ -342,6 +342,105 @@
       "observed": "bee balm bulletin MF2605 returned 404 though a search result listed it; spacing line not read",
       "worksInstead": null,
       "humanNeeds": "spacing and trial notes for Monarda"
+    },
+    {
+      "host": "dnr.maryland.gov",
+      "kind": "state agency PDF",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "site-block",
+      "seen": "2026-12-09",
+      "observed": "403 to WebFetch (Maryland DNR habichat golden ragwort PDF and news.maryland.gov post); a curl retry with a browser user agent was not made (refused by the permission layer)",
+      "worksInstead": null,
+      "humanNeeds": "golden ragwort native plant profile"
+    },
+    {
+      "host": "news.maryland.gov",
+      "kind": "state agency news",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "site-block",
+      "seen": "2026-12-09",
+      "observed": "403 to WebFetch (post 33112)",
+      "worksInstead": null,
+      "humanNeeds": "golden ragwort profile text"
+    },
+    {
+      "host": "biorepo.neonscience.org",
+      "kind": "herbarium portal mirroring Flora of North America",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "site-block",
+      "seen": "2026-12-09",
+      "observed": "403 to WebFetch; FNA text (6-20+ heads per stem) known by snippet only",
+      "worksInstead": null,
+      "humanNeeds": "Flora of North America text for Packera aurea"
+    },
+    {
+      "host": "www.adkinsarboretum.org",
+      "kind": "arboretum nature calendar",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "agent-error",
+      "seen": "2026-12-09",
+      "observed": "404 on an address taken from a search result; page gone",
+      "worksInstead": null,
+      "humanNeeds": "nature calendar entry for ragwort"
+    },
+    {
+      "host": "fandm.edu",
+      "kind": "college page",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "agent-error",
+      "seen": "2026-12-09",
+      "observed": "404 on an address taken from a search result; page gone",
+      "worksInstead": null,
+      "humanNeeds": "golden ragwort page"
+    },
+    {
+      "host": "corpora.tika.apache.org",
+      "kind": "mirror of a USDA document",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "tool-limit",
+      "seen": "2026-12-09",
+      "observed": "DNS failure; not retried",
+      "worksInstead": null,
+      "humanNeeds": "USDA golden ragwort document copy"
+    },
+    {
+      "host": "www.naturehills.com",
+      "kind": "nursery",
+      "reputable": false,
+      "access": "sometimes-blocked",
+      "cause": "site-block",
+      "seen": "2026-12-09",
+      "observed": "429 rate limit",
+      "worksInstead": null,
+      "humanNeeds": "nursery plant size and spacing"
+    },
+    {
+      "host": "dep.wv.gov",
+      "kind": "state agency PDF",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "agent-error",
+      "seen": "2026-12-09",
+      "observed": "404 on an address from a search result",
+      "worksInstead": null,
+      "humanNeeds": "golden ragwort PDF"
+    },
+    {
+      "host": "www.ncwildflower.org",
+      "kind": "native plant society",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "agent-error",
+      "seen": "2026-12-09",
+      "observed": "404 on an address from a search result",
+      "worksInstead": null,
+      "humanNeeds": "golden ragwort page"
     }
   ]
 }

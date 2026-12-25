@@ -134,6 +134,9 @@ const EXPECTED = Object.freeze({
   'monarda/heads': ['subset'],
   'monarda/leaves': ['subset'],
   'monarda/stems': ['subset'],
+  'packera/heads': ['subset'],
+  'packera/leaves': ['subset'],
+  'packera/stems': ['subset'],
   'ratibida/heads': ['subset'],
   'ratibida/leaves': ['subset'],
   'ratibida/stems': ['subset'],
@@ -658,7 +661,7 @@ test('the compositional path has a majority of organ kinds to serve', () => {
     [],
     'a kind stopped composing; it cannot share one allocation across its bands',
   );
-  assert.equal(Object.keys(EXPECTED).length, 45);
+  assert.equal(Object.keys(EXPECTED).length, 48);
 });
 
 test('the reconstruction margin is reported, not merely asserted', () => {

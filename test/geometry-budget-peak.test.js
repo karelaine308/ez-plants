@@ -206,6 +206,18 @@ const PEAKS = Object.freeze({
     triangles: [12012, 3820, 1856],
     draws: [3, 3, 3],
   },
+  // Swept over ages 3, 5 and 8, every fifth day on the budget seed, and eight
+  // seeds at ages 5, 8 and 12 (the model holds its age-8 size after that):
+  // worst on day 70 at age 8, when last year's stalks still lie as litter, the
+  // new stalks are up with every bud and pedicel drawn, and old and new leaves
+  // overlap. The most any swept seed gave was 23,644 / 7,037 / 3,590 (age 12,
+  // day 65 to 75), after the dense-sheet and curved-pedicel change. Three draws at every band for the reason the sibling file gives.
+  packera: {
+    age: 8,
+    day: 70,
+    triangles: [22090, 6585, 3440],
+    draws: [3, 3, 3],
+  },
   // Swept over ages 3, 5 and 8, every tenth day and five seeds (the budget
   // seed carries 69 culms, the top of its range): worst in early September
   // with every culm up and every raceme drawn. Three draws at every band for
