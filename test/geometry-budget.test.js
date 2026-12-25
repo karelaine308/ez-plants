@@ -184,6 +184,12 @@ const RECORDED = Object.freeze({
   // and is not dropped).
   monarda: { triangles: [11988, 3816, 1854], draws: [3, 3, 3] },
 
+  // Gray goldenrod: up to five arching stems, each carrying about 32 instanced
+  // cluster cards of eight painted heads, so the heads are a texture and the whole
+  // plant is about a tenth of the allowance. Three draws at every band for the
+  // reason the sibling herbaceous plants give.
+  solidago: { triangles: [2774, 1234, 1020], draws: [3, 3, 3] },
+
   // Bands 1 and 2 came down when the culms stopped thinning: their segments
   // now stay put at every band and drop from a six-triangle tube to a
   // two-triangle card, so a coarse band is the fine band with nothing moved.

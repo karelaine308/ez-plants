@@ -24,6 +24,8 @@ import {
   MACULATUM_SOURCES,
   MAGNUS_PROFILE,
   MAGNUS_SOURCES,
+  NEMORALIS_PROFILE,
+  NEMORALIS_SOURCES,
   NOVAE_ANGLIAE_PROFILE,
   NOVAE_ANGLIAE_SOURCES,
   PINNATA_PROFILE,
@@ -37,6 +39,7 @@ import {
   Schizachyrium,
   SMARAGD_PROFILE,
   SMARAGD_SOURCES,
+  Solidago,
   Symphyotrichum,
   TISEL_PROFILE,
   TISEL_SOURCES,
@@ -885,6 +888,75 @@ export const PLANTS = Object.freeze({
     create(state) {
       return new Monarda({
         seed: state.seed ?? 1783,
+        leafWind: state.leafWind,
+        maxYears: 20,
+        ageYears: state.age,
+        dayOfYear: state.day,
+        seasonProfile: state.phenologyProfile,
+      });
+    },
+  }),
+
+  'solidago-nemoralis': Object.freeze({
+    id: 'solidago-nemoralis',
+    label: 'Gray goldenrod',
+    labelPl: 'Gray goldenrod',
+    cultivar: 'Species',
+    species: NEMORALIS_PROFILE.species,
+    kicker: 'Garden digital twin · Sproutline 06',
+    profile: NEMORALIS_PROFILE,
+    sources: NEMORALIS_SOURCES,
+    defaults: Object.freeze({ age: 5, day: 255 }),
+    maxYears: 20,
+    size: Object.freeze({
+      heightM: NEMORALIS_PROFILE.architecture.matureHeightM,
+      radiusM: NEMORALIS_PROFILE.architecture.matureRadiusM,
+    }),
+    bedRadiusM: 0.35,
+    profileControl: Object.freeze({
+      key: 'seasonProfile',
+      label: 'Season timing',
+      options: Object.freeze([
+        ['typical', 'Typical'],
+        ['early', 'Early'],
+        ['late', 'Late'],
+      ]),
+    }),
+    seasons: Object.freeze([
+      { label: 'Winter stand', day: 20 },
+      { label: 'Cut back', day: 85 },
+      { label: 'Emerging', day: 125 },
+      { label: 'Leafy stems', day: 190 },
+      { label: 'Buds', day: 220 },
+      { label: 'Peak bloom', day: 255 },
+      { label: 'Fluff', day: 300 },
+      { label: 'Winter', day: 345 },
+    ]),
+    stats: Object.freeze([
+      { key: 'visibleStems', label: 'Stems' },
+      { key: 'visibleLeaves', label: 'Leaves' },
+      { key: 'visibleFlowers', label: 'Open heads' },
+      { key: 'visibleFlowerBuds', label: 'Buds' },
+      { key: 'visibleFadedHeads', label: 'Fading heads' },
+      { key: 'visibleSeedHeads', label: 'Seed heads' },
+      { key: 'visibleLitterLeaves', label: 'Litter leaves' },
+    ]),
+    yieldLine: Object.freeze({
+      label: 'Modelled height × spread',
+      key: 'dimensions',
+      unit: 'm',
+      format: (value) =>
+        value
+          ? `${value.heightM.toFixed(2)} × ${value.spreadM.toFixed(2)} m`
+          : '—',
+      note: 'Each instance is one cluster of about eight heads painted on crossed cards, riding the outer side of the arching stem.',
+    }),
+    actions: Object.freeze([]),
+    modelNote:
+      '<strong>A slowly widening clump of thin, unbranched stems that hook over at the top.</strong> Each stem carries a one-sided plume of crowded yellow clusters that open from the lower end of the arch to its tip, from late August to early November, then goes to gray-white fluff. The dead stems stand through winter over brown litter until they are cut in late winter, and the clump thins after about age five as old crowns die.',
+    create(state) {
+      return new Solidago({
+        seed: state.seed ?? 1796,
         leafWind: state.leafWind,
         maxYears: 20,
         ageYears: state.age,

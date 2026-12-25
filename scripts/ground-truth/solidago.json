@@ -1,0 +1,657 @@
+{
+  "plant": "solidago",
+  "class": "Solidago",
+  "peakAge": 5,
+  "peakDay": 255,
+  "_peakNote": "peakDay 255 is 12 Sep, in week 37 (iNaturalist peak 10 to 16 Sep). peakAge 5 is the age the catalog height reads; no source gives age at maturity. Both set by the orchestrator 10 Dec 2026 and approved by Karen in the silhouette plan.",
+  "stats": {
+    "heads": "visibleHeads",
+    "flowers": "visibleFlowers",
+    "stems": "visibleStems",
+    "seedHeads": "visibleSeedHeads",
+    "height": "dimensions.heightM"
+  },
+  "sources": [
+    {
+      "id": "ncsu",
+      "name": "NC State Extension Plant Toolbox: Solidago nemoralis",
+      "url": "https://plants.ces.ncsu.edu/plants/all/solidago-nemoralis",
+      "reputable": true,
+      "shows": "height, width, bloom, rhizomes, stem count, deciduous",
+      "license": "look-only",
+      "published": "undated",
+      "checked": "2026-12-10",
+      "status": "ok"
+    },
+    {
+      "id": "nptrust",
+      "name": "Native Plant Trust Plant Finder: Solidago nemoralis",
+      "url": "https://plantfinder.nativeplanttrust.org/plant/Solidago-nemoralis",
+      "reputable": true,
+      "shows": "height 12-18 in, spread 8-12 in, rhizomatous, zone 3-9",
+      "license": "look-only",
+      "published": "undated",
+      "checked": "2026-12-10",
+      "status": "ok"
+    },
+    {
+      "id": "purdue",
+      "name": "Purdue Arboretum Explorer: Solidago nemoralis",
+      "url": "https://www.arboretum.purdue.edu/explorer/plants/22346",
+      "reputable": true,
+      "shows": "height 1-3 ft, spread 1-2 ft, bloom Aug-Oct, colours (words)",
+      "license": "look-only",
+      "published": "(c) 2026",
+      "checked": "2026-12-10",
+      "status": "ok"
+    },
+    {
+      "id": "wfc-sone",
+      "name": "Wildflower Center: Solidago nemoralis (SONE)",
+      "url": "https://www.wildflower.org/plants/result.php?id_plant=SONE",
+      "reputable": true,
+      "shows": "height, bloom Jun-Oct, vase-shaped cluster, dry soil",
+      "license": "look-only",
+      "published": "undated",
+      "checked": "2026-12-10",
+      "status": "ok"
+    },
+    {
+      "id": "wfc-sonen",
+      "name": "Wildflower Center: Solidago nemoralis var. nemoralis (SONEN)",
+      "url": "https://www.wildflower.org/plants/result.php?id_plant=SONEN",
+      "reputable": true,
+      "shows": "Ohio in native distribution list, bloom Aug-Oct",
+      "license": "look-only",
+      "published": "undated",
+      "checked": "2026-12-10",
+      "status": "ok"
+    },
+    {
+      "id": "usda",
+      "name": "USDA NRCS Plant Fact Sheet: Gray goldenrod (SONE)",
+      "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/factsheet/pdf/fs_sone.pdf",
+      "reputable": true,
+      "shows": "size, caudex and rhizomes, groups of plants, head width, division",
+      "license": "look-only",
+      "published": "2009-01-12",
+      "checked": "2026-12-10",
+      "status": "ok"
+    },
+    {
+      "id": "mn-wild",
+      "name": "Minnesota Wildflowers: Gray Goldenrod",
+      "url": "https://www.minnesotawildflowers.info/flower/gray-goldenrod",
+      "reputable": false,
+      "shows": "photographs: whole plant, panicle, basal rosette, colony, seed head (2002 to 2011)",
+      "license": "look-only",
+      "published": "undated; photographs 2001-2011",
+      "checked": "2026-12-10",
+      "status": "ok"
+    },
+    {
+      "id": "eloise",
+      "name": "Friends of the Wildflower Garden: Eloise Butler, Gray Goldenrod",
+      "url": "https://www.friendsofeloisebutler.org/pages/plants/graygoldenrod.html",
+      "reputable": true,
+      "shows": "head 1/4 in, 5-11 rays, 3-10 discs, panicle arch, head and leaf photographs",
+      "license": "look-only",
+      "published": "2015",
+      "checked": "2026-12-10",
+      "status": "ok"
+    },
+    {
+      "id": "greenacres",
+      "name": "EPA Greenacres archive: Old Field Goldenrod",
+      "url": "https://archive.epa.gov/greenacres/web/html/oldgolden.html",
+      "reputable": true,
+      "shows": "1-3 ft, bloom mid-Aug to early Nov, seed timing",
+      "license": "look-only",
+      "published": "undated",
+      "checked": "2026-12-10",
+      "status": "ok"
+    },
+    {
+      "id": "mdc",
+      "name": "Missouri Department of Conservation: Goldenrods",
+      "url": "https://mdc.mo.gov/discover-nature/field-guide/goldenrods",
+      "reputable": true,
+      "shows": "2-3 ft, bloom Jul-Nov, pyramid plume arching at top",
+      "license": "look-only",
+      "published": "undated",
+      "checked": "2026-12-10",
+      "status": "ok"
+    },
+    {
+      "id": "audubon",
+      "name": "National Audubon Society Native Plants: Gray Goldenrod",
+      "url": "https://audubon.org/native-plants/species/gray-goldenrod",
+      "reputable": true,
+      "shows": "about 2 ft, Aug-Nov, deciduous, moderately deer-resistant",
+      "license": "look-only",
+      "published": "(c) 2026",
+      "checked": "2026-12-10",
+      "status": "ok"
+    },
+    {
+      "id": "gnps",
+      "name": "Georgia Native Plant Society: Gray Goldenrod",
+      "url": "https://gnps.org/plant/gray-goldenrod-solidago-nemoralis/",
+      "reputable": true,
+      "shows": "clumping, not rhizomatous (conflicts with other sources), 1.5 W x 2 H ft",
+      "license": "look-only",
+      "published": "undated",
+      "checked": "2026-12-10",
+      "status": "ok"
+    },
+    {
+      "id": "echinacea",
+      "name": "Echinacea Project: Old Field Goldenrod",
+      "url": "https://echinaceaproject.org/field-guides/plants/old-field-goldenrod/",
+      "reputable": true,
+      "shows": "reproduction by rhizomes and seeds",
+      "license": "look-only",
+      "published": "(c) 2026",
+      "checked": "2026-12-10",
+      "status": "ok"
+    },
+    {
+      "id": "utgardens",
+      "name": "UT Gardens: Solidago nemoralis",
+      "url": "https://tnyards.utk.edu/solidago-nemoralis",
+      "reputable": true,
+      "shows": "6-24 in, spreads by rhizomes, colonies, moisture, soil",
+      "license": "look-only",
+      "published": "2021-02-09",
+      "checked": "2026-12-10",
+      "status": "ok"
+    },
+    {
+      "id": "kswild",
+      "name": "Kansas Wildflowers and Grasses: Solidago nemoralis",
+      "url": "https://kswildflower.org/plants/solidago-nemoralis",
+      "reputable": false,
+      "shows": "stems 1-10, panicle 3-10 in x 1-4 in, floret counts (second reference only)",
+      "license": "look-only",
+      "published": "undated",
+      "checked": "2026-12-10",
+      "status": "ok"
+    },
+    {
+      "id": "waterloo",
+      "name": "University of Waterloo Astereae Lab: Solidago nemoralis",
+      "url": "https://uwaterloo.ca/astereae-lab/research/goldenrods/classification-and-illustrations/solidago-nemoralis",
+      "reputable": true,
+      "shows": "short-branched caudices, secund inflorescence",
+      "license": "look-only",
+      "published": "undated",
+      "checked": "2026-12-10",
+      "status": "ok"
+    },
+    {
+      "id": "metroparks",
+      "name": "Columbus and Franklin County Metro Parks: Goldenrods Galore",
+      "url": "https://www.metroparks.net/blog/goldenrods-galore/",
+      "reputable": true,
+      "shows": "S. nemoralis in the list of Ohio's 25 native goldenrods",
+      "license": "look-only",
+      "published": "2024-10-17",
+      "checked": "2026-12-10",
+      "status": "ok"
+    },
+    {
+      "id": "odnr",
+      "name": "Ohio DNR 2024-25 Rare Native Plants Status List",
+      "url": "https://dam.assets.ohio.gov/image/upload/odnr/natural-areas/2024-25_Ohio_Rare_Native_Plants_Status_List_FINAL_draft.pdf",
+      "reputable": true,
+      "shows": "S. nemoralis is not on the rare list (absence check)",
+      "license": "look-only",
+      "published": "effective 2024-12-26",
+      "checked": "2026-12-10",
+      "status": "ok"
+    },
+    {
+      "id": "psu",
+      "name": "Penn State Extension: Goldenrod, not just another pretty face",
+      "url": "https://extension.psu.edu/goldenrod-not-just-another-pretty-face",
+      "reputable": true,
+      "shows": "eleven specialist bee species (genus)",
+      "license": "look-only",
+      "published": "2026-09-09",
+      "checked": "2026-12-10",
+      "status": "ok"
+    },
+    {
+      "id": "cornell",
+      "name": "Cornell Cooperative Extension St Lawrence: Goldenrod native plant of the week",
+      "url": "https://blogs.cornell.edu/fruition/2025/07/23",
+      "reputable": true,
+      "shows": "about 130 Lepidoptera species (genus, NY)",
+      "license": "look-only",
+      "published": "2025-07-23",
+      "checked": "2026-12-10",
+      "status": "ok"
+    },
+    {
+      "id": "mo-plants",
+      "name": "Missouri Plants: Solidago nemoralis",
+      "url": "https://www.missouriplants.com/Solidago_nemoralis_page.html",
+      "reputable": false,
+      "shows": "basal leaves persist at flowering, additional rosettes nearby",
+      "license": "look-only",
+      "published": "undated",
+      "checked": "2026-12-10",
+      "status": "ok"
+    },
+    {
+      "id": "inat",
+      "name": "iNaturalist API: taxon 130377, place 31 Ohio",
+      "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=130377&place_id=31&term_id=12&term_value_id=13&date_field=observed&interval=week_of_year",
+      "reputable": true,
+      "shows": "weekly flowering observations",
+      "license": "look-only",
+      "published": "retrieved 2026-12-10",
+      "checked": "2026-12-10",
+      "status": "ok",
+      "observed": "all years to 2026-12-10; five-year series 2021-2025"
+    },
+    {
+      "id": "birdsca",
+      "name": "Birds Canada Bird Gardens: Solidago nemoralis",
+      "url": "https://birdgardens.ca/plant/solidago-nemoralis/",
+      "reputable": true,
+      "shows": "winter foliage dies back to ground; mature clump photograph (about 13 stems) and dense stand",
+      "license": "look-only",
+      "published": "(c) 2025",
+      "checked": "2026-12-10",
+      "status": "ok"
+    },
+    {
+      "id": "gobotany",
+      "name": "Native Plant Trust Go Botany: Solidago nemoralis",
+      "url": "https://gobotany.nativeplanttrust.org/species/solidago/nemoralis/",
+      "reputable": true,
+      "shows": "simple alternate leaves, rhizome, heads on upper sides of arched branches, head rank photograph",
+      "license": "look-only",
+      "published": "(c) 2026",
+      "checked": "2026-12-10",
+      "status": "ok"
+    },
+    {
+      "id": "plantsnap",
+      "name": "PlantSnap: Solidago nemoralis",
+      "url": "https://plantsnap.com/plant-care/solidago-nemoralis",
+      "reputable": false,
+      "shows": "clump on mulch (about 12 stems), leaf close-up; unlabelled photographs",
+      "license": "look-only",
+      "published": "undated",
+      "checked": "2026-12-10",
+      "status": "ok"
+    },
+    {
+      "id": "leavesforwildlife",
+      "name": "Leaves for Wildlife: Gray goldenrod",
+      "url": "https://www.leavesforwildlife.com/product-page/grey-goldenrod-solidago-nemoralis",
+      "reputable": false,
+      "shows": "genus wildlife claims (SNIPPET and owner quote)",
+      "license": "look-only",
+      "published": "undated",
+      "checked": "2026-12-10",
+      "status": "ok"
+    },
+    {
+      "id": "owner",
+      "name": "Karen's spreadsheet 29 Nov 2026 and answers 10 Dec 2026",
+      "url": "owner",
+      "reputable": true,
+      "shows": "height 1-2 ft, full sun to part shade, dry, Aug-Oct, yellow; Yellow Bed plants 1 yr old; 303 AC plants are age-0 plugs",
+      "license": "look-only",
+      "published": "2026-12-10",
+      "checked": "2026-12-10",
+      "status": "ok"
+    },
+    {
+      "id": "owner-photos",
+      "name": "Karen's photographs 10 Dec 2026 (winter photo from NC Botanical Garden Instagram, date unknown; three unlabelled)",
+      "url": "owner",
+      "reputable": true,
+      "shows": "winter standing stems with fluffy seed plumes; arched panicle close-up; thin-stemmed arched panicle; seedling in a pot",
+      "license": "look-only",
+      "published": "date unknown",
+      "checked": "2026-12-10",
+      "status": "owner description, not viewed"
+    },
+    {
+      "id": "bcw130",
+      "name": "Chmielewski and Semple 2011, The Biology of Canadian Weeds 130, Solidago nemoralis, Can. J. Plant Sci.",
+      "url": "https://cdnsciencepub.com/doi/pdf/10.4141/P03-200",
+      "reputable": true,
+      "shows": "1-10 stems from a caudex, usually one flowering stem; little rhizome, spread by seed; short-lived; first-year bloom uncommon",
+      "license": "journal article, read only (owner supplied the PDF)",
+      "published": "2011",
+      "checked": "2026-12-10",
+      "status": "read"
+    }
+  ],
+  "bloomData": {
+    "place": {
+      "name": "Ohio (state; Franklin County is too thin)",
+      "inaturalistPlaceId": 31,
+      "placeCheck": "places/autocomplete?q=Ohio gave id 31 name Ohio admin_level 10; places/31 returned name Ohio"
+    },
+    "taxon": {
+      "id": 130377,
+      "name": "Solidago nemoralis",
+      "commonName": "field goldenrod"
+    },
+    "weeklyFloweringObservations": {
+      "28": 1,
+      "31": 1,
+      "32": 1,
+      "33": 1,
+      "35": 4,
+      "36": 7,
+      "37": 14,
+      "38": 9,
+      "39": 10,
+      "40": 2,
+      "41": 1,
+      "42": 2,
+      "45": 2
+    },
+    "weeklyFloweringObservationsLast5CompleteYears": {
+      "years": "2021-2025",
+      "28": 1,
+      "31": 1,
+      "36": 2,
+      "37": 6,
+      "38": 3,
+      "39": 1,
+      "40": 1,
+      "42": 2,
+      "45": 1
+    },
+    "weeklySumVsApiTotal": {
+      "all": {
+        "weeklySum": 55,
+        "apiTotal": 55,
+        "agree": true
+      },
+      "last5": {
+        "weeklySum": 18,
+        "apiTotal": 18,
+        "agree": true
+      }
+    },
+    "supplementaryAllVerifiableObservations": {
+      "note": "no Flowers annotation filter; includes out-of-bloom photographs; used only to cross-check the tail",
+      "all": {
+        "total": 844,
+        "peakWeek": 37,
+        "peakCount": 164,
+        "lastWeekAtLeast10pct": 41,
+        "week41": 23,
+        "week42": 12,
+        "week45": 12
+      },
+      "last5": {
+        "total": 497,
+        "peakWeek": 37,
+        "peakCount": 103,
+        "lastWeekAtLeast10pct": 41,
+        "week41": 12,
+        "week42": 9
+      }
+    },
+    "tail": {
+      "floweringSeries": {
+        "peakWeek": 37,
+        "peakCount": 14,
+        "lastWeekAtLeast10pct": 45,
+        "note": "1-2 observations, noisy"
+      },
+      "last5floweringSeries": {
+        "peakWeek": 37,
+        "peakCount": 6,
+        "lastWeekAtLeast10pct": 45
+      }
+    },
+    "retrieval": "Retrieved 10 Dec 2026 with curl against api.inaturalist.org (agent User-Agent). Week numbers are iNaturalist's week_of_year; the gate's floor((day-1)/7)+1 may be off by one. Counts show when people post photographs, not how much is in bloom. Only 55 of 872 Ohio observations carry the Flowers annotation.",
+    "ownerObserved": {
+      "ageOneBedPlugBloomedFall2026": true,
+      "stillInBloomAt": "Thanksgiving (late Nov 2026), about weeks 47 to 48",
+      "comparison": "2 to 3 weeks past the iNaturalist Flowers-annotation tail (week 45) and 6 to 7 weeks past the all-observation tail (week 41); sourced range unchanged",
+      "source": "owner, 10 Dec 2026"
+    }
+  },
+  "checks": [
+    {
+      "id": "height-mean",
+      "label": "Mature height (ft): overlap of garden pages 1.5 to 2 ft, widened",
+      "type": "heightMean",
+      "tier": "gate",
+      "origin": "tolerance",
+      "sources": [
+        "ncsu",
+        "purdue",
+        "gnps",
+        "usda",
+        "utgardens",
+        "nptrust",
+        "owner"
+      ],
+      "params": {
+        "range": [
+          1.0,
+          2.5
+        ]
+      },
+      "note": "sourced overlap 1.5-2 ft (NC State, Purdue, Georgia NPS, USDA, UT Gardens); widened to the owner's 1 ft and a wild-stand allowance"
+    },
+    {
+      "id": "height-max",
+      "label": "Tallest plausible plant (ft)",
+      "type": "heightMax",
+      "tier": "advisory",
+      "origin": "sourced",
+      "sources": [
+        "wfc-sone",
+        "mdc",
+        "greenacres"
+      ],
+      "params": {
+        "max": 3.0
+      },
+      "note": "wild stands reach 3 ft (up to 3 ft 4 in at Eloise Butler); only advisory because garden pages say 2 ft"
+    },
+    {
+      "id": "stems-mature",
+      "label": "Stems per mature clump (age 5): Biology of Canadian Weeds 130, 1 to 10 stems per caudex clump; owner table says 5",
+      "type": "ramp",
+      "tier": "advisory",
+      "origin": "sourced (paper) and owner-approved table",
+      "sources": [
+        "ncsu",
+        "kswild",
+        "mn-wild",
+        "birdsca",
+        "plantsnap",
+        "bcw130"
+      ],
+      "params": {
+        "stat": "stems",
+        "ages": [
+          5
+        ],
+        "range": [
+          1,
+          10
+        ]
+      },
+      "note": "paper: small clumps of 1-10 stems from a branched caudex, typically one flowering stem per caudex; NC State 1-6. Photo counts of 12-13 are probably several crowns. Replaces the research draft range [3, 13]."
+    },
+    {
+      "id": "stems-age0",
+      "label": "Age-0 plug stems: 1 (owner count from her plug that bloomed)",
+      "type": "ramp",
+      "tier": "advisory",
+      "origin": "owner, 10 Dec 2026",
+      "sources": [
+        "owner"
+      ],
+      "params": {
+        "stat": "stems",
+        "ages": [
+          0
+        ],
+        "range": [
+          1,
+          1
+        ]
+      },
+      "note": "Karen: one stem on her plugs that bloomed in year 0."
+    },
+    {
+      "id": "bloom-median",
+      "label": "Median bloom week (iNaturalist Ohio, Flowers annotation)",
+      "type": "bloomPercentile",
+      "tier": "gate",
+      "origin": "tolerance",
+      "sources": [
+        "inat"
+      ],
+      "params": {
+        "q": 0.5,
+        "tolerance": 2,
+        "weeks": [
+          28,
+          45
+        ]
+      },
+      "note": "all-years and 2021-2025 medians both week 37; timing check, not abundance"
+    },
+    {
+      "id": "bloom-end",
+      "label": "Bloom end week: last week with at least 10 percent of the peak",
+      "type": "bloomEnd",
+      "tier": "gate",
+      "origin": "tolerance",
+      "sources": [
+        "inat",
+        "ncsu",
+        "greenacres",
+        "audubon"
+      ],
+      "params": {
+        "fraction": 0.1,
+        "range": [
+          41,
+          45
+        ]
+      },
+      "note": "week 41 (8-14 Oct) all-observation series both periods; week 45 (5-11 Nov) Flowers annotation with 1-2 observations; reputable pages say to early Nov (NC State, Audubon, Greenacres)"
+    },
+    {
+      "id": "bloom-corr",
+      "label": "Weekly shape correlation with iNaturalist",
+      "type": "bloomCorrelation",
+      "tier": "advisory",
+      "origin": "tolerance",
+      "sources": [
+        "inat"
+      ],
+      "params": {
+        "weeks": [
+          28,
+          45
+        ],
+        "minR": 0.75
+      }
+    },
+    {
+      "id": "winter-leaves",
+      "label": "Winter litter and rosette leaves stay low (day 20)",
+      "type": "winterLeaves",
+      "tier": "advisory",
+      "origin": "tolerance",
+      "sources": [
+        "usda",
+        "mn-wild",
+        "owner",
+        "owner-photos",
+        "birdsca"
+      ],
+      "params": {
+        "day": 20,
+        "minCount": 10,
+        "maxHeightM": 0.25,
+        "minShare": 0.9
+      },
+      "note": "no source on winter leaves; basal leaves up to 4 in (USDA, Minnesota); unknown litter treated as slow; owner never tidies; owner photo shows a few small dry leaves still on the stems"
+    },
+    {
+      "id": "winter-stems",
+      "label": "Stems standing in January (unknown, placeholder)",
+      "type": "winterStanding",
+      "tier": "advisory",
+      "origin": "owner-supplied photo, date unknown",
+      "sources": [
+        "owner-photos",
+        "birdsca"
+      ],
+      "params": {
+        "stat": "stems",
+        "day": 20,
+        "min": 1
+      },
+      "note": "owner photo (NC Botanical Garden) shows standing stems in winter; Birds Canada says foliage dies back to ground; month and how long unknown"
+    },
+    {
+      "id": "seed-head-persist",
+      "label": "Seed heads on the stalk in winter (unknown, placeholder)",
+      "type": "winterStanding",
+      "tier": "advisory",
+      "origin": "owner-supplied photo, date unknown",
+      "sources": [
+        "owner-photos",
+        "greenacres"
+      ],
+      "params": {
+        "stat": "seedHeads",
+        "day": 20,
+        "min": 1
+      },
+      "note": "owner photo shows gray-white fluffy seed heads on standing stems in winter; month unknown; min 1 is a presence test, not a count"
+    },
+    {
+      "id": "bloom-end-owner",
+      "label": "Owner-observed bloom end: still in bloom at Thanksgiving 2026 (about weeks 47 to 48)",
+      "type": "bloomEnd",
+      "tier": "advisory",
+      "origin": "owner, 10 Dec 2026",
+      "sources": [
+        "owner"
+      ],
+      "params": {
+        "fraction": 0.1,
+        "range": [
+          47,
+          48
+        ]
+      },
+      "note": "one first-year plug in a bed, fall 2026; kept beside the sourced bloom-end check [41,45], not replacing it"
+    }
+  ],
+  "note": "Draft by the research agent, 10 Dec 2026, ranges written before any build was measured. Origin labels: sourced, owner (decision), tolerance, counted from photo, owner decision pending. New check types headWidth is not in the gate's TYPES table; the orchestrator must add it or drop it. Not set because no source: spread rate of rhizomes, stems by age 0 to 3 (only a mature wild count of 3 to 6 from two clumps), heads per panicle, opening order, stage proportions, winter stem behaviour. Karen's sheet decision 'clumps without running' conflicts with UT Gardens, USDA NRCS, NC State, Native Plant Trust and Echinacea Project (rhizomes) and agrees with Georgia Native Plant Society; the owner decides, the sourced reading is a slowly widening clump forming groups. Updated 10 Dec 2026 with owner follow-up: owner-observed age-0 bloom, owner winter photograph, four-clump stem counts, new pages (Birds Canada, Go Botany, PlantSnap, Leaves for Wildlife). Orchestrator edits 10 Dec 2026, made before the build was scored: head-width check dropped (type headWidth not in the gate TYPES table; head size 1/4 in is tested in test/solidago.test.js instead); stats mapped; peakAge 5 and peakDay 255; stems ranges set from the paper (1 to 10) and Karen's age-0 count (1). Silhouette-plan heights, widths and heads per panicle are assumptions and are NOT gate checks.",
+  "visual": "Judged by eye on the by-eye board (no gate check): one-sided plume that arches over in the top third; heads about 1/4 in in short clusters on the upper side of branches; gray-green hairy stem with simple lanceolate stem leaves shrinking upward; basal rosette; seed head gray-white fluff; colours (eyeballed hex, not sampled): stem #8b9873 upper and #8a6a55 lower, basal leaf #6f8c52, stem leaf #85966b, bud #cfc64a, open ray #e6c21e, disc #d9a91c, seed bracts #8c7458, pappus #d6d1c4.",
+  "ownerAnswers": {
+    "yellowBedPlantAgeYears": 1,
+    "ac303Plants": "all plugs, age 0 in 2027, winter-sown",
+    "divisions": "backup only",
+    "yellowBedPlant": "plug planted spring 2026, bloomed fall 2026, in bloom at Thanksgiving (owner-observed)",
+    "spread": "slowly widening clump, stays tidy; will report on short rhizomes",
+    "panicle": "very full, dense, many heads; standard for goldenrods so the library needs very full panicles",
+    "winterPhoto": "NC Botanical Garden Instagram, date unknown: standing thin dark brown stems, gray-white fluffy arching plumes, a few dry leaves"
+  },
+  "entry": "src/lib/plants/solidago/solidago.js"
+}

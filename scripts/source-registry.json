@@ -1,6 +1,6 @@
 {
   "note": "Where agents could and could not fetch sources, and why. Entries come from agent reports and are unverified until a person or a later run confirms them. access: ok, sometimes-blocked, always-blocked. cause: site-block (the site refused the agent), tool-limit (the fetch tool could not handle it), agent-error (the agent used a wrong address or id). A host marked always-blocked is dropped from the preferred list. Only site-block entries are places the owner has to visit; the rest are fixed by changing how the work is done.",
-  "updated": "2026-11-29",
+  "updated": "2026-12-25",
   "hosts": [
     {
       "host": "www.inaturalist.org",
@@ -342,6 +342,39 @@
       "observed": "bee balm bulletin MF2605 returned 404 though a search result listed it; spacing line not read",
       "worksInstead": null,
       "humanNeeds": "spacing and trial notes for Monarda"
+    },
+    {
+      "host": "cdnsciencepub.com",
+      "kind": "journal (Biology of Canadian Weeds 130, Solidago nemoralis)",
+      "reputable": true,
+      "access": "always-blocked",
+      "cause": "site-block",
+      "seen": "2026-12-10",
+      "observed": "WebFetch 403, then the browser showed a Cloudflare 'Just a moment' challenge; not bypassed. Karen copied the PDF into review/gray-goldenrod and it was read with pdftotext",
+      "worksInstead": null,
+      "humanNeeds": "the PDF of doi 10.4141/P03-200 (rhizome length, spread rate, stems per caudex, first-year bloom)"
+    },
+    {
+      "host": "fsus.ncbg.unc.edu",
+      "kind": "Flora of the Southeast (Lepidoptera host records)",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "site-block",
+      "seen": "2026-12-10",
+      "observed": "403 once for taxon 6398; not retried",
+      "worksInstead": null,
+      "humanNeeds": "the moth and butterfly host count for Solidago nemoralis"
+    },
+    {
+      "host": "www.leavesforwildlife.com",
+      "kind": "retailer product page",
+      "reputable": false,
+      "access": "sometimes-blocked",
+      "cause": "tool-limit",
+      "seen": "2026-12-10",
+      "observed": "the fetch returned only the page title; the wildlife wording came from Karen's pasted quote",
+      "worksInstead": "Karen's pasted text",
+      "humanNeeds": null
     }
   ]
 }

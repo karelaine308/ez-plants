@@ -206,6 +206,17 @@ const PEAKS = Object.freeze({
     triangles: [12012, 3820, 1856],
     draws: [3, 3, 3],
   },
+  // Swept over ages 3, 5 and 8, every tenth day on the budget seed: the cost is
+  // the cluster cards, which are all drawn from bud to seed, so the worst is the
+  // fullest clump (age 5, five stems), flat from late summer to cutting at day
+  // 255 to 275. Recorded at day 255, the peak bloom. About a tenth of the
+  // allowance; three draws at every band for the reason the sibling file gives.
+  solidago: {
+    age: 5,
+    day: 255,
+    triangles: [2774, 1234, 1020],
+    draws: [3, 3, 3],
+  },
   // Swept over ages 3, 5 and 8, every tenth day and five seeds (the budget
   // seed carries 69 culms, the top of its range): worst in early September
   // with every culm up and every raceme drawn. Three draws at every band for
