@@ -186,11 +186,26 @@ export {
   NOVAE_ANGLIAE_CALENDAR_PROVENANCE,
   NOVAE_ANGLIAE_PHASE_ASSUMPTIONS,
   NOVAE_ANGLIAE_SEASON_PROFILES,
+  getLaeveCalendar,
+  getLaeveCareHints,
+  getLaevePhenology,
+  LAEVE_CALENDAR,
+  LAEVE_CALENDAR_PROVENANCE,
+  LAEVE_PHASE_ASSUMPTIONS,
 } from './plants/symphyotrichum/phenology.js';
 export {
   createNovaeAngliaeModel,
   evaluateNovaeAngliaeModel,
+  createSymphyotrichumModel,
+  evaluateSymphyotrichumModel,
+  SYMPHYOTRICHUM_SPECIES_KEYS,
 } from './plants/symphyotrichum/model.js';
+export {
+  LAEVE_MODEL_PARAMS,
+  LAEVE_PROFILE,
+  LAEVE_RENDER_ASSUMPTIONS,
+  LAEVE_SOURCES,
+} from './plants/symphyotrichum/laeve.js';
 
 export { Monarda } from './plants/monarda/monarda.js';
 export {

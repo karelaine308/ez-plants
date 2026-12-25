@@ -153,6 +153,8 @@ function loadPlantRegistry() {
     FISTULOSA_SOURCES: publicApi.FISTULOSA_SOURCES,
     CALICO_PROFILE: publicApi.CALICO_PROFILE,
     CALICO_SOURCES: publicApi.CALICO_SOURCES,
+    LAEVE_PROFILE: publicApi.LAEVE_PROFILE,
+    LAEVE_SOURCES: publicApi.LAEVE_SOURCES,
     Miscanthus: capturedPlant('Miscanthus'),
     Pennisetum: capturedPlant('Pennisetum'),
     ROTUNDIFOLIA_PROFILE: publicApi.ROTUNDIFOLIA_PROFILE,

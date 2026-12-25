@@ -43,6 +43,13 @@ const PLANTS = readdirSync(join(REPO, 'src/lib/plants'), {
   .sort();
 
 /**
+ * A second species that lives in a plant's folder is measured as `folder:species`
+ * (the renderer takes a `species` option, default the folder's first species).
+ */
+const SPECIES_ENTRIES = Object.freeze(['symphyotrichum:laeve']);
+PLANTS.push(...SPECIES_ENTRIES);
+
+/**
  * Triangles per plant, per band. Rounded up from the heaviest EZ-Tree preset,
  * whose ladder is 22,566 / 9,240 / 5,364.
  */
@@ -182,6 +189,7 @@ const RECORDED = Object.freeze({
   // the sibling herbaceous plants give. Recorded from the head build; the clump,
   // litter and winter work that follows may move it.
   lateriflorum: { triangles: [18680, 5502, 3609], draws: [3, 3, 3] },
+  'symphyotrichum:laeve': { triangles: [23492, 9508, 4814], draws: [3, 3, 3] },
 
   // A light plant, about a third of the allowance at band 0: a clump of up to
   // 20 square stems with opposite leaf pairs, and about 62 heads at 146
@@ -216,7 +224,8 @@ function triangleCount(geometry) {
   return attribute ? attribute.count / 3 : 0;
 }
 
-async function createPlant(name) {
+async function createPlant(entry) {
+  const [name, species] = entry.split(':');
   const module = await import(
     new URL(`../src/lib/plants/${name}/${name}.js`, import.meta.url).href
   );
@@ -225,6 +234,7 @@ async function createPlant(name) {
     seed: 'budget',
     ageYears: AGE_YEARS,
     dayOfYear: DAY_OF_YEAR,
+    ...(species ? { species } : {}),
   });
 }
 

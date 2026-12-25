@@ -1,6 +1,6 @@
 {
   "note": "Where agents could and could not fetch sources, and why. Entries come from agent reports and are unverified until a person or a later run confirms them. access: ok, sometimes-blocked, always-blocked. cause: site-block (the site refused the agent), tool-limit (the fetch tool could not handle it), agent-error (the agent used a wrong address or id). A host marked always-blocked is dropped from the preferred list. Only site-block entries are places the owner has to visit; the rest are fixed by changing how the work is done.",
-  "updated": "2026-12-09",
+  "updated": "2026-12-25",
   "hosts": [
     {
       "host": "www.inaturalist.org",
@@ -52,8 +52,8 @@
       "reputable": true,
       "access": "sometimes-blocked",
       "cause": "site-block",
-      "seen": "2026-11-29",
-      "observed": "certificate error on both plant-finder addresses; only search snippets were read; certificate error twice on two addresses (Joe Pye review, 2026-11-27); 29 Nov 2026 wild bergamot: certificate error on an address the agent guessed from memory (agent error possible)",
+      "seen": "2026-12-09",
+      "observed": "certificate error on both plant-finder addresses; only search snippets were read; certificate error twice on two addresses (Joe Pye review, 2026-11-27); 29 Nov 2026 wild bergamot: certificate error on an address the agent guessed from memory (agent error possible); 9 Dec 2026 smooth blue aster page (kempercode g420): certificate error, so the site refused the agent again; the 2009 copy at webarchive.library.unt.edu returned empty",
       "worksInstead": "a web.archive copy of the plant finder page",
       "humanNeeds": "plant finder page text: height, spread, bloom, winter"
     },
@@ -63,8 +63,8 @@
       "reputable": true,
       "access": "sometimes-blocked",
       "cause": "tool-limit",
-      "seen": "2026-11-26",
-      "observed": "plant guide PDF redirects to plants.sc.egov.usda.gov and the fetch tool could not read it",
+      "seen": "2026-12-09",
+      "observed": "plant guide PDF redirects to plants.sc.egov.usda.gov and the fetch tool could not read it; 9 Dec 2026 SYLA3 profile and plants.sc.egov.usda.gov plantguide pg_sylal3.pdf: page shell only, script-rendered, no plant text (USDA data not obtained)",
       "worksInstead": null,
       "humanNeeds": "the plant guide PDF text"
     },
@@ -85,10 +85,10 @@
       "reputable": true,
       "access": "sometimes-blocked",
       "cause": "unknown",
-      "seen": "2026-11-26",
-      "observed": "a native plant fact page came back empty",
+      "seen": "2026-12-09",
+      "observed": "a native plant fact page came back empty; 9 Dec 2026 smooth blue aster plant facts page https://www.canr.msu.edu/nativeplants/plant_facts/smooth_blue_aster empty to the fetch tool a third time (and its .../uploads/files/1Native_Plants_reupload/Smooth_blue_aster.pdf); the spread line came from the owner",
       "worksInstead": null,
-      "humanNeeds": "height, spread, bloom, winter"
+      "humanNeeds": "height, spread, bloom, winter, first-flowering wording for smooth blue aster (seed 2nd-3rd year, plugs 1st-2nd)"
     },
     {
       "host": "www.prairiemoon.com",
@@ -96,8 +96,8 @@
       "reputable": false,
       "access": "ok",
       "cause": "agent-error",
-      "seen": "2026-11-26",
-      "observed": "a 404 came from a guessed address; use the address from a search result, never guess one",
+      "seen": "2026-12-25",
+      "observed": "a 404 came from a guessed address; use the address from a search result, never guess one; 25 Dec 2026 a guessed smooth blue aster species address returned 404 (agent error); the address from search results (symphyotrichum-laeve-smooth-blue-aster) was read",
       "worksInstead": null,
       "humanNeeds": null
     },
@@ -228,8 +228,8 @@
       "reputable": true,
       "access": "sometimes-blocked",
       "cause": "tool-limit",
-      "seen": "2026-11-29",
-      "observed": "returned an empty page twice to the fetch tool; very slow to load even for the owner; 29 Nov 2026 USDA wild bergamot plant guide (cs_mofi.pdf) copy came back empty",
+      "seen": "2026-12-09",
+      "observed": "returned an empty page twice to the fetch tool; very slow to load even for the owner; 29 Nov 2026 USDA wild bergamot plant guide (cs_mofi.pdf) copy came back empty; 9 Dec 2026 2009 archive copy of the Missouri Botanical Garden smooth blue aster page returned empty",
       "worksInstead": null,
       "humanNeeds": "a screenshot of the plant page"
     },
@@ -349,8 +349,8 @@
       "reputable": true,
       "access": "always-blocked",
       "cause": "site-block",
-      "seen": "2026-11-30",
-      "observed": "Cloudflare challenge in the browser pane on the calico aster treatment; not bypassed. Karen saved the treatment as a PDF on 1 Dec 2026, which was read instead.",
+      "seen": "2026-12-09",
+      "observed": "Cloudflare challenge in the browser pane on the calico aster treatment; not bypassed. Karen saved the treatment as a PDF on 1 Dec 2026, which was read instead.; 9 Dec 2026 smooth blue aster var. laeve treatment: 403 to the fetch tool and the browser pane (site refused)",
       "worksInstead": "the owner saved a PDF copy",
       "humanNeeds": "flora treatments (leaf base, variety traits)"
     },
@@ -359,9 +359,9 @@
       "kind": "flora treatment",
       "reputable": true,
       "access": "sometimes-blocked",
-      "cause": "tool-limit",
-      "seen": "2026-11-30",
-      "observed": "403 to the fetch tool on a guessed taxon address (the guess was the agent error)",
+      "cause": "site-block",
+      "seen": "2026-12-09",
+      "observed": "403 to the fetch tool on a guessed taxon address (the guess was the agent error); 9 Dec 2026 smooth blue aster taxon page flora_id=1 taxon_id=250066665: Cloudflare \"Just a moment\" bot challenge, not bypassed (site refused)",
       "worksInstead": null,
       "humanNeeds": "flora treatments"
     },
@@ -382,8 +382,8 @@
       "reputable": false,
       "access": "sometimes-blocked",
       "cause": "tool-limit",
-      "seen": "2026-11-30",
-      "observed": "403 to the fetch tool",
+      "seen": "2026-12-25",
+      "observed": "403 to the fetch tool; 25 Dec 2026 smooth blue aster page: cookie-banner page with no usable whole-plant photo",
       "worksInstead": null,
       "humanNeeds": null
     },
@@ -397,6 +397,83 @@
       "observed": "connection refused",
       "worksInstead": null,
       "humanNeeds": null
+    },
+    {
+      "host": "powo.science.kew.org",
+      "kind": "botanical database (Kew)",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "site-block",
+      "seen": "2026-12-09",
+      "observed": "9 Dec 2026 taxon urn:lsid:ipni.org:names:247114-2: 403 (site refused); content seen only as search snippets",
+      "worksInstead": null,
+      "humanNeeds": "native range and nativity of Symphyotrichum laeve"
+    },
+    {
+      "host": "genebank.ilri.org",
+      "kind": "gene bank taxon database (USDA GRIN mirror)",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "tool-limit",
+      "seen": "2026-12-09",
+      "observed": "9 Dec 2026 taxonomydetail?id=406893 timed out at 30 seconds",
+      "worksInstead": null,
+      "humanNeeds": "taxonomy and distribution of Symphyotrichum laeve"
+    },
+    {
+      "host": "uwaterloo.ca",
+      "kind": "university herbarium key (Astereae Lab)",
+      "reputable": true,
+      "access": "ok",
+      "cause": "agent-error",
+      "seen": "2026-12-09",
+      "observed": "9 Dec 2026 a guessed var-concinnum address returned 404 (the agent guessed it); the var. laeve page was read",
+      "worksInstead": null,
+      "humanNeeds": null
+    },
+    {
+      "host": "www.leavesforwildlife.com",
+      "kind": "native plant nursery (Sunbury, Ohio)",
+      "reputable": false,
+      "access": "sometimes-blocked",
+      "cause": "tool-limit",
+      "seen": "2026-12-25",
+      "observed": "25 Dec 2026 https://www.leavesforwildlife.com/shop is a dynamic product list that could not be read; Karen pasted the smooth aster text (2 to 3 ft tall, spread 1 to 3 ft) on 10 Dec 2026",
+      "worksInstead": "text pasted by the owner",
+      "humanNeeds": "the smooth aster product page text and date"
+    },
+    {
+      "host": "natlands.org",
+      "kind": "land trust (Natural Lands)",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "tool-limit",
+      "seen": "2026-12-25",
+      "observed": "25 Dec 2026 smooth blue aster page: cookie-banner page with no usable whole-plant photo",
+      "worksInstead": null,
+      "humanNeeds": "a whole-plant photograph in flower"
+    },
+    {
+      "host": "cornellbotanicgardens.org",
+      "kind": "botanical garden",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "tool-limit",
+      "seen": "2026-12-25",
+      "observed": "25 Dec 2026 smooth blue aster page: cookie-banner page with no usable whole-plant photo",
+      "worksInstead": null,
+      "humanNeeds": "a whole-plant photograph in flower"
+    },
+    {
+      "host": "plants.sc.egov.usda.gov",
+      "kind": "government plant guide PDF host",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "tool-limit",
+      "seen": "2026-12-09",
+      "observed": "9 Dec 2026 plantguide pg_sylal3.pdf: page shell only, no plant text",
+      "worksInstead": null,
+      "humanNeeds": "plant guide text: hardiness, wetland status, flowering from seed"
     }
   ]
 }

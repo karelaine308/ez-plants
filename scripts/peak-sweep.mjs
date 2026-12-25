@@ -11,7 +11,9 @@ import { pathToFileURL } from 'node:url';
 const args = process.argv.slice(2);
 const opt = (name, dflt) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : dflt; };
 const positional = args.filter((a, i) => !a.startsWith('--') && !(i > 0 && args[i - 1].startsWith('--')));
-const [plant, rootArg] = positional;
+const [plantEntry, rootArg] = positional;
+// `folder:species` sweeps a second species that lives in the folder (symphyotrichum:laeve).
+const [plant, species] = (plantEntry ?? '').split(':');
 if (!plant) { console.error('usage: peak-sweep.mjs <plant> [rootDir] [--step 15] [--ages 3,5,8]'); process.exit(2); }
 const root = resolve(rootArg ?? new URL('..', import.meta.url).pathname);
 const step = Number(opt('--step', 15));
@@ -33,7 +35,7 @@ const measure = (plantObj) => {
 };
 let peak = [], at = [], draws = [];
 for (const age of ages) for (let day = 5; day <= 365; day += step) {
-  const p = new Plant({ seed: 'budget', ageYears: age, dayOfYear: day });
+  const p = new Plant({ seed: 'budget', ageYears: age, dayOfYear: day, ...(species ? { species } : {}) });
   const m = measure(p); p.dispose();
   m.forEach((b, i) => { if (!(b.t <= (peak[i] ?? -1))) { peak[i] = b.t; at[i] = { age, day }; } draws[i] = Math.max(draws[i] ?? 0, b.d); });
 }
@@ -41,4 +43,4 @@ console.log(`peak-sweep ${plant}: ages ${ages.join('/')}, every ${step} days`);
 peak.forEach((t, i) => console.log(`band ${i}: ${t} triangles at age ${at[i].age} day ${at[i].day}`));
 console.log(`draws per band (max over sweep): ${draws.join(' / ')}`);
 console.log('PEAKS entry (use the band with the highest overall load for age/day):');
-console.log(`  ${plant}: { age: ${at[0].age}, day: ${at[0].day}, triangles: [${peak.join(', ')}], draws: [${draws.join(', ')}] },`);
+console.log(`  ${species ? `'${plantEntry}'` : plant}: { age: ${at[0].age}, day: ${at[0].day}, triangles: [${peak.join(', ')}], draws: [${draws.join(', ')}] },`);

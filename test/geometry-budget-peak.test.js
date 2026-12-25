@@ -194,6 +194,16 @@ const PEAKS = Object.freeze({
     triangles: [22235, 8837, 4470],
     draws: [3, 3, 3],
   },
+  // Smooth blue aster (second species in the symphyotrichum folder), swept over ages 3, 5
+  // and 8, every fifth day, on the budget seed. Far inside rule 9 (about 300 small heads of
+  // 11 triangles, about 550 leaf cards). Three draws at every band for the reason the sibling
+  // file gives: stems, leaves and heads are three instanced kinds and the plant has no wood.
+  'symphyotrichum:laeve': {
+    age: 5,
+    day: 230,
+    triangles: [23492, 9508, 4814],
+    draws: [3, 3, 3],
+  },
   // Calico aster, full clump with litter. Swept over ages 3, 5 and 8, every tenth
   // day from 60 to 345 on the budget seed and every fifteenth on four more, and
   // again at age 5 on four more seeds: worst on day 270 at age 5 on the budget seed, with the bloom cards at full strength (seed heads on
@@ -251,12 +261,14 @@ function triangleCount(geometry) {
   return attribute ? attribute.count / 3 : 0;
 }
 
-async function createPlant(name, ageYears, dayOfYear) {
+async function createPlant(entry, ageYears, dayOfYear) {
+  // `folder:species` measures a second species that lives in the folder.
+  const [name, species] = entry.split(':');
   const module = await import(
     new URL(`../src/lib/plants/${name}/${name}.js`, import.meta.url).href
   );
   const Plant = module[name[0].toUpperCase() + name.slice(1)];
-  return new Plant({ seed: SEED, ageYears, dayOfYear });
+  return new Plant({ seed: SEED, ageYears, dayOfYear, ...(species ? { species } : {}) });
 }
 
 /** Identical accounting to the sibling file: one part per drawn organ kind. */

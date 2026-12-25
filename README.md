@@ -67,7 +67,7 @@ duplicate module is always bundler-side.
 
 # The plants
 
-Fourteen plants so far (nine cultivars and five native species), each a digital twin rather than a generic plant: a
+Fifteen plants so far (nine cultivars and six native species), each a digital twin rather than a generic plant: a
 persistent structure driven by an **age** and a **day of year**, with a phenology
 calendar built from cited real-world sources.
 
@@ -87,6 +87,7 @@ calendar built from cited real-world sources.
 | New England aster (_Symphyotrichum novae-angliae_) | Species | Splayed herbaceous clump, about 1.4 × 1.1 m, densely leafy stems leaning out from a wide crown, branching in the top two fifths | **Dense clusters of violet-rayed heads on many short branches**, August to October; dry stems, seed heads and clinging brown leaves stand through winter |
 | Wild bergamot (_Monarda fistulosa_) | Species | Spreading herbaceous patch from rhizomes, about 1.1 × 0.8 m, square stems with opposite leaves up to the heads | **Shaggy lilac crowns of tubular flowers, 3 to 4 per stem**, peak mid-July into September; heads fade pale, then stand as round brown seed balls through winter; mildew greys and drops the lower leaves from late July |
 | Calico aster (_Symphyotrichum lateriflorum_) | Species | Upright arching herbaceous clump, about 0.6 × 0.8 m, 4 to 5 slender stems with one-sided arching sprays from low on the stem | **Many tiny white-rayed heads, 14 to 20 rays, with centres that turn yellow, pink and magenta**, late September into October; brittle stems with tiny dead leaves and slow brown litter stand through winter, no rosette |
+| Smooth blue aster (_Symphyotrichum laeve_) | Species | Upright vase of smooth blue-green clasping-leaved stems, about 0.9 × 0.9 m, 7 to 11 stems, branching panicles; a second species in the `symphyotrichum` folder, drawn by the same renderer from its own profile (`species: 'laeve'`) | **Dense panicle of about 700 pale blue-violet heads, 15 to 30 rays, 0.75 to 1 in across around a yellow disc that darkens**, late August to about 21 October, peak mid September; stems stand through winter over bare ground and slow brown litter, no rosette |
 
 All plants are modelled in **metres**, share the same wind clock and backend
 contract, instance pools, LOD controller and validated state cycle, and extend a
