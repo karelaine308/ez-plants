@@ -232,6 +232,26 @@ export {
   evaluateCardinalisModel,
 } from './plants/lobelia/model.js';
 
+export { LobeliaSiphilitica } from './plants/lobelia/lobelia-siphilitica.js';
+export {
+  SIPHILITICA_PROFILE,
+  SIPHILITICA_RENDER_ASSUMPTIONS,
+  SIPHILITICA_SOURCES,
+} from './plants/lobelia/siphilitica.js';
+export {
+  getSiphiliticaPhenology,
+  getSiphiliticaCareHints,
+  getSiphiliticaCalendar,
+  SIPHILITICA_CALENDAR,
+  SIPHILITICA_CALENDAR_PROVENANCE,
+  SIPHILITICA_PHASE_ASSUMPTIONS,
+  SIPHILITICA_SEASON_PROFILES,
+} from './plants/lobelia/siphilitica-phenology.js';
+export {
+  createSiphiliticaModel,
+  evaluateSiphiliticaModel,
+} from './plants/lobelia/siphilitica-model.js';
+
 export { Schizachyrium } from './plants/schizachyrium/schizachyrium.js';
 export {
   SCOPARIUM_PROFILE,

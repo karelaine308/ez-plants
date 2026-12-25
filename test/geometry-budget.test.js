@@ -43,6 +43,17 @@ const PLANTS = readdirSync(join(REPO, 'src/lib/plants'), {
   .sort();
 
 /**
+ * A second species can live in a genus folder: `[folder, file, class]` for each plant whose entry file
+ * is not `<folder>/<folder>.js`. Great blue lobelia is a copy of cardinal flower's spike class with its
+ * own files, so it is measured by name here and the folder scan above sees only cardinal flower.
+ */
+const EXTRA_PLANTS = Object.freeze({
+  'lobelia-siphilitica': ['lobelia', 'lobelia-siphilitica', 'LobeliaSiphilitica'],
+});
+PLANTS.push(...Object.keys(EXTRA_PLANTS));
+PLANTS.sort();
+
+/**
  * Triangles per plant, per band. Rounded up from the heaviest EZ-Tree preset,
  * whose ladder is 22,566 / 9,240 / 5,364.
  */
@@ -187,6 +198,10 @@ const RECORDED = Object.freeze({
   // is about 22,808 / 4,688 / 1,808, still inside.
   lobelia: { triangles: [13572, 3256, 1184], draws: [3, 3, 3] },
 
+  // Great blue lobelia: herbaceous, so the 3 / 3 / 3 draw target (stems, leaves, flowers) like echinacea.
+  // Measured at age 5, day 230 on the ratchet's seed.
+  'lobelia-siphilitica': { triangles: [2734, 828, 398], draws: [3, 3, 3] },
+
   // A light plant, about a third of the allowance at band 0: a clump of up to
   // 20 square stems with opposite leaf pairs, and about 62 heads at 146
   // triangles each (a calyx, 22 crossed tube cards, a 64-triangle seed ball with
@@ -221,10 +236,15 @@ function triangleCount(geometry) {
 }
 
 async function createPlant(name) {
+  const [folder, file, className] = EXTRA_PLANTS[name] ?? [
+    name,
+    name,
+    name[0].toUpperCase() + name.slice(1),
+  ];
   const module = await import(
-    new URL(`../src/lib/plants/${name}/${name}.js`, import.meta.url).href
+    new URL(`../src/lib/plants/${folder}/${file}.js`, import.meta.url).href
   );
-  const Plant = module[name[0].toUpperCase() + name.slice(1)];
+  const Plant = module[className];
   return new Plant({
     seed: 'budget',
     ageYears: AGE_YEARS,
