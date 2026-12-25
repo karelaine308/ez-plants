@@ -36,6 +36,8 @@ import {
   MACULATUM_SOURCES,
   MAGNUS_PROFILE,
   MAGNUS_SOURCES,
+  NEMORALIS_PROFILE,
+  NEMORALIS_SOURCES,
   NOVAE_ANGLIAE_PROFILE,
   NOVAE_ANGLIAE_SOURCES,
   PINNATA_PROFILE,
@@ -47,6 +49,7 @@ import {
   SCOPARIUM_PROFILE,
   SCOPARIUM_SOURCES,
   Schizachyrium,
+  Solidago,
   SMARAGD_PROFILE,
   SMARAGD_SOURCES,
   Symphyotrichum,
@@ -1178,6 +1181,282 @@ export const PLANTS = Object.freeze({
     create(state) {
       return new Packera({
         seed: state.seed ?? 1798,
+        leafWind: state.leafWind,
+        maxYears: 20,
+        ageYears: state.age,
+        dayOfYear: state.day,
+        seasonProfile: state.phenologyProfile,
+      });
+    },
+  }),
+
+  schizachyrium: Object.freeze({
+    id: 'schizachyrium',
+    label: 'Little bluestem',
+    labelPl: 'Little bluestem',
+    cultivar: 'Species',
+    species: SCOPARIUM_PROFILE.species,
+    kicker: 'Garden digital twin · Sproutline 03',
+    profile: SCOPARIUM_PROFILE,
+    sources: SCOPARIUM_SOURCES,
+    // Late September: culms full height, silvery seed heads at their best,
+    // blades just starting to turn.
+    defaults: Object.freeze({ age: 5, day: 270 }),
+    maxYears: 20,
+    size: Object.freeze({
+      heightM: SCOPARIUM_PROFILE.architecture.matureHeightM,
+      radiusM: SCOPARIUM_PROFILE.architecture.matureRadiusM,
+    }),
+    bedRadiusM: 0.45,
+    profileControl: Object.freeze({
+      key: 'seasonProfile',
+      label: 'Season timing',
+      options: Object.freeze([
+        ['typical', 'Typical'],
+        ['early', 'Early'],
+        ['late', 'Late'],
+      ]),
+    }),
+    seasons: Object.freeze([
+      { label: 'Winter stand', day: 25 },
+      { label: 'Cut back', day: 85 },
+      { label: 'Regrowth', day: 125 },
+      { label: 'Leaf mound', day: 185 },
+      { label: 'Culms rising', day: 225 },
+      { label: 'Silver heads', day: 270 },
+      { label: 'Copper', day: 320 },
+    ]),
+    stats: Object.freeze([
+      { key: 'visibleCulms', label: 'Culms' },
+      { key: 'visibleBlades', label: 'Blades' },
+      { key: 'visiblePanicles', label: 'Racemes' },
+      { key: 'visiblePlumes', label: 'Silvery seed heads' },
+      { key: 'visibleFlowers', label: 'In bloom' },
+    ]),
+    yieldLine: Object.freeze({
+      label: 'Modelled height × spread',
+      key: 'dimensions',
+      unit: 'm',
+      format: (value) =>
+        value
+          ? `${value.heightM.toFixed(2)} × ${value.spreadM.toFixed(2)} m`
+          : '—',
+      note: 'Culm counts are estimates from photographs; each raceme is one alpha card whose awns live in a generated texture.',
+    }),
+    actions: Object.freeze([]),
+    modelNote:
+      '<strong>A native bunchgrass: blue-green blades, wiry culms and silver seed heads.</strong> A tight mound of narrow blades builds slowly from May; culms rise through it in August and carry small pink-purple flowers, then silvery seed heads from September. Blades turn burgundy then copper, and the clump stands through winter until the cut to 2 to 4&nbsp;inches.',
+    create(state) {
+      return new Schizachyrium({
+        seed: state.seed ?? 1927,
+        leafWind: state.leafWind,
+        maxYears: 20,
+        ageYears: state.age,
+        dayOfYear: state.day,
+        seasonProfile: state.phenologyProfile,
+      });
+    },
+  }),
+
+  cherrylaurel: Object.freeze({
+    id: 'cherrylaurel',
+    label: 'Cherry laurel',
+    labelPl: 'Laurowiśnia wschodnia',
+    cultivar: 'Rotundifolia',
+    species: ROTUNDIFOLIA_PROFILE.species,
+    kicker: 'Garden digital twin · proof 08',
+    profile: ROTUNDIFOLIA_PROFILE,
+    sources: ROTUNDIFOLIA_SOURCES,
+    // Late April: the year's pale-green flush expands over the evergreen crown.
+    defaults: Object.freeze({ age: 8, day: 119 }),
+    maxYears: 50,
+    size: Object.freeze({
+      heightM: ROTUNDIFOLIA_PROFILE.architecture.matureHeightM,
+      radiusM: ROTUNDIFOLIA_PROFILE.architecture.matureRadiusM,
+    }),
+    bedRadiusM: 2.6,
+    profileControl: Object.freeze({
+      key: 'seasonProfile',
+      label: 'Season timing',
+      options: Object.freeze([
+        ['typical', 'Typical'],
+        ['early', 'Early'],
+        ['late', 'Late'],
+      ]),
+    }),
+    seasons: Object.freeze([
+      { label: 'Winter evergreen', day: 30 },
+      { label: 'Bud swell', day: 96 },
+      { label: 'Flowering', day: 119 },
+      { label: 'Fruit set', day: 155 },
+      { label: 'Fruit developing', day: 205 },
+      { label: 'Ripe fruit', day: 250 },
+      { label: 'Evergreen', day: 330 },
+    ]),
+    stats: Object.freeze([
+      { key: 'visibleCanes', label: 'Framework stems' },
+      { key: 'visibleLeaves', label: 'Evergreen leaves' },
+    ]),
+    yieldLine: Object.freeze({
+      label: 'Modelled height × spread',
+      key: 'dimensions',
+      unit: 'm',
+      format: (value) =>
+        value
+          ? `${value.heightM.toFixed(2)} × ${value.spreadM.toFixed(2)} m`
+          : '—',
+      note: 'The renderer focuses on the woody framework and evergreen foliage.',
+    }),
+    actions: Object.freeze([]),
+    modelNote:
+      '<strong>The glossy crown remains leafed through winter.</strong> This two-draw renderer intentionally models only woody stems and foliage; fresh pale-green growth expands over the older dark canopy as the year advances.',
+    create(state) {
+      return new Cherrylaurel({
+        cultivar: 'Rotundifolia',
+        seed: state.seed ?? 29,
+        leafWind: state.leafWind,
+        maxYears: 50,
+        ageYears: state.age,
+        dayOfYear: state.day,
+        seasonProfile: state.phenologyProfile,
+        assets: {
+          bark: shrubBark('Bush 3'),
+          leaf: {
+            tint: 0xffffff,
+            alphaTest: 0.5,
+            roundedNormals: true,
+          },
+        },
+      });
+    },
+  }),
+
+  thuja: Object.freeze({
+    id: 'thuja',
+    label: 'Thuja',
+    labelPl: 'Żywotnik zachodni',
+    cultivar: 'Smaragd',
+    species: SMARAGD_PROFILE.species,
+    kicker: 'Garden digital twin · proof 09',
+    profile: SMARAGD_PROFILE,
+    sources: SMARAGD_SOURCES,
+    defaults: Object.freeze({ age: 10, day: 160 }),
+    maxYears: 30,
+    size: Object.freeze({
+      heightM: SMARAGD_PROFILE.architecture.tenYearHeightM,
+      radiusM: SMARAGD_PROFILE.architecture.matureRadiusM,
+    }),
+    bedRadiusM: 0.82,
+    profileControl: Object.freeze({
+      key: 'seasonProfile',
+      label: 'Season timing',
+      options: Object.freeze([
+        ['typical', 'Typical'],
+        ['early', 'Early'],
+        ['late', 'Late'],
+      ]),
+    }),
+    seasons: Object.freeze([
+      { label: 'Winter green', day: 30 },
+      { label: 'Bud swell', day: 108 },
+      { label: 'Fresh tips', day: 140 },
+      { label: 'Summer', day: 200 },
+      { label: 'Hardened', day: 270 },
+      { label: 'Winter green', day: 330 },
+    ]),
+    stats: Object.freeze([
+      { key: 'visibleBoughs', label: 'Crown samples' },
+      { key: 'visibleSprays', label: 'Foliage modules' },
+    ]),
+    yieldLine: Object.freeze({
+      label: 'Modelled height × spread',
+      key: 'dimensions',
+      unit: 'm',
+      format: (value) =>
+        value
+          ? `${value.heightM.toFixed(2)} × ${value.spreadM.toFixed(2)} m`
+          : '—',
+      note: 'Each instanced module represents a small cluster of overlapping flat branchlets, not one of the thousands of millimetre-scale leaves.',
+    }),
+    actions: Object.freeze([]),
+    modelNote:
+      '<strong>The foliage is made of flat sprays, not needles.</strong> One merged EZ-Tree leader carries persistent scaffold and renewal cohorts; every branchlet layers four staggered pairs of independently oriented planar scale-spray fans into the closed outer shell. “Smaragd” stays emerald through winter, so the calendar grows pale spring tips but never invents deciduous loss or the wild species&rsquo; bronze winter phase.',
+    create(state) {
+      return new Thuja({
+        cultivar: 'Smaragd',
+        seed: state.seed ?? 1950,
+        leafWind: state.leafWind,
+        maxYears: 30,
+        ageYears: state.age,
+        dayOfYear: state.day,
+        seasonProfile: state.phenologyProfile,
+        assets: {
+          bark: shrubBark('Pine Medium'),
+          leaf: { tint: 0xffffff, roundedNormals: true },
+        },
+      });
+    },
+  }),
+  'solidago-nemoralis': Object.freeze({
+    id: 'solidago-nemoralis',
+    label: 'Gray goldenrod',
+    labelPl: 'Gray goldenrod',
+    cultivar: 'Species',
+    species: NEMORALIS_PROFILE.species,
+    kicker: 'Garden digital twin · Sproutline 06',
+    profile: NEMORALIS_PROFILE,
+    sources: NEMORALIS_SOURCES,
+    defaults: Object.freeze({ age: 5, day: 255 }),
+    maxYears: 20,
+    size: Object.freeze({
+      heightM: NEMORALIS_PROFILE.architecture.matureHeightM,
+      radiusM: NEMORALIS_PROFILE.architecture.matureRadiusM,
+    }),
+    bedRadiusM: 0.35,
+    profileControl: Object.freeze({
+      key: 'seasonProfile',
+      label: 'Season timing',
+      options: Object.freeze([
+        ['typical', 'Typical'],
+        ['early', 'Early'],
+        ['late', 'Late'],
+      ]),
+    }),
+    seasons: Object.freeze([
+      { label: 'Winter stand', day: 20 },
+      { label: 'Cut back', day: 85 },
+      { label: 'Emerging', day: 125 },
+      { label: 'Leafy stems', day: 190 },
+      { label: 'Buds', day: 220 },
+      { label: 'Peak bloom', day: 255 },
+      { label: 'Fluff', day: 300 },
+      { label: 'Winter', day: 345 },
+    ]),
+    stats: Object.freeze([
+      { key: 'visibleStems', label: 'Stems' },
+      { key: 'visibleLeaves', label: 'Leaves' },
+      { key: 'visibleFlowers', label: 'Open heads' },
+      { key: 'visibleFlowerBuds', label: 'Buds' },
+      { key: 'visibleFadedHeads', label: 'Fading heads' },
+      { key: 'visibleSeedHeads', label: 'Seed heads' },
+      { key: 'visibleLitterLeaves', label: 'Litter leaves' },
+    ]),
+    yieldLine: Object.freeze({
+      label: 'Modelled height × spread',
+      key: 'dimensions',
+      unit: 'm',
+      format: (value) =>
+        value
+          ? `${value.heightM.toFixed(2)} × ${value.spreadM.toFixed(2)} m`
+          : '—',
+      note: 'Each instance is one cluster of about eight heads painted on crossed cards, riding the outer side of the arching stem.',
+    }),
+    actions: Object.freeze([]),
+    modelNote:
+      '<strong>A slowly widening clump of thin, unbranched stems that hook over at the top.</strong> Each stem carries a one-sided plume of crowded yellow clusters that open from the lower end of the arch to its tip, from late August to early November, then goes to gray-white fluff. The dead stems stand through winter over brown litter until they are cut in late winter, and the clump thins after about age five as old crowns die.',
+    create(state) {
+      return new Solidago({
+        seed: state.seed ?? 1796,
         leafWind: state.leafWind,
         maxYears: 20,
         ageYears: state.age,

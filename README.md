@@ -67,7 +67,7 @@ duplicate module is always bundler-side.
 
 # The plants
 
-Seventeen plants so far (nine cultivars and eight native species), each a digital twin rather than a generic plant: a
+Eighteen plants so far (nine cultivars and nine native species), each a digital twin rather than a generic plant: a
 persistent structure driven by an **age** and a **day of year**, with a phenology
 calendar built from cited real-world sources.
 
@@ -90,6 +90,7 @@ calendar built from cited real-world sources.
 | Calico aster (_Symphyotrichum lateriflorum_) | Species | Upright arching herbaceous clump, about 0.6 × 0.8 m, 4 to 5 slender stems with one-sided arching sprays from low on the stem | **Many tiny white-rayed heads, 14 to 20 rays, with centres that turn yellow, pink and magenta**, late September into October; brittle stems with tiny dead leaves and slow brown litter stand through winter, no rosette |
 | Great blue lobelia (_Lobelia siphilitica_) | Species | Short-lived clump from one crown with offset rosettes, about 0.7 × 0.3 m at age 5, one to eight erect leafy stems with lance leaves up to the spike | **Spikes of blue-violet two-lipped flowers about 1 in long with white throat stripes and patches, a leaf-like bract under each**, mid-August into late September; capsules and dry stems stand through winter over a low basal rosette |
 | Golden ragwort (_Packera aurea_) | Species | Low groundcover patch of scattered basal rosettes from stolons and rhizomes, about 0.46 × 0.66 m at age 5, leaf mat wider than the stalk patch, stalks with small lobed leaves on the lower half | **Flat corymbs of yellow daisy heads, 11 rays around an orange disc, 30 to 40 stalks per patch**, mid-April into early June, peak about 30 April; heads fade to white fluff; the mat thins in summer (owner observation), new leaves return in autumn and stay green over brown litter through winter |
+| Gray goldenrod (_Solidago nemoralis_) | Species | Upright herbaceous clump, about 0.5 × 0.5 m, 1 to 5 unbranched gray-green stems over a basal rosette, two stems branching a little at age 5 | **One-sided arching plumes of small yellow heads**, late August into early November, peak mid-September; gray-white seed fluff and dry stems stand through winter until the late-winter cutback |
 
 All plants are modelled in **metres**, share the same wind clock and backend
 contract, instance pools, LOD controller and validated state cycle, and extend a

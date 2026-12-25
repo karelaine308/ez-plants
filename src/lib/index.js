@@ -192,6 +192,26 @@ export {
   evaluateNovaeAngliaeModel,
 } from './plants/symphyotrichum/model.js';
 
+export { Solidago } from './plants/solidago/solidago.js';
+export {
+  NEMORALIS_PROFILE,
+  NEMORALIS_RENDER_ASSUMPTIONS,
+  NEMORALIS_SOURCES,
+} from './plants/solidago/nemoralis.js';
+export {
+  getNemoralisPhenology,
+  getNemoralisCareHints,
+  getNemoralisCalendar,
+  NEMORALIS_CALENDAR,
+  NEMORALIS_CALENDAR_PROVENANCE,
+  NEMORALIS_PHASE_ASSUMPTIONS,
+  NEMORALIS_SEASON_PROFILES,
+} from './plants/solidago/phenology.js';
+export {
+  createNemoralisModel,
+  evaluateNemoralisModel,
+} from './plants/solidago/model.js';
+
 export { Monarda } from './plants/monarda/monarda.js';
 export {
   FISTULOSA_PROFILE,
