@@ -58,6 +58,14 @@ import { TARGET_DRAWS, TARGET_TRIANGLES } from './geometry-budget.test.js';
 const SEED = 'budget';
 
 /**
+ * Species that share a genus folder with another and have their own entry file, as
+ * `[folder, file, class]` (see the sibling file).
+ */
+const EXTRA_PLANTS = Object.freeze({
+  'lobelia-siphilitica': ['lobelia', 'lobelia-siphilitica', 'LobeliaSiphilitica'],
+});
+
+/**
  * The worst (age, day) found for each plant, and what it cost there.
  *
  * Measured 2026-09-06 by sweeping ages 3/5/8 across every fifteenth day of the
@@ -226,6 +234,14 @@ const PEAKS = Object.freeze({
     triangles: [17604, 3748, 1668],
     draws: [3, 3, 3],
   },
+  // Great blue lobelia, swept at ages 3, 5 and 8 every 10 days (draw target 3 / 3 / 3, herbaceous).
+  // Heaviest at age 3 late in the season, when the late spikes and capsules are all on the plant.
+  'lobelia-siphilitica': {
+    age: 3,
+    day: 265,
+    triangles: [17077, 4284, 1486],
+    draws: [3, 3, 3],
+  },
   monarda: {
     age: 5,
     day: 255,
@@ -264,10 +280,15 @@ function triangleCount(geometry) {
 }
 
 async function createPlant(name, ageYears, dayOfYear) {
+  const [folder, file, className] = EXTRA_PLANTS[name] ?? [
+    name,
+    name,
+    name[0].toUpperCase() + name.slice(1),
+  ];
   const module = await import(
-    new URL(`../src/lib/plants/${name}/${name}.js`, import.meta.url).href
+    new URL(`../src/lib/plants/${folder}/${file}.js`, import.meta.url).href
   );
-  const Plant = module[name[0].toUpperCase() + name.slice(1)];
+  const Plant = module[className];
   return new Plant({ seed: SEED, ageYears, dayOfYear });
 }
 
@@ -379,6 +400,7 @@ test('every plant in the library has a recorded peak', async () => {
   })
     .filter((entry) => entry.isDirectory())
     .map((entry) => entry.name)
+    .concat(Object.keys(EXTRA_PLANTS))
     .sort();
 
   const missing = plants.filter((name) => !PEAKS[name]);

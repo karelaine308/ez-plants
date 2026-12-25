@@ -5,6 +5,7 @@
 // Prints, per LOD band, the worst triangle count and where it happened, plus the draw counts.
 // Slow (one build per age and day): about a minute for the default sweep. Record the result in
 // PEAKS held to the rule 9 target, and re-run it when the plant's phenology changes.
+import { existsSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -16,8 +17,14 @@ if (!plant) { console.error('usage: peak-sweep.mjs <plant> [rootDir] [--step 15]
 const root = resolve(rootArg ?? new URL('..', import.meta.url).pathname);
 const step = Number(opt('--step', 15));
 const ages = opt('--ages', '3,5,8').split(',').map(Number);
-const Class = plant[0].toUpperCase() + plant.slice(1);
-const Plant = (await import(pathToFileURL(`${root}/src/lib/plants/${plant}/${plant}.js`).href))[Class];
+// A species that shares a genus folder has its own entry file: `lobelia-siphilitica` is
+// plants/lobelia/lobelia-siphilitica.js, class LobeliaSiphilitica.
+const plantsDir = `${root}/src/lib/plants`;
+const folder = existsSync(`${plantsDir}/${plant}/${plant}.js`)
+  ? plant
+  : readdirSync(plantsDir).find((name) => existsSync(`${plantsDir}/${name}/${plant}.js`)) ?? plant;
+const Class = plant.split('-').map((word) => word[0].toUpperCase() + word.slice(1)).join('');
+const Plant = (await import(pathToFileURL(`${plantsDir}/${folder}/${plant}.js`).href))[Class];
 const { createPlantPrototype } = await import(pathToFileURL(`${root}/src/lib/field/plant-prototype.js`).href);
 if (!Plant) { console.error(`${plant}.js does not export ${Class}`); process.exit(2); }
 

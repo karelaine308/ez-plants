@@ -1,0 +1,806 @@
+{
+  "plant": "lobelia-siphilitica",
+  "class": "LobeliaSiphilitica",
+  "entry": "src/lib/plants/lobelia/lobelia-siphilitica.js",
+  "peakAge": 2,
+  "peakDay": 249,
+  "stats": {
+    "heads": "visibleHeads",
+    "flowers": "visibleFlowers",
+    "stems": "visibleStems",
+    "seedHeads": "visibleSeedHeads",
+    "capsules": "visibleCapsules",
+    "height": "dimensions.heightM",
+    "spread": "dimensions.spreadM",
+    "litterLeaves": "visibleLitterLeaves"
+  },
+  "sources": [
+    {
+      "id": "owner",
+      "name": "Karen's chart row and decisions (spreadsheet unchanged since 29 Nov 2026; jug 6 winter-sown 29 Nov 2026)",
+      "url": "(owner spreadsheet, not a URL)",
+      "reputable": false,
+      "shows": "1-3 ft, full sun to part shade, medium to wet, Aug-Oct, blue; short-lived but self-seeds; need 6; sow about 9; surface sow",
+      "license": "page text, not copied",
+      "published": "2026-11-29",
+      "checked": "2026-12-09",
+      "status": "owner input, not a source"
+    },
+    {
+      "id": "inat-api",
+      "name": "iNaturalist API, Lobelia siphilitica (taxon 119806), Ohio (place 31), Flowers annotation (term 12 value 13)",
+      "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=119806&place_id=31&term_id=12&term_value_id=13&date_field=observed&interval=week_of_year",
+      "reputable": true,
+      "shows": "weekly flowering observations; weekly sum 918 equals API total 918 (all years); 681 equals 681 (2021-2025)",
+      "license": "page text, not copied",
+      "published": "retrieved 2026-12-09; observed 2009-2026 (all years), 2021-2025 (last five complete years)",
+      "checked": "2026-12-09",
+      "status": "READ (API JSON)"
+    },
+    {
+      "id": "usda-guide",
+      "name": "USDA NRCS Plant Guide, Great blue lobelia (Lobelia siphilitica L., LOSI), edited 5 Dec 2000",
+      "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_losi.pdf",
+      "reputable": true,
+      "shows": "5-15 dm; flowers 15-33 mm long, blue, corolla slit each side near base; capsule ear-lobed (auriculate) base; seeds germinate without cold stratification but need light; plug trays; space 8-12 in; usually blooms in first year (indoor-started); allow self-sow; divide basal offshoots",
+      "license": "page text, not copied",
+      "published": "2000-12-05",
+      "checked": "2026-12-09",
+      "status": "READ (PDF read with pdftotext)"
+    },
+    {
+      "id": "ncsu",
+      "name": "NC State Extension Gardener Plant Toolbox, Lobelia siphilitica",
+      "url": "https://plants.ces.ncsu.edu/plants/lobelia-siphilitica/",
+      "reputable": true,
+      "shows": "3-4 ft (list 1.5-4 ft), 1-1.5 ft wide, Jul-Oct, light to dark blue with stripes on the tube, leaves 2-6 in, partial sun (full if moist), wet to moist, zones 4-9, bumblebees and long-tongued bees, all parts poisonous, low deer resistance, self-seeds, clumps",
+      "license": "page text, not copied",
+      "published": "undated",
+      "checked": "2026-12-09",
+      "status": "READ (fetch quote; width spot-checked with curl)"
+    },
+    {
+      "id": "ncsu-cutflower",
+      "name": "NC State Extension, Lobelia siphilitica cut flower trial (ASCFG perennial trial 1998 and 1999)",
+      "url": "https://cutflowers.ces.ncsu.edu/lobelia-siphilitica",
+      "reputable": true,
+      "shows": "year 1: 6.5 stems per plant, stems 16 in; year 2: 6.5 stems, 23.5 in; stems may be longer once established; data only from growers who harvested stems; one plant bloomed white; cutting the main stem gave side stems",
+      "license": "page text, not copied",
+      "published": "2026-07-14 (updated); trial 1998-1999",
+      "checked": "2026-12-09",
+      "status": "READ (curl, table text)"
+    },
+    {
+      "id": "psu",
+      "name": "Penn State Extension, rain garden plants: great blue lobelia",
+      "url": "https://extension.psu.edu/rain-garden-plants-great-blue-lobelia",
+      "reputable": true,
+      "shows": "24-36 in, Aug-Oct, brilliant blue, sun/partial shade, moist and inundation-tolerant, clay loam sand, not drought-tolerant, zones 3-9, clump-forming, self-seeds, bees butterflies hummingbirds",
+      "license": "page text, not copied",
+      "published": "2026-07-09 (updated)",
+      "checked": "2026-12-09",
+      "status": "READ (fetch quote; height and zone spot-checked with curl)"
+    },
+    {
+      "id": "umd",
+      "name": "University of Maryland Extension, great blue lobelia",
+      "url": "https://extension.umd.edu/resource/great-blue-lobelia",
+      "reputable": true,
+      "shows": "1-4 ft, Aug-Oct, blue to violet, full to partial sun, moist to wet, purportedly a little longer-lived than cardinal flower",
+      "license": "page text, not copied",
+      "published": "2024-07-26 (updated)",
+      "checked": "2026-12-09",
+      "status": "READ (fetch quote)"
+    },
+    {
+      "id": "wildflower-center",
+      "name": "Lady Bird Johnson Wildflower Center, Lobelia siphilitica",
+      "url": "https://www.wildflower.org/plants/result.php?id_plant=LOSI",
+      "reputable": true,
+      "shows": "up to about 5 ft, Jul-Oct, blue/purple, sun/part shade/shade, moist/wet, clay loam sand, not at all drought tolerant, Ohio in native distribution, moist stratification 2 months at 40 F, usually unbranched",
+      "license": "page text, not copied",
+      "published": "undated",
+      "checked": "2026-12-09",
+      "status": "READ (fetch quote; stratification re-read with curl)"
+    },
+    {
+      "id": "npt",
+      "name": "Native Plant Trust Plant Finder, Lobelia siphilitica",
+      "url": "https://plantfinder.nativeplanttrust.org/plant/Lobelia-siphilitica",
+      "reputable": true,
+      "shows": "24-36 in tall, 12-16 in spread, blue, sun and part shade, average to wet, zones 3-9, bumblebees land on the flowers",
+      "license": "page text, not copied",
+      "published": "undated (copyright 2026)",
+      "checked": "2026-12-09",
+      "status": "READ (fetch quote)"
+    },
+    {
+      "id": "gobotany",
+      "name": "Go Botany (Native Plant Trust), Lobelia siphilitica",
+      "url": "https://gobotany.nativeplanttrust.org/species/lobelia/siphilitica/",
+      "reputable": true,
+      "shows": "50-150 cm; blades 80-120 by 20-60 mm; inflorescence 100-300 mm; floral bracts green with leaf-like texture; flower 20-30 mm, petals 8-12 mm; sepals 8-12 mm; capsule 8-12 mm; not a true perennial because shoots and roots die after seed set",
+      "license": "page text, not copied",
+      "published": "undated",
+      "checked": "2026-12-09",
+      "status": "READ (fetch quote)"
+    },
+    {
+      "id": "mdc",
+      "name": "Missouri Department of Conservation field guide, Blue cardinal flower (great blue lobelia)",
+      "url": "https://mdc.mo.gov/discover-nature/field-guide/blue-cardinal-flower-great-blue-lobelia",
+      "reputable": true,
+      "shows": "to 3 ft; leaves 2-6 in light green; flowers up to 1 in, light or dark violet, blue or lavender; Aug-Oct; bumblebees primary pollinator; toxic alkaloids, rarely eaten by mammals",
+      "license": "page text, not copied",
+      "published": "undated (copyright 2026)",
+      "checked": "2026-12-09",
+      "status": "READ (fetch quote; bloom months spot-checked with curl)"
+    },
+    {
+      "id": "usfs",
+      "name": "US Forest Service Celebrating Wildflowers, plant of the week, Lobelia siphilitica",
+      "url": "https://www.fs.usda.gov/wildflowers/plant-of-the-week/lobelia_siphilitica.shtml",
+      "reputable": true,
+      "shows": "blue-violet or sometimes white, about 1 in long, single upright stem 20-59 in, damp to wet ground often some shade, bumblebees, other bees, hummingbirds and butterflies",
+      "license": "page text, not copied",
+      "published": "undated",
+      "checked": "2026-12-09",
+      "status": "READ (fetch quote)"
+    },
+    {
+      "id": "osu-weedguide",
+      "name": "Ohio State University CFAES, Ohio Perennial and Biennial Weed Guide, Great-blue lobelia",
+      "url": "https://weedguide.cfaes.osu.edu/singlerecord.asp?id=64",
+      "reputable": true,
+      "shows": "native, widespread throughout Ohio; over 3 ft; flowers about 1 in; leaves 2-6 in; flowering July or August to September or October; overdoses poisonous to humans and grazing animals",
+      "license": "page text, not copied",
+      "published": "2026 (copyright)",
+      "checked": "2026-12-09",
+      "status": "READ (fetch quote; Ohio sentence spot-checked with curl)"
+    },
+    {
+      "id": "lowden-franklin",
+      "name": "Lowden (1997), Manual of the Vascular Plants of Franklin County, Ohio, Campanulaceae (OSU Herbarium; online 2019)",
+      "url": "https://franklincountyflora.ohioplants.org/wp-content/uploads/2019/02/Campanulaceae.pdf",
+      "reputable": true,
+      "shows": "key: calyx with large deflexed auricles in the sinuses, corolla tube 1.2 cm or more with lateral openings; usually more than 1 m tall; calyx lobes and corolla lobes hirsute; anthers fused; Franklin County herbarium records 1887-1991 (Aug, Sep, Oct dates)",
+      "license": "page text, not copied",
+      "published": "1997 (online 2019)",
+      "checked": "2026-12-09",
+      "status": "READ (PDF text via pdftotext; scanned OCR, some characters garbled)"
+    },
+    {
+      "id": "bwsr",
+      "name": "Minnesota Board of Water and Soil Resources, February 2026 Featured Plant: blue lobelia",
+      "url": "https://bwsr.state.mn.us/sites/default/files/2026-01/featured_plant_february_2026_blue_lobelia.pdf",
+      "reputable": true,
+      "shows": "Jul-Oct, up to 4 ft, inch-long blue-violet flowers, two small upper lobes and three pointed lower lobes, small white patch on the central lower lobe, leaves 2-6 in, deer leave it alone (lobeline), seeds need cold moist stratification, broadcast on the soil surface, fall seeding, does not compete well with tall or aggressive species",
+      "license": "page text, not copied",
+      "published": "2026-02",
+      "checked": "2026-12-09",
+      "status": "READ (PDF text via pdftotext)"
+    },
+    {
+      "id": "cornell",
+      "name": "Cornell Home Gardening growing guide, great blue lobelia",
+      "url": "http://www.gardening.cornell.edu/homegardening/scened819.html",
+      "reputable": true,
+      "shows": "2-3 ft, spread 1-1.5 ft, part shade, damp soil, tends to be short-lived, self-seeds but not aggressively, do not cut back in fall, mulch lightly, excess moisture can kill plants overwinter, zones 4-8",
+      "license": "page text, not copied",
+      "published": "2006",
+      "checked": "2026-12-09",
+      "status": "READ (fetch quote; short-lived sentence re-read with curl)"
+    },
+    {
+      "id": "iowa-understory",
+      "name": "Iowa State Understory Natives, Lobelia siphilitica",
+      "url": "https://understory.nrem.iastate.edu/species/lobelia-siphilitica",
+      "reputable": true,
+      "shows": "Aug-Oct, seed output high, no vegetative spread, germination requires light, moist open places",
+      "license": "page text, not copied",
+      "published": "undated",
+      "checked": "2026-12-09",
+      "status": "READ (fetch quote)"
+    },
+    {
+      "id": "dane-ext",
+      "name": "UW-Madison Extension Dane County, Winter sowing native wildflower seed",
+      "url": "https://dane.extension.wisc.edu/2026/01/07/winter-sowing-native-wildflower-seed/",
+      "reputable": true,
+      "shows": "photo alt text: great blue lobelia planted 12/22, 60-day germination; light-requiring seeds are pressed into the soil surface, not buried; transplant at one to two sets of true leaves; no first-year bloom statement",
+      "license": "page text, not copied",
+      "published": "2026-01-07 (updated 2026-04-10)",
+      "checked": "2026-12-09",
+      "status": "READ (alt text found with curl)"
+    },
+    {
+      "id": "mo-ext-ym105",
+      "name": "University of Missouri Extension, winter sowing guide (YM105)",
+      "url": "https://extension.missouri.edu/publications/ym105",
+      "reputable": true,
+      "shows": "lists lobelia among native plants to winter sow; transplant seedlings 2-3 in tall with true leaves; no bloom timing",
+      "license": "page text, not copied",
+      "published": "2021-05",
+      "checked": "2026-12-09",
+      "status": "READ (fetch quote)"
+    },
+    {
+      "id": "mbg-archive",
+      "name": "Missouri Botanical Garden Plant Finder, archived copy of 2008 (Lobelia siphilitica)",
+      "url": "https://webarchive.library.unt.edu/eot2008/20080916040722/http://www.mobot.org/gardeninghelp/plantfinder/Plant.asp?code=I460",
+      "reputable": true,
+      "shows": "2-3 ft, spread 1-1.5 ft, Jul-Sep, zones 4-9",
+      "license": "page text, not copied",
+      "published": "2008-09-16 (archive)",
+      "checked": "2026-12-09",
+      "status": "SNIPPET (page text came back empty from the fetch tool)"
+    },
+    {
+      "id": "lee-caruso",
+      "name": "Lee and Caruso (2022), dataset on reduced pollination and floral longevity in L. siphilitica (Dryad)",
+      "url": "https://datadryad.org/dataset/doi:10.5061/dryad.4tmpg4fbw",
+      "reputable": true,
+      "shows": "flowers have a male phase; reducing pollination lengthens male phase and flower longevity; no day counts on the page",
+      "license": "page text, not copied",
+      "published": "2022-03-09",
+      "checked": "2026-12-09",
+      "status": "READ (fetch quote; no numbers)"
+    },
+    {
+      "id": "nmn",
+      "name": "New Moon Nursery, Lobelia siphilitica",
+      "url": "https://newmoonnursery.com/nursery-plants/lobelia-siphilitica/",
+      "reputable": false,
+      "shows": "1-4 ft tall, 1-2 ft spread; robust winter rosettes; offsets; short-lived perennial; self-sows; flowering stem and roots die after seed; do not bury under thick mulch; clear blue florets with tiny bracts interspersed; blades up to 5 by 2 in",
+      "license": "page text, not copied",
+      "published": "undated",
+      "checked": "2026-12-09",
+      "status": "READ (fetch quote); nursery"
+    },
+    {
+      "id": "illinois-wildflowers",
+      "name": "Illinois Wildflowers, Blue Lobelia",
+      "url": "https://illinoiswildflowers.info/wetland/plants/gb_lobeliax.htm",
+      "reputable": false,
+      "shows": "1-4 ft; leaves up to 5 by 2 in, medium to dark green; flowers blue-violet; calyx 5 hairy teeth; pair of small white patches; taproot with occasional basal offshoots; late summer into fall about 2 months; toxic alkaloids, deer occasionally eat it",
+      "license": "page text, not copied",
+      "published": "undated",
+      "checked": "2026-12-09",
+      "status": "READ (fetch quote); individual-run site"
+    },
+    {
+      "id": "mn-wildflowers",
+      "name": "Minnesota Wildflowers, Lobelia siphilitica (Blue Lobelia)",
+      "url": "https://www.minnesotawildflowers.info/flower/blue-lobelia",
+      "reputable": false,
+      "shows": "1-4 ft; flowers about 1 in on a short stalk with a leafy bract at its base; leafy bracts get smaller up the stem; lower center lobe has 2 small bumps and white stripes outside the throat; calyx long narrow lobes with hairs; seeds golden brown; Jul-Oct",
+      "license": "page text, not copied",
+      "published": "undated (copyright 2006-2026)",
+      "checked": "2026-12-09",
+      "status": "READ (fetch quote; stripes sentence re-read with curl); individual-run site"
+    },
+    {
+      "id": "photo-oh-clump-a",
+      "name": "iNaturalist 385570142, cultivated, Karl Rd, Columbus OH, 5 Aug 2025 (photo 705885095)",
+      "url": "https://www.inaturalist.org/observations/385570142",
+      "reputable": true,
+      "shows": "whole clump, 4 stems/spikes, spikes opening from below, leafy to the tips, one tall spike with a green bud ball above the open flowers",
+      "license": "viewed in the browser pane only, not downloaded or copied",
+      "published": "2025-08-05",
+      "checked": "2026-12-09",
+      "status": "READ (viewed photograph at the image address; observation page 403s, so the page link is for the owner)"
+    },
+    {
+      "id": "photo-oh-clump-b",
+      "name": "iNaturalist 385570295, cultivated, Karl Rd, Columbus OH, 21 Aug 2025 (photo 705885511)",
+      "url": "https://www.inaturalist.org/observations/385570295",
+      "reputable": true,
+      "shows": "whole clump at peak, 4 spikes; open flowers, bud ball tips, small green capsules at the spike base",
+      "license": "viewed in the browser pane only, not downloaded or copied",
+      "published": "2025-08-21",
+      "checked": "2026-12-09",
+      "status": "READ (viewed photograph at the image address; observation page 403s, so the page link is for the owner)"
+    },
+    {
+      "id": "photo-oh-clump-c",
+      "name": "iNaturalist 396131961, cultivated, Toledo OH, 31 Aug 2026 (photo 726430247)",
+      "url": "https://www.inaturalist.org/observations/396131961",
+      "reputable": true,
+      "shows": "bushy garden clump seen from above, about 8 spikes, leafy mound",
+      "license": "viewed in the browser pane only, not downloaded or copied",
+      "published": "2026-08-31",
+      "checked": "2026-12-09",
+      "status": "READ (viewed photograph at the image address; observation page 403s, so the page link is for the owner)"
+    },
+    {
+      "id": "photo-oh-stand-d",
+      "name": "iNaturalist 388804022, Preble County OH, 29 Jul 2026 (photo 712112691)",
+      "url": "https://www.inaturalist.org/observations/388804022",
+      "reputable": true,
+      "shows": "wild stand, two stems with green bud tips, leaves to the tip",
+      "license": "viewed in the browser pane only, not downloaded or copied",
+      "published": "2026-07-29",
+      "checked": "2026-12-09",
+      "status": "READ (viewed photograph at the image address; observation page 403s, so the page link is for the owner)"
+    },
+    {
+      "id": "photo-oh-front",
+      "name": "iNaturalist 308606267, Ohio, 22 Aug 2025 (photo 556782061)",
+      "url": "https://www.inaturalist.org/observations/308606267",
+      "reputable": true,
+      "shows": "spike from the front: leaf-like bracts under each flower, white stripes at the throat, bud tip",
+      "license": "viewed in the browser pane only, not downloaded or copied",
+      "published": "2025-08-22",
+      "checked": "2026-12-09",
+      "status": "READ (viewed photograph at the image address; observation page 403s, so the page link is for the owner)"
+    },
+    {
+      "id": "photo-oh-side",
+      "name": "iNaturalist 58828552, Woodman Fen, Dayton OH, 5 Sep 2020 (photo 93949622)",
+      "url": "https://www.inaturalist.org/observations/58828552",
+      "reputable": true,
+      "shows": "flowers from the side: tube angled up, three-lobed lower lip, calyx with spreading narrow lobes",
+      "license": "viewed in the browser pane only, not downloaded or copied",
+      "published": "2020-09-05",
+      "checked": "2026-12-09",
+      "status": "READ (viewed photograph at the image address; observation page 403s, so the page link is for the owner)"
+    },
+    {
+      "id": "photo-oh-stripes",
+      "name": "iNaturalist 241738557, Jefferson County OH, 14 Sep 2024 (photo 430873333)",
+      "url": "https://www.inaturalist.org/observations/241738557",
+      "reputable": true,
+      "shows": "head from above and front: white stripes down the throat, five calyx lobes, leaf-like bracts",
+      "license": "viewed in the browser pane only, not downloaded or copied",
+      "published": "2024-09-14",
+      "checked": "2026-12-09",
+      "status": "READ (viewed photograph at the image address; observation page 403s, so the page link is for the owner)"
+    },
+    {
+      "id": "photo-oh-bud-ball",
+      "name": "iNaturalist 94062424, Massie Township OH, 4 Sep 2021 (photo 155986471)",
+      "url": "https://www.inaturalist.org/observations/94062424",
+      "reputable": true,
+      "shows": "whole spike: green bract and bud ball on top, open lilac-blue flowers below, leaves at the base",
+      "license": "viewed in the browser pane only, not downloaded or copied",
+      "published": "2021-09-04",
+      "checked": "2026-12-09",
+      "status": "READ (viewed photograph at the image address; observation page 403s, so the page link is for the owner)"
+    },
+    {
+      "id": "photo-oh-anther",
+      "name": "iNaturalist 133859065, Hueston Woods OH, 5 Sep 2022 (photo 228073115)",
+      "url": "https://www.inaturalist.org/observations/133859065",
+      "reputable": true,
+      "shows": "pale violet flower with white anther tube and white throat lines",
+      "license": "viewed in the browser pane only, not downloaded or copied",
+      "published": "2022-09-05",
+      "checked": "2026-12-09",
+      "status": "READ (viewed photograph at the image address; observation page 403s, so the page link is for the owner)"
+    },
+    {
+      "id": "photo-oh-capsule",
+      "name": "iNaturalist 99844109, Ohio, 8 Oct 2021 (photo 166529941)",
+      "url": "https://www.inaturalist.org/observations/99844109",
+      "reputable": true,
+      "shows": "spike mostly green capsules with calyx, a few blue flowers still open at the tip",
+      "license": "viewed in the browser pane only, not downloaded or copied",
+      "published": "2021-10-08",
+      "checked": "2026-12-09",
+      "status": "READ (viewed photograph at the image address; observation page 403s, so the page link is for the owner)"
+    },
+    {
+      "id": "photo-oh-winter-stalk",
+      "name": "iNaturalist 194514238, Ohio, 18 Dec 2023 (photo 341933894); identification still needs_id",
+      "url": "https://www.inaturalist.org/observations/194514238",
+      "reputable": true,
+      "shows": "dry straw-coloured stalk with about 8 tan dried capsules standing among dead grass",
+      "license": "viewed in the browser pane only, not downloaded or copied",
+      "published": "2023-12-18",
+      "checked": "2026-12-09",
+      "status": "READ (viewed photograph at the image address; observation page 403s, so the page link is for the owner)"
+    },
+    {
+      "id": "photo-oh-winter-rosette",
+      "name": "iNaturalist 105317464, Batavia OH, 14 Jan 2022 (photo 176683162); identification needs_id",
+      "url": "https://www.inaturalist.org/observations/105317464",
+      "reputable": true,
+      "shows": "winter rosette of about 10 green leaves lying flat among grass and litter",
+      "license": "viewed in the browser pane only, not downloaded or copied",
+      "published": "2022-01-14",
+      "checked": "2026-12-09",
+      "status": "READ (viewed photograph at the image address; observation page 403s, so the page link is for the owner)"
+    },
+    {
+      "id": "photo-oh-spring",
+      "name": "iNaturalist 361314368, Beavercreek OH, 9 Apr 2026 (photo 659388942); identification needs_id",
+      "url": "https://www.inaturalist.org/observations/361314368",
+      "reputable": true,
+      "shows": "bright green spring rosette of lance leaves",
+      "license": "viewed in the browser pane only, not downloaded or copied",
+      "published": "2026-04-09",
+      "checked": "2026-12-09",
+      "status": "READ (viewed photograph at the image address; observation page 403s, so the page link is for the owner)"
+    },
+    {
+      "id": "photo-oh-autumn",
+      "name": "iNaturalist 415172868, Hamilton County OH, 16 Nov 2026 (photo 764438616)",
+      "url": "https://www.inaturalist.org/observations/415172868",
+      "reputable": true,
+      "shows": "stem leaves yellowing yellow-green in mid-November, still attached",
+      "license": "viewed in the browser pane only, not downloaded or copied",
+      "published": "2026-11-16",
+      "checked": "2026-12-09",
+      "status": "READ (viewed photograph at the image address; observation page 403s, so the page link is for the owner)"
+    },
+    {
+      "id": "photo-oh-late-bloom",
+      "name": "iNaturalist 417952080, Athens OH, 30 Nov 2026 (photo 769964844)",
+      "url": "https://www.inaturalist.org/observations/417952080",
+      "reputable": true,
+      "shows": "a few blue flowers still open on 30 Nov, leaves still green",
+      "license": "viewed in the browser pane only, not downloaded or copied",
+      "published": "2026-11-30",
+      "checked": "2026-12-09",
+      "status": "READ (viewed photograph at the image address; observation page 403s, so the page link is for the owner)"
+    }
+  ],
+  "bloomData": {
+    "place": {
+      "name": "Ohio",
+      "inaturalistPlaceId": 31
+    },
+    "taxonId": 119806,
+    "weeklyFloweringObservations": {
+      "21": 1,
+      "26": 1,
+      "28": 1,
+      "29": 1,
+      "30": 2,
+      "31": 13,
+      "32": 25,
+      "33": 47,
+      "34": 81,
+      "35": 200,
+      "36": 263,
+      "37": 124,
+      "38": 74,
+      "39": 45,
+      "40": 15,
+      "41": 10,
+      "42": 8,
+      "43": 5,
+      "44": 2
+    },
+    "weeklyFloweringObservationsLast5CompleteYears": {
+      "21": 1,
+      "26": 1,
+      "28": 1,
+      "30": 2,
+      "31": 10,
+      "32": 19,
+      "33": 31,
+      "34": 57,
+      "35": 174,
+      "36": 226,
+      "37": 71,
+      "38": 39,
+      "39": 25,
+      "40": 8,
+      "41": 4,
+      "42": 7,
+      "43": 3,
+      "44": 2
+    },
+    "summary": {
+      "allYears": {
+        "observedYears": "2009-2026",
+        "weeklySum": 918,
+        "apiTotal": 918,
+        "sumEqualsTotal": true,
+        "peakWeek": 36,
+        "peakCount": 263,
+        "medianWeek": 36,
+        "quartileWeeks": [
+          35,
+          37
+        ],
+        "tailAtLeast10PercentOfPeak": [
+          33,
+          39
+        ]
+      },
+      "last5": {
+        "observedYears": "2021-2025",
+        "weeklySum": 681,
+        "apiTotal": 681,
+        "sumEqualsTotal": true,
+        "peakWeek": 36,
+        "peakCount": 226,
+        "medianWeek": 36,
+        "quartileWeeks": [
+          35,
+          36
+        ],
+        "tailAtLeast10PercentOfPeak": [
+          33,
+          39
+        ]
+      }
+    },
+    "retrieval": "iNaturalist API v1 histogram, interval week_of_year, taxon 119806, place 31 (Ohio, name checked), term_id 12 value 13 (Flowers). Retrieved 2026-12-09. Weeks are iNaturalist week_of_year; with floor((day-1)/7)+1 week 33 = 13-19 Aug, week 36 = 3-9 Sep, week 39 = 24-30 Sep (may be off by one). Quartiles are the first week where the cumulative share reaches 25/50/75 percent. Counts are photographs posted, not how much is in bloom. Other Plant Phenology values (not used in checks): Fruiting (14) 12 observations in weeks 35-51; Flower Budding (15) 198 observations in weeks 31-43, peak week 36 (the green bud ball tops the spike while it blooms)."
+  },
+  "checks": [
+    {
+      "id": "height-typical",
+      "label": "Mature height, typical garden range (ft): Penn State, Native Plant Trust and Cornell say 2-3 ft, MDC to 3 ft, MBG archive 2-3 ft (snippet); owner sheet says 1-3 ft; wild or rich wet sites reach 4-5 ft (outliers)",
+      "type": "heightMean",
+      "tier": "gate",
+      "origin": "sourced",
+      "sources": [
+        "psu",
+        "npt",
+        "cornell",
+        "mdc",
+        "mbg-archive",
+        "owner"
+      ],
+      "params": {
+        "range": [
+          2.0,
+          3.0
+        ]
+      }
+    },
+    {
+      "id": "height-ceiling",
+      "label": "No stem taller than the tallest source (ft); Wildflower Center up to about 5 ft, BWSR and NCSU 4 ft",
+      "type": "heightMax",
+      "tier": "advisory",
+      "origin": "sourced",
+      "sources": [
+        "wildflower-center",
+        "bwsr",
+        "ncsu",
+        "gobotany"
+      ],
+      "params": {
+        "max": 5.0
+      }
+    },
+    {
+      "id": "plug-year-bloom-open",
+      "label": "Age 0 plug shows no heads or flowers. OWNER DECISION PENDING: USDA says it will usually bloom in the first year (indoor-started seed), NC State cut-flower trial plants flowered in year 1; no source covers jug winter-sown seed. Keep advisory until the owner decides; delete if she wants first-year bloom",
+      "type": "absent",
+      "tier": "advisory",
+      "origin": "tolerance",
+      "sources": [
+        "usda-guide",
+        "ncsu-cutflower",
+        "owner"
+      ],
+      "params": {
+        "age": 0,
+        "stats": [
+          "heads",
+          "flowers"
+        ]
+      }
+    },
+    {
+      "id": "bloom-median-week",
+      "label": "Median bloom week matches Ohio flowering observations (median week 36 in all years and in 2021-2025)",
+      "type": "bloomPercentile",
+      "tier": "gate",
+      "origin": "sourced",
+      "sources": [
+        "inat-api",
+        "psu",
+        "umd",
+        "mdc"
+      ],
+      "params": {
+        "q": 0.5,
+        "tolerance": 2,
+        "weeks": [
+          26,
+          44
+        ]
+      }
+    },
+    {
+      "id": "bloom-start-week",
+      "label": "10th percentile of bloom: week 34 in both pulls (late August); July is almost empty (5 of 918 observations in weeks 26-30)",
+      "type": "bloomPercentile",
+      "tier": "advisory",
+      "origin": "tolerance",
+      "sources": [
+        "inat-api"
+      ],
+      "params": {
+        "q": 0.1,
+        "tolerance": 2,
+        "weeks": [
+          26,
+          44
+        ]
+      }
+    },
+    {
+      "id": "bloom-end-week",
+      "label": "Last week with at least 10 percent of peak open flowers: iNaturalist tail ends week 39 in both pulls (24-30 Sep); thin October tail after (weeks 40-44 hold 4 percent of observations). Tolerance of one week each side for the weekly-number mismatch",
+      "type": "bloomEnd",
+      "tier": "advisory",
+      "origin": "tolerance",
+      "sources": [
+        "inat-api",
+        "psu",
+        "umd",
+        "mdc",
+        "owner"
+      ],
+      "params": {
+        "fraction": 0.1,
+        "range": [
+          38,
+          40
+        ]
+      }
+    },
+    {
+      "id": "bloom-shape",
+      "label": "Weekly bloom curve correlates with Ohio observations (single sharp peak weeks 35-37). A peaked curve scores high easily, so advisory",
+      "type": "bloomCorrelation",
+      "tier": "advisory",
+      "origin": "tolerance",
+      "sources": [
+        "inat-api"
+      ],
+      "params": {
+        "weeks": [
+          26,
+          44
+        ],
+        "minR": 0.7
+      }
+    },
+    {
+      "id": "mature-stems",
+      "label": "Flowering stems per clump at age 2: counted from photographs of three clumps of unknown age (4, 4 and about 8) and NC State cut-flower trial average 6.5 stems per plant; advisory",
+      "type": "ramp",
+      "tier": "advisory",
+      "origin": "tolerance",
+      "sources": [
+        "photo-oh-clump-a",
+        "photo-oh-clump-b",
+        "photo-oh-clump-c",
+        "ncsu-cutflower"
+      ],
+      "params": {
+        "stat": "stems",
+        "ages": [
+          2
+        ],
+        "range": [
+          3,
+          9
+        ]
+      }
+    },
+    {
+      "id": "mature-heads",
+      "label": "Flower spikes per clump at age 2, counted from the same photographs (4, 4 and about 8); main spikes only, side spikes not separately counted; advisory",
+      "type": "ramp",
+      "tier": "advisory",
+      "origin": "tolerance",
+      "sources": [
+        "photo-oh-clump-a",
+        "photo-oh-clump-b",
+        "photo-oh-clump-c"
+      ],
+      "params": {
+        "stat": "heads",
+        "ages": [
+          2
+        ],
+        "range": [
+          3,
+          10
+        ]
+      }
+    },
+    {
+      "id": "old-clump-not-empty",
+      "label": "Age 5 clump keeps at least one flowering stem (we never draw zero stems at age 5): short-lived, but self-seeding and offsets replace plants (Cornell, PSU, NMN). Upper limit is the largest counted clump",
+      "type": "ramp",
+      "tier": "advisory",
+      "origin": "tolerance",
+      "sources": [
+        "cornell",
+        "psu",
+        "nmn",
+        "photo-oh-clump-c"
+      ],
+      "params": {
+        "stat": "stems",
+        "ages": [
+          5
+        ],
+        "range": [
+          1,
+          9
+        ]
+      }
+    },
+    {
+      "id": "winter-stems-stand",
+      "label": "Dry tan capsules still stand on the clump in winter: at least the about 8 capsules seen on one stalk in one photograph (Ohio 18 Dec 2023; no text source). Counts capsules on the whole clump, not stalks",
+      "type": "winterStanding",
+      "tier": "advisory",
+      "origin": "tolerance",
+      "sources": [
+        "photo-oh-winter-stalk"
+      ],
+      "params": {
+        "stat": "capsules",
+        "day": 20,
+        "min": 8
+      }
+    },
+    {
+      "id": "winter-leaves",
+      "label": "Winter leaves lie low: a green basal rosette of about 10 leaves within about 8 in of the ground in mid-January (one Ohio photograph, identification not confirmed; Cornell says do not cut back, mulch lightly; New Moon Nursery says robust winter rosettes); litter speed unknown, treated as slow",
+      "type": "winterLeaves",
+      "tier": "advisory",
+      "origin": "sourced",
+      "sources": [
+        "photo-oh-winter-rosette",
+        "cornell",
+        "nmn",
+        "ncsu"
+      ],
+      "params": {
+        "day": 20,
+        "minCount": 8,
+        "maxHeightM": 0.2,
+        "minShare": 0.9
+      }
+    }
+  ],
+  "proposedNewTypeChecks": [
+    {
+      "id": "flower-length",
+      "label": "Open flower 0.6-1.3 in long overall (USDA 15-33 mm), typical 1 in (MDC, MN Wildflowers, OSU, USFS, BWSR); Go Botany 20-30 mm. No type exists for single flower length",
+      "sources": [
+        "usda-guide",
+        "mdc",
+        "gobotany",
+        "osu-weedguide",
+        "usfs",
+        "bwsr"
+      ]
+    },
+    {
+      "id": "throat-stripes",
+      "label": "Lower lip carries white stripes or two white patches at the throat; judged by eye",
+      "sources": [
+        "mn-wildflowers",
+        "bwsr",
+        "illinois-wildflowers",
+        "photo-oh-stripes",
+        "photo-oh-front"
+      ]
+    },
+    {
+      "id": "bract-leafiness",
+      "label": "Each flower has a green leaf-like bract; bracts shrink up the spike; spike reads leafy. Judged by eye",
+      "sources": [
+        "gobotany",
+        "mn-wildflowers",
+        "photo-oh-front"
+      ]
+    }
+  ],
+  "note": "Draft written 2026-12-09 before any build was measured. Ranges are the overlap or typical value of the reputable sources listed in research-report.md; nothing was fitted to a model. peakAge 2 is a proposal (no source gives age of peak; NC State trial shows year 2 stems longer than year 1). peakDay 249 (6 Sep) is the iNaturalist peak week 36 (days 246-252); this is three weeks later than cardinal flower (week 33). Stem and spike counts come from three photographs of clumps of unknown age plus the NC State trial average and are advisory. First-year bloom is the owner's decision (sources conflict, none covers winter-sown jugs); the plug-year check is advisory and must be removed or flipped when she decides. Bloom: the owner's July expectation is not supported by iNaturalist (weeks 26-30 hold 0.5 percent of observations); Karen's Aug-Oct agrees with iNaturalist, Penn State, UMD and MDC; NCSU, Wildflower Center, BWSR and Minnesota Wildflowers say Jul-Oct. Check types for flower length, throat stripes and bract leafiness do not exist in the gate (see proposedNewTypeChecks). Winter-leaves check rests on one unconfirmed-ID photograph and nursery text, so advisory. | 10 Dec 2026: class, entry and stats map set after the build from the names the plant reports; checks and ranges unchanged from the draft (written before the build, so the draft is blind to the model).",
+  "visual": "Judged by eye on the by-eye board: blue-violet corolla with white throat stripes (eyeballed hex only), leafy spike with bract ball at the tip, flower size about 1 in, calyx with spreading ear-like lobes, winter rosette, capsule colour. No pixel sampling was done."
+}

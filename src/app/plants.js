@@ -4,6 +4,8 @@ import {
   CARDINALIS_SOURCES,
   CALICO_PROFILE,
   CALICO_SOURCES,
+  SIPHILITICA_PROFILE,
+  SIPHILITICA_SOURCES,
   Cherrylaurel,
   Echinacea,
   Eutrochium,
@@ -16,6 +18,7 @@ import {
   Lateriflorum,
   Lavender,
   Lobelia,
+  LobeliaSiphilitica,
   LIMELIGHT_PROFILE,
   LIMELIGHT_SOURCES,
   FISTULOSA_PROFILE,
@@ -1035,6 +1038,74 @@ export const PLANTS = Object.freeze({
     create(state) {
       return new Lobelia({
         seed: state.seed ?? 1805,
+        leafWind: state.leafWind,
+        maxYears: 20,
+        ageYears: state.age,
+        dayOfYear: state.day,
+        seasonProfile: state.phenologyProfile,
+      });
+    },
+  }),
+
+  'lobelia-siphilitica': Object.freeze({
+    id: 'lobelia-siphilitica',
+    label: 'Great blue lobelia',
+    labelPl: 'Great blue lobelia',
+    cultivar: 'Species',
+    species: SIPHILITICA_PROFILE.species,
+    kicker: 'Garden digital twin · Sproutline 07',
+    profile: SIPHILITICA_PROFILE,
+    sources: SIPHILITICA_SOURCES,
+    defaults: Object.freeze({ age: 3, day: 249 }),
+    maxYears: 20,
+    size: Object.freeze({
+      heightM: SIPHILITICA_PROFILE.architecture.matureHeightM,
+      radiusM: SIPHILITICA_PROFILE.architecture.matureRadiusM,
+    }),
+    bedRadiusM: 0.25,
+    profileControl: Object.freeze({
+      key: 'seasonProfile',
+      label: 'Season timing',
+      options: Object.freeze([
+        ['typical', 'Typical'],
+        ['early', 'Early'],
+        ['late', 'Late'],
+      ]),
+    }),
+    seasons: Object.freeze([
+      { label: 'Winter rosette', day: 25 },
+      { label: 'Emerging', day: 110 },
+      { label: 'Leafy stems', day: 165 },
+      { label: 'Bud tips', day: 195 },
+      { label: 'First flowers', day: 210 },
+      { label: 'Peak bloom', day: 249 },
+      { label: 'Late tail', day: 275 },
+      { label: 'Winter stalks', day: 330 },
+    ]),
+    stats: Object.freeze([
+      { key: 'visibleStems', label: 'Stems' },
+      { key: 'visibleHeads', label: 'Spikes' },
+      { key: 'visibleFlowers', label: 'Open flowers' },
+      { key: 'visibleFlowerBuds', label: 'Unopened buds' },
+      { key: 'visibleCapsules', label: 'Capsules' },
+      { key: 'visibleLitterLeaves', label: 'Litter leaves' },
+    ]),
+    yieldLine: Object.freeze({
+      label: 'Modelled height × spread',
+      key: 'dimensions',
+      unit: 'm',
+      format: (value) =>
+        value
+          ? `${value.heightM.toFixed(2)} × ${value.spreadM.toFixed(2)} m`
+          : '—',
+      note: 'Each flower is one instance: corolla, capsule and bud in one, over a leaf-like bract; a spike is a column of them.',
+    }),
+    actions: Object.freeze([]),
+    modelNote:
+      '<strong>A short-lived clump of leafy stems over a green rosette.</strong> Each stem ends in a leafy spike of blue-violet two-lipped flowers with white stripes, opening from the bottom up under a green bract-and-bud tip while tan-ripening capsules form below, from late July into October and at their best in early September. The low rosette stays green through winter under thin slow litter while the dry straw stalks with capsules stand until spring; offsets and self-sown seedlings renew the clump.',
+    create(state) {
+      return new LobeliaSiphilitica({
+        seed: state.seed ?? 1812,
         leafWind: state.leafWind,
         maxYears: 20,
         ageYears: state.age,

@@ -67,7 +67,7 @@ duplicate module is always bundler-side.
 
 # The plants
 
-Fifteen plants so far (nine cultivars and six native species), each a digital twin rather than a generic plant: a
+Sixteen plants so far (nine cultivars and seven native species), each a digital twin rather than a generic plant: a
 persistent structure driven by an **age** and a **day of year**, with a phenology
 calendar built from cited real-world sources.
 
@@ -88,6 +88,7 @@ calendar built from cited real-world sources.
 | Wild bergamot (_Monarda fistulosa_) | Species | Spreading herbaceous patch from rhizomes, about 1.1 × 0.8 m, square stems with opposite leaves up to the heads | **Shaggy lilac crowns of tubular flowers, 3 to 4 per stem**, peak mid-July into September; heads fade pale, then stand as round brown seed balls through winter; mildew greys and drops the lower leaves from late July |
 | Cardinal flower (_Lobelia cardinalis_) | Species | Short-lived clump from one crown with offset rosettes, about 0.9 × 0.5 m at age 5, one to a dozen erect leafy stems with lance leaves up to the spike | **Dense spikes of two-lipped scarlet tubular flowers opening bottom to top, with a pale grey-white anther tip**, mid-July into September; capsules and dry stems stand through winter over an evergreen basal rosette |
 | Calico aster (_Symphyotrichum lateriflorum_) | Species | Upright arching herbaceous clump, about 0.6 × 0.8 m, 4 to 5 slender stems with one-sided arching sprays from low on the stem | **Many tiny white-rayed heads, 14 to 20 rays, with centres that turn yellow, pink and magenta**, late September into October; brittle stems with tiny dead leaves and slow brown litter stand through winter, no rosette |
+| Great blue lobelia (_Lobelia siphilitica_) | Species | Short-lived clump from one crown with offset rosettes, about 0.7 × 0.3 m at age 5, one to eight erect leafy stems with lance leaves up to the spike | **Spikes of blue-violet two-lipped flowers about 1 in long with white throat stripes and patches, a leaf-like bract under each**, mid-August into late September; capsules and dry stems stand through winter over a low basal rosette |
 
 All plants are modelled in **metres**, share the same wind clock and backend
 contract, instance pools, LOD controller and validated state cycle, and extend a

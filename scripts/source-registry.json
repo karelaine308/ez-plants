@@ -1,6 +1,6 @@
 {
   "note": "Where agents could and could not fetch sources, and why. Entries come from agent reports and are unverified until a person or a later run confirms them. access: ok, sometimes-blocked, always-blocked. cause: site-block (the site refused the agent), tool-limit (the fetch tool could not handle it), agent-error (the agent used a wrong address or id). A host marked always-blocked is dropped from the preferred list. Only site-block entries are places the owner has to visit; the rest are fixed by changing how the work is done.",
-  "updated": "2026-12-09",
+  "updated": "2026-12-24",
   "hosts": [
     {
       "host": "www.inaturalist.org",
@@ -63,8 +63,8 @@
       "reputable": true,
       "access": "sometimes-blocked",
       "cause": "tool-limit",
-      "seen": "2026-12-05",
-      "observed": "plant guide PDF redirects to plants.sc.egov.usda.gov and the fetch tool could not read it; 5 Dec 2026 cardinal flower plant guide PDF redirects to plants.sc.egov.usda.gov and only opened with pdftotext (tool limit)",
+      "seen": "2026-12-09",
+      "observed": "plant guide PDF redirects to plants.sc.egov.usda.gov and the fetch tool could not read it; 5 Dec 2026 cardinal flower plant guide PDF redirects to plants.sc.egov.usda.gov and only opened with pdftotext (tool limit); 9 Dec 2026 great blue lobelia: plant guide PDF address redirects to plants.sc.egov.usda.gov; the PDF text was read with pdftotext (fetch tool could not read PDFs)",
       "worksInstead": null,
       "humanNeeds": "the plant guide PDF text"
     },
@@ -85,8 +85,8 @@
       "reputable": true,
       "access": "sometimes-blocked",
       "cause": "unknown",
-      "seen": "2026-11-26",
-      "observed": "a native plant fact page came back empty",
+      "seen": "2026-12-09",
+      "observed": "a native plant fact page came back empty; 9 Dec 2026 great blue lobelia: the native plants fact sheet PDF (Great_blue_lobelia.pdf) returned an empty fetch, and curl got an HTML page, not a PDF (refused or challenge); not retried by other means",
       "worksInstead": null,
       "humanNeeds": "height, spread, bloom, winter"
     },
@@ -162,8 +162,8 @@
       "reputable": false,
       "access": "ok",
       "cause": null,
-      "seen": "2026-11-26",
-      "observed": "worked in the coneflower runs",
+      "seen": "2026-12-09",
+      "observed": "worked in the coneflower runs; 9 Dec 2026 great blue lobelia: guessed address gt_bl_lobelia.htm gave 404; the working address is /wetland/plants/gb_lobeliax.htm",
       "worksInstead": null,
       "humanNeeds": null
     },
@@ -173,8 +173,8 @@
       "reputable": false,
       "access": "ok",
       "cause": null,
-      "seen": "2026-11-26",
-      "observed": "worked in the coneflower runs",
+      "seen": "2026-12-09",
+      "observed": "worked in the coneflower runs; 9 Dec 2026 great blue lobelia: guessed address /flower/great-blue-lobelia gave 404; the working address is /flower/blue-lobelia",
       "worksInstead": null,
       "humanNeeds": null
     },
@@ -228,8 +228,8 @@
       "reputable": true,
       "access": "sometimes-blocked",
       "cause": "tool-limit",
-      "seen": "2026-11-29",
-      "observed": "returned an empty page twice to the fetch tool; very slow to load even for the owner; 29 Nov 2026 USDA wild bergamot plant guide (cs_mofi.pdf) copy came back empty",
+      "seen": "2026-12-09",
+      "observed": "returned an empty page twice to the fetch tool; very slow to load even for the owner; 29 Nov 2026 USDA wild bergamot plant guide (cs_mofi.pdf) copy came back empty; 9 Dec 2026 great blue lobelia: the 2008 Missouri Botanical Garden plant finder copy returned an empty page; search snippet only",
       "worksInstead": null,
       "humanNeeds": "a screenshot of the plant page"
     },
@@ -439,6 +439,39 @@
       "cause": "site-block",
       "seen": "2026-11-30",
       "observed": "connection refused",
+      "worksInstead": null,
+      "humanNeeds": null
+    },
+    {
+      "host": "www.mountvernon.org",
+      "kind": "historic garden plant finder",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "site-block",
+      "seen": "2026-12-09",
+      "observed": "9 Dec 2026 great blue lobelia: plant finder page returned 403",
+      "worksInstead": null,
+      "humanNeeds": "plant finder page text for great blue lobelia"
+    },
+    {
+      "host": "www.journals.uchicago.edu",
+      "kind": "publisher",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "site-block",
+      "seen": "2026-12-09",
+      "observed": "9 Dec 2026 great blue lobelia: two pollination journal pages (doi 10.1086/718386 and 688961) returned 403",
+      "worksInstead": null,
+      "humanNeeds": "Johnston 1991 and other pollination papers (flower duration)"
+    },
+    {
+      "host": "apps.allencentennialgarden.wisc.edu",
+      "kind": "university garden",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "tool-limit",
+      "seen": "2026-12-09",
+      "observed": "9 Dec 2026 great blue lobelia: page returned navigation only, no plant text",
       "worksInstead": null,
       "humanNeeds": null
     }
