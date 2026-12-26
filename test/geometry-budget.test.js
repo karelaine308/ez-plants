@@ -173,6 +173,12 @@ const RECORDED = Object.freeze({
   // path for every organ kind it has.
   echinacea: { triangles: [8172, 4340, 2206], draws: [3, 3, 3] },
 
+  // Nodding onion: herbaceous, no wood, so its stalks are an instanced kind and
+  // the umbels would float without them. A flower is one instance (stalk, bell
+  // and stamens): 33 triangles at band 0, then about 8 and 3, every flower kept
+  // at every band; leaves are a 16-triangle blade, then 6 and 4.
+  allium: { triangles: [18143, 4819, 2506], draws: [3, 3, 3] },
+
   // Three parts at every band for the reason Echinacea gives above: a
   // herbaceous plant has no wood, so its stems are an instanced kind, and
   // dropping them past band 0 leaves the arrays floating 1.8 m up in the air

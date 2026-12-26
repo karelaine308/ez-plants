@@ -272,6 +272,11 @@ const PEAKS = Object.freeze({
     triangles: [12012, 3820, 1856],
     draws: [3, 3, 3],
   },
+  // Nodding onion: swept over ages 3, 5 and 8 every tenth day on the budget
+  // seed; the worst is the clump in full flower (about 17 umbels of 25 bells).
+  // Across 17 seeds the most was 24,446 / 6,568 / 3,466. Herbaceous, so three
+  // draws at every band.
+  allium: { age: 5, day: 215, triangles: [18399, 4915, 2570], draws: [3, 3, 3] },
   // Swept over ages 3, 5 and 8, every fifth day on the budget seed, and eight
   // seeds at ages 5, 8 and 12 (the model holds its age-8 size after that):
   // worst on day 70 at age 8, when last year's stalks still lie as litter, the

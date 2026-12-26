@@ -27,6 +27,9 @@ import {
   FISTULOSA_SOURCES,
   AUREA_PROFILE,
   AUREA_SOURCES,
+  Allium,
+  CERNUUM_PROFILE,
+  CERNUUM_SOURCES,
   LYNWOOD_PROFILE,
   LYNWOOD_SOURCES,
   MALEPARTUS_PROFILE,
@@ -1264,6 +1267,79 @@ export const PLANTS = Object.freeze({
     create(state) {
       return new LobeliaSiphilitica({
         seed: state.seed ?? 1812,
+        leafWind: state.leafWind,
+        maxYears: 20,
+        ageYears: state.age,
+        dayOfYear: state.day,
+        seasonProfile: state.phenologyProfile,
+      });
+    },
+  }),
+
+  'allium-cernuum': Object.freeze({
+    id: 'allium-cernuum',
+    label: 'Nodding onion',
+    labelPl: 'Nodding onion',
+    cultivar: 'Species',
+    species: CERNUUM_PROFILE.species,
+    kicker: 'Garden digital twin · Sproutline',
+    profile: CERNUUM_PROFILE,
+    sources: CERNUUM_SOURCES,
+    defaults: Object.freeze({ age: 5, day: 213 }),
+    maxYears: 20,
+    size: Object.freeze({
+      heightM: CERNUUM_PROFILE.architecture.heightByAgeM[5],
+      radiusM: CERNUUM_PROFILE.architecture.clumpWidthByAgeM[5] / 2,
+    }),
+    bedRadiusM: 0.15,
+    // Close views on the tallest open umbel.
+    focusViews: Object.freeze([
+      ['head', 'Umbel'],
+      ['head-side', 'Umbel side'],
+      ['head-top', 'Umbel top'],
+    ]),
+    profileControl: Object.freeze({
+      key: 'seasonProfile',
+      label: 'Season timing',
+      options: Object.freeze([
+        ['typical', 'Typical'],
+        ['early', 'Early'],
+        ['late', 'Late'],
+      ]),
+    }),
+    seasons: Object.freeze([
+      { label: 'Winter seed heads', day: 20 },
+      { label: 'New blades', day: 100 },
+      { label: 'Hooked buds', day: 170 },
+      { label: 'Peak bloom', day: 213 },
+      { label: 'Capsules', day: 258 },
+      { label: 'Autumn', day: 300 },
+    ]),
+    stats: Object.freeze([
+      { key: 'visibleStems', label: 'Stalks' },
+      { key: 'visibleHeads', label: 'Umbels' },
+      { key: 'visibleOpenHeads', label: 'Open umbels' },
+      { key: 'visibleFlowers', label: 'Open bells' },
+      { key: 'visibleSeedHeads', label: 'Seed heads' },
+      { key: 'visibleLeaves', label: 'Leaves' },
+      { key: 'visibleLitterLeaves', label: 'Litter leaves' },
+    ]),
+    yieldLine: Object.freeze({
+      label: 'Modelled height × spread',
+      key: 'dimensions',
+      unit: 'm',
+      format: (value) =>
+        value
+          ? `${value.heightM.toFixed(2)} × ${value.spreadM.toFixed(2)} m`
+          : '—',
+      note: 'Each bell is one instance on its own short stalk; its tips close for buds and capsules.',
+    }),
+    actions: Object.freeze([]),
+    modelNote:
+      '<strong>A grassy clump under hooked stalks.</strong> Flat strap leaves rise from one tight base. Leafless stalks bend into a hook and hang a loose half globe of small lilac-pink bells, mid June to early September. The dry seed heads stand into March.',
+    create(state) {
+      return new Allium({
+        seed: state.seed ?? 1756,
         leafWind: state.leafWind,
         maxYears: 20,
         ageYears: state.age,
