@@ -21,6 +21,9 @@ import {
   Lavender,
   Lobelia,
   LobeliaSiphilitica,
+  Verbena,
+  STRICTA_PROFILE,
+  STRICTA_SOURCES,
   LIMELIGHT_PROFILE,
   LIMELIGHT_SOURCES,
   FISTULOSA_PROFILE,
@@ -1333,6 +1336,80 @@ export const PLANTS = Object.freeze({
     create(state) {
       return new Packera({
         seed: state.seed ?? 1798,
+        leafWind: state.leafWind,
+        maxYears: 20,
+        ageYears: state.age,
+        dayOfYear: state.day,
+        seasonProfile: state.phenologyProfile,
+      });
+    },
+  }),
+  'verbena-stricta': Object.freeze({
+    id: 'verbena-stricta',
+    label: 'Hoary vervain',
+    labelPl: 'Hoary vervain',
+    cultivar: 'Species',
+    species: STRICTA_PROFILE.species,
+    kicker: 'Garden digital twin · Sproutline 07',
+    profile: STRICTA_PROFILE,
+    sources: STRICTA_SOURCES,
+    defaults: Object.freeze({ age: 3, day: 193 }),
+    maxYears: 20,
+    size: Object.freeze({
+      heightM: STRICTA_PROFILE.architecture.matureHeightM,
+      radiusM: STRICTA_PROFILE.architecture.matureRadiusM,
+    }),
+    bedRadiusM: 0.3,
+    // Close views the plant aims by itself: one spike from the side, from above, one flower.
+    focusViews: Object.freeze([
+      ['head-side', 'Head side'],
+      ['head-top', 'Head top'],
+      ['flower', 'Flower'],
+      ['leaf', 'Leaf'],
+    ]),
+    profileControl: Object.freeze({
+      key: 'seasonProfile',
+      label: 'Season timing',
+      options: Object.freeze([
+        ['typical', 'Typical'],
+        ['early', 'Early'],
+        ['late', 'Late'],
+      ]),
+    }),
+    seasons: Object.freeze([
+      { label: 'Winter stems', day: 20 },
+      { label: 'Emerging', day: 125 },
+      { label: 'Leafy stems', day: 150 },
+      { label: 'First flowers', day: 170 },
+      { label: 'Peak bloom', day: 193 },
+      { label: 'Late spikes', day: 245 },
+      { label: 'Seed spikes', day: 290 },
+      { label: 'Dry stems', day: 330 },
+    ]),
+    stats: Object.freeze([
+      { key: 'visibleStems', label: 'Stems' },
+      { key: 'visibleHeads', label: 'Spikes' },
+      { key: 'visibleFlowers', label: 'Open flowers' },
+      { key: 'visibleFlowerBuds', label: 'Unopened buds' },
+      { key: 'visibleCapsules', label: 'Capsules' },
+      { key: 'visibleLitterLeaves', label: 'Litter leaves' },
+    ]),
+    yieldLine: Object.freeze({
+      label: 'Modelled height × spread',
+      key: 'dimensions',
+      unit: 'm',
+      format: (value) =>
+        value
+          ? `${value.heightM.toFixed(2)} × ${value.spreadM.toFixed(2)} m`
+          : '—',
+      note: 'Each flower is one instance: corolla, capsule and bud in one; a spike is rings of them.',
+    }),
+    actions: Object.freeze([]),
+    modelNote:
+      '<strong>A short-lived taproot clump of square, hairy, opposite-leaved stems.</strong> Each stem branches near the top into a candelabra of narrow spikes whose lavender flowers open in a climbing ring from the bottom up over dark plum buds and a gray-green fuzzy tip, from June into September, leaving green then brown capsules below. The stems stand through winter with gray curled leaves clinging until the gardener cuts them in April; new shoots come up through the litter.',
+    create(state) {
+      return new Verbena({
+        seed: state.seed ?? 1812,
         leafWind: state.leafWind,
         maxYears: 20,
         ageYears: state.age,

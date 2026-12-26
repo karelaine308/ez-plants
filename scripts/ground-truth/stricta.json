@@ -1,0 +1,877 @@
+{
+  "plant": "verbena",
+  "peakAge": 3,
+  "peakDay": 193,
+  "stats": {
+    "heads": "visibleHeads",
+    "flowers": "visibleFlowers",
+    "stems": "visibleStems",
+    "seedHeads": "visibleSeedHeads",
+    "height": "dimensions.heightM",
+    "spread": "dimensions.spreadM",
+    "litterLeaves": "visibleLitterLeaves"
+  },
+  "sources": [
+    {
+      "id": "owner",
+      "name": "Karen's chart rows and decisions (303 AC Bed sheet 29 Nov 2026; drip line bed row)",
+      "url": "(owner supplied, no URL)",
+      "reputable": true,
+      "shows": "2-4 ft, full sun, dry to medium, Jun-Sep, purple; drip line row 24-48 in, full sun to part shade, medium to dry, June-September, blue-purple; jug 4 seed sown 11/28/2026; plug convention age 0; never model a cleanup",
+      "license": "page text, not copied; photographs viewed in the browser pane only, never downloaded",
+      "published": "2026-11-29",
+      "checked": "2026-12-10",
+      "status": "owner decisions; the two rows disagree on moisture and light, see report",
+      "tier": "reputable"
+    },
+    {
+      "id": "ncsu",
+      "name": "NC State Extension Gardener Plant Toolbox, Verbena stricta",
+      "url": "https://plants.ces.ncsu.edu/plants/verbena-stricta/common-name/hoary-vervain/",
+      "reputable": true,
+      "shows": "height 2-4 ft, width 1.5-2 ft, full sun, medium to dry, zones 4a-8b, spikes up to 8 in, flowers 1/4 in, only a few open at a time, blooms 6 weeks mid to late summer, blooms second year from seed, clump-forming and self-seeding, host plant for common buckeye, four brown nutlets, leaves gray-green and stalkless, stems green to reddish with white hairs",
+      "license": "page text, not copied; photographs viewed in the browser pane only, never downloaded",
+      "published": "undated",
+      "checked": "2026-12-10",
+      "status": "READ (page text in the browser pane and by fetch)",
+      "tier": "reputable"
+    },
+    {
+      "id": "lbj",
+      "name": "Lady Bird Johnson Wildflower Center, Verbena stricta (VEST)",
+      "url": "https://www.wildflower.org/plants/result.php?id_plant=VEST",
+      "reputable": true,
+      "shows": "1-6 ft, Jul-Sep, purple, sun, dry, sandy soils, lavender to blue flowers in a ring halfway down the spike, common buckeye larval host, OH listed in distribution but not named in the native-range sentence, Duration listed as Annual (conflicts with every other source)",
+      "license": "page text, not copied; photographs viewed in the browser pane only, never downloaded",
+      "published": "record modified 2026-06-23",
+      "checked": "2026-12-10",
+      "status": "READ (fetch, quoted fields)",
+      "tier": "reputable"
+    },
+    {
+      "id": "bwsr",
+      "name": "Minnesota Board of Water and Soil Resources, October 2024 Featured Plant, Hoary vervain",
+      "url": "https://bwsr.state.mn.us/sites/default/files/2024-09/featured_plant_october_2024_hoary_vervain.pdf",
+      "reputable": true,
+      "shows": "2-4 ft stems, flowers late July into September, hairy square stems, opposite coarsely toothed oval leaves with short or no stalks, light purple five-petaled flowers opening bottom up, reproduces abundantly by seed, deep taproots difficult to transplant, larval host of common eupithecia and fine-lined sallow moths (buckeye not named), verbena bees specialists, compares blue vervain",
+      "license": "page text, not copied; photographs viewed in the browser pane only, never downloaded",
+      "published": "2024-10 (October 2024 featured plant)",
+      "checked": "2026-12-10",
+      "status": "READ (PDF text read with pdftotext from the copy the fetch tool saved)",
+      "tier": "reputable"
+    },
+    {
+      "id": "mnwf",
+      "name": "Minnesota Wildflowers, Verbena stricta (Hoary Vervain)",
+      "url": "https://www.minnesotawildflowers.info/flower/hoary-vervain",
+      "reputable": false,
+      "shows": "1-3 ft, June-September, 1/2 in purple to blue-violet flowers sometimes rose pink or white, opposite leaves 2-3 in, tends to grow in clumps, compares blue vervain; photographs of winter stand (2013-11-30, 2009), young stems (2007-06-20), whole plant in flower (2010), garden plant (2001), leaf (2006-08-28)",
+      "license": "page text, not copied; photographs viewed in the browser pane only, never downloaded",
+      "published": "undated (copyright 2006-2026)",
+      "checked": "2026-12-10",
+      "status": "READ (fetch and curl re-check); photographs viewed in the browser pane",
+      "tier": "second tier"
+    },
+    {
+      "id": "ilwf",
+      "name": "Illinois Wildflowers, Hoary Vervain (mobile address)",
+      "url": "https://m.illinoiswildflowers.info/prairie/plantx/hry_vervainx.htm",
+      "reputable": false,
+      "shows": "short-lived perennial to about 3.5 ft, spikes 1-8 in, flowers about 1/4 in or a little wider, pink or lavender usually lavender, relatively few open at once, hairy and bitter foliage rarely eaten by mammals, taproot may send up multiple stems, reseeds, full sun, mesic to dry",
+      "license": "page text, not copied; photographs viewed in the browser pane only, never downloaded",
+      "published": "undated",
+      "checked": "2026-12-10",
+      "status": "READ (fetch and curl re-check)",
+      "tier": "second tier"
+    },
+    {
+      "id": "ksw",
+      "name": "Kansas Wildflowers and Grasses, Woolly verbena (Verbena stricta)",
+      "url": "https://kswildflower.org/plants/verbena-stricta",
+      "reputable": false,
+      "shows": "1-5 ft, June-September, spikes to 12 in, corollas 1/3 in wide, 5 lobes, leaves sessile 1-4 in, 4 nutlets grayish brown, roots to 12 ft, cattle avoid it",
+      "license": "page text, not copied; photographs viewed in the browser pane only, never downloaded",
+      "published": "last updated 2026-07-15",
+      "checked": "2026-12-10",
+      "status": "READ (fetch and curl re-check)",
+      "tier": "second tier"
+    },
+    {
+      "id": "ohiodnr",
+      "name": "Ohio DNR Division of Natural Areas, Ohio Native Summer Wildflower Checklist (4 page PDF)",
+      "url": "https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/natural-areas/Wildflowers/wildflowerchecklist-summer.pdf",
+      "reputable": true,
+      "shows": "lists Hoary Vervain (Verbena stricta) under BLUE-PURPLE FLOWERS in a checklist of Ohio native summer wildflowers (bloom period June to August for the list); open (grassland) habitat marker only, no rare marker; Blue Vervain (Verbena hastata) listed with wetland and open markers",
+      "license": "page text, not copied; photographs viewed in the browser pane only, never downloaded",
+      "published": "file dated 2022-06-15",
+      "checked": "2026-12-10",
+      "status": "READ (text by pdftotext, habitat markers read from a rendered page of the fetch-saved copy)",
+      "tier": "reputable"
+    },
+    {
+      "id": "osu-hastata",
+      "name": "Ohio State University Weed Guide, Blue Vervain (Verbena hastata)",
+      "url": "https://weedguide.cfaes.osu.edu/singlerecord.asp?id=106",
+      "reputable": true,
+      "shows": "blue vervain stems 2-7 ft, leaves 2-6 in lance-shaped serrated rough, flowers about 1/8 in usually blue, native, range includes all of Ohio (for the later blue vervain profile; hoary vervain not on this page)",
+      "license": "page text, not copied; photographs viewed in the browser pane only, never downloaded",
+      "published": "undated (copyright 2026)",
+      "checked": "2026-12-10",
+      "status": "READ (fetch, quoted)",
+      "tier": "reputable"
+    },
+    {
+      "id": "mdc-hastata",
+      "name": "Missouri Department of Conservation Field Guide, Blue Vervain",
+      "url": "https://mdc.mo.gov/discover-nature/field-guide/blue-vervain",
+      "reputable": true,
+      "shows": "blue vervain to 5 ft, leaves on short distinct petioles, lance-shaped to ovate, blooms June-October; hoary vervain has stalkless broadly ovate densely hairy leaves",
+      "license": "page text, not copied; photographs viewed in the browser pane only, never downloaded",
+      "published": "undated",
+      "checked": "2026-12-10",
+      "status": "READ (fetch and curl re-check)",
+      "tier": "reputable"
+    },
+    {
+      "id": "tnyards",
+      "name": "University of Tennessee Institute of Agriculture, Tennessee Smart Yards, Verbena stricta",
+      "url": "https://tnyards.utk.edu/?p=1097",
+      "reputable": true,
+      "shows": "2-4 ft, blue-lavender, summer into fall, blooms second year after seeding, generally short-lived but self-seeds and may form colonies, full to part sun, medium to dry, larval food for buckeye",
+      "license": "page text, not copied; photographs viewed in the browser pane only, never downloaded",
+      "published": "2021-02-09",
+      "checked": "2026-12-10",
+      "status": "READ (fetch, twice)",
+      "tier": "reputable"
+    },
+    {
+      "id": "prairiemoon",
+      "name": "Prairie Moon Nursery, Hoary Vervain (nursery)",
+      "url": "https://www.prairiemoon.com/verbena-stricta-hoary-vervain",
+      "reputable": false,
+      "shows": "2 ft, Jun-Sep, spikes persist 4-6 weeks usually July and August, full or partial sun, medium-dry to dry, rather short-lived perennial that may dwindle after 3-4 years, spacing 10-12 in, zones 3-8; gallery photographs: potted plug, spike close-ups, seed nutlets with coin, whole plant in flower, fall-winter seed heads",
+      "license": "page text, not copied; photographs viewed in the browser pane only, never downloaded",
+      "published": "undated",
+      "checked": "2026-12-10",
+      "status": "READ (fetch and curl re-check except the Deer Resistant line, which curl did not find); photographs viewed in the browser pane",
+      "tier": "second tier"
+    },
+    {
+      "id": "wildones-fr",
+      "name": "Wild Ones Front Range, Verbena stricta plant sheet (PDF)",
+      "url": "https://frontrange.wildones.org/wp-content/images/sites/105/2025/06/Verbena-stricta-full-page-Reduced-File-Size.pdf",
+      "reputable": true,
+      "shows": "2-4 ft, spread 1-2 ft, perennial, cold stratify 2-5 months (Colorado chapter; native region listed as western states)",
+      "license": "page text, not copied; photographs viewed in the browser pane only, never downloaded",
+      "published": "2024 (copyright 2024; uploaded 2025-06)",
+      "checked": "2026-12-10",
+      "status": "READ (pdftotext of the fetch-saved copy)",
+      "tier": "reputable"
+    },
+    {
+      "id": "rhs",
+      "name": "Royal Horticultural Society, Verbena stricta (UK garden conditions)",
+      "url": "https://www.rhs.org.uk/plants/86627/verbena-stricta/details",
+      "reputable": true,
+      "shows": "to about 1 m, spread 0.5-1 m, time to maturity 2-5 years, flowers July-August, moist but well-drained, any pH, cut back to ground level in early spring, may self-seed prolifically (UK, an outlier for moisture)",
+      "license": "page text, not copied; photographs viewed in the browser pane only, never downloaded",
+      "published": "undated",
+      "checked": "2026-12-10",
+      "status": "READ (fetch)",
+      "tier": "reputable"
+    },
+    {
+      "id": "cbg",
+      "name": "Chicago Botanic Garden Plant Finder, Verbena stricta (archived copy)",
+      "url": "https://www.chicagobotanic.org/plant-information/plant-finder/verbena-stricta-hoary-vervain",
+      "reputable": true,
+      "shows": "4 ft, May-October, full sun, dry to moderate, zones 4-7, blue-purple, attracts butterflies; page says content captured before February 2022 and no longer updated",
+      "license": "page text, not copied; photographs viewed in the browser pane only, never downloaded",
+      "published": "captured before 2022-02",
+      "checked": "2026-12-10",
+      "status": "READ (fetch)",
+      "tier": "reputable"
+    },
+    {
+      "id": "audubon",
+      "name": "National Audubon Society Native Plants database, Hoary Vervain",
+      "url": "https://www.audubon.org/native-plants/species/hoary-vervain",
+      "reputable": true,
+      "shows": "attributes Butterflies and Caterpillars; birds thought to attract by family (seed and insect use not separated); status text 'May not be native' with no Ohio-specific information",
+      "license": "page text, not copied; photographs viewed in the browser pane only, never downloaded",
+      "published": "undated",
+      "checked": "2026-12-10",
+      "status": "READ (fetch)",
+      "tier": "reputable"
+    },
+    {
+      "id": "gobotany",
+      "name": "Native Plant Trust Go Botany, Verbena stricta (New England)",
+      "url": "https://gobotany.nativeplanttrust.org/species/Verbena/stricta/",
+      "reputable": true,
+      "shows": "stem upright or angled outwards, leaves in pairs 30-100 mm, petals blue to purple 2-5 mm, 20-120 cm tall, fruit a dry schizocarp (a corolla limb 7-9 mm is quoted in a comparison whose subject is unclear)",
+      "license": "page text, not copied; photographs viewed in the browser pane only, never downloaded",
+      "published": "undated",
+      "checked": "2026-12-10",
+      "status": "READ (fetch)",
+      "tier": "reputable"
+    },
+    {
+      "id": "mosu",
+      "name": "Missouri State University (P. Trewatha page), Hoary Vervain",
+      "url": "https://ag.missouristate.edu/PBTrewatha/hoary-vervain.htm",
+      "reputable": true,
+      "shows": "short-lived perennial 3-5 ft, narrow upright racemes, blue or purple sometimes white, broader more hairy leaves and less blue flowers than blue vervain",
+      "license": "page text, not copied; photographs viewed in the browser pane only, never downloaded",
+      "published": "undated (copyright 2025)",
+      "checked": "2026-12-10",
+      "status": "READ (fetch)",
+      "tier": "reputable"
+    },
+    {
+      "id": "inat-taxon",
+      "name": "iNaturalist API, taxon search for Verbena stricta (id 63319, hoary vervain, species)",
+      "url": "https://api.inaturalist.org/v1/taxa?q=Verbena%20stricta&rank=species",
+      "reputable": true,
+      "shows": "taxon id 63319 confirmed by name; Ohio place id 31 confirmed by name 'Ohio'",
+      "license": "page text, not copied; photographs viewed in the browser pane only, never downloaded",
+      "published": "retrieved 2026-12-10",
+      "checked": "2026-12-10",
+      "status": "READ (API)",
+      "tier": "reputable"
+    },
+    {
+      "id": "inat-bloom",
+      "name": "iNaturalist API weekly histogram, taxon 63319, place 31, Flowering annotation (term 12 value 13)",
+      "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=63319&place_id=31&term_id=12&term_value_id=13&date_field=observed&interval=week_of_year",
+      "reputable": true,
+      "shows": "43 flowering-annotated observations in Ohio, all years to 2026-12-10; 14 in 2021-2025",
+      "license": "page text, not copied; photographs viewed in the browser pane only, never downloaded",
+      "published": "observed: all years to 2026-12-10; five complete years 2021-2025",
+      "checked": "2026-12-10",
+      "status": "READ (API); weekly sum 43 equals the API total_results 43; five-year sum 14 equals total 14",
+      "tier": "reputable"
+    },
+    {
+      "id": "photo-redbutte",
+      "name": "Wikimedia Commons, Verbena stricta at Red Butte Garden, Salt Lake City, 2015-07-09 (4 frames: 2967, 2968, 2970, 2972, andrey zharkikh)",
+      "url": "https://commons.wikimedia.org/wiki/Category:Verbena_stricta",
+      "reputable": false,
+      "shows": "cultivated garden; young stem with spike elongating and one flower open; leaf close-up; ring of three flowers with buds above",
+      "license": "page text, not copied; photographs viewed in the browser pane only, never downloaded",
+      "published": "2015-07-09",
+      "checked": "2026-12-10",
+      "status": "VIEWED (thumbnail addresses opened in the browser pane); not copied",
+      "tier": "second tier"
+    },
+    {
+      "id": "photo-lublin",
+      "name": "Wikimedia Commons, Verbena stricta kz01 and kz02, UMCS Botanical Garden, Lublin, 2017-09-29",
+      "url": "https://commons.wikimedia.org/wiki/File:Verbena_stricta_kz01.jpg",
+      "reputable": true,
+      "shows": "botanical garden, late September: spike with a ring of about 6 open lilac flowers, dark red-purple buds above, green calyces and brown beaded spent spikes below",
+      "license": "page text, not copied; photographs viewed in the browser pane only, never downloaded",
+      "published": "2017-09-29",
+      "checked": "2026-12-10",
+      "status": "VIEWED (thumbnail address opened in the browser pane); not copied",
+      "tier": "reputable"
+    },
+    {
+      "id": "photo-glacial",
+      "name": "Wikimedia Commons, Hoary vervain in bloom at Glacial Ridge NWR (USFWS), 2012-07-25",
+      "url": "https://commons.wikimedia.org/wiki/File:Hoary_vervain_in_bloom_at_Glacier_Ridge_NWR.jpg",
+      "reputable": true,
+      "shows": "wild stand, multi-stem clumps in flower, leaves up the whole stem",
+      "license": "page text, not copied; photographs viewed in the browser pane only, never downloaded",
+      "published": "2012-07-25",
+      "checked": "2026-12-10",
+      "status": "VIEWED (thumbnail address opened in the browser pane); not copied",
+      "tier": "reputable"
+    },
+    {
+      "id": "owner-2026-12-24",
+      "name": "Karen's own plants, her words 24 Dec 2026",
+      "url": "(owner supplied, no URL)",
+      "reputable": true,
+      "tier": "reputable",
+      "shows": "planted from plugs in 2025; first bloomed in 2026 (planting year no bloom, second season bloom); grows in PART SHADE in her yard; no photographs of her own plants; her bloom end is later in September",
+      "license": "page text, not copied; photographs viewed in the browser pane only, never downloaded",
+      "published": "2026-12-24",
+      "checked": "2026-12-24",
+      "status": "owner facts (not a source of counts)"
+    },
+    {
+      "id": "morton",
+      "name": "The Morton Arboretum, Hoary vervain plant page",
+      "url": "https://mortonarb.org/?p=607716",
+      "reputable": true,
+      "tier": "reputable",
+      "shows": "2 to 4 ft tall and 1.5 to 2 ft wide, full sun (6 hours), medium to dry well-drained soil, deer and rabbit resistant, host for common buckeye larvae, spreads by self-seeding, blooms late spring to early fall",
+      "license": "page text, not copied; photographs viewed in the browser pane only, never downloaded",
+      "published": "undated",
+      "checked": "2026-12-24",
+      "status": "READ (fetch, quoted)"
+    },
+    {
+      "id": "keweenaw-wildones",
+      "name": "Wild Ones Keweenaw (Michigan) plant sheet and page, Hoary Vervain",
+      "url": "https://keweenaw.wildones.org/?p=8641",
+      "reputable": true,
+      "tier": "reputable",
+      "shows": "full sun, sand or loam, dry to medium, 2 to 4 ft, July to September, zones 3-8, lavender, spacing 1 ft, deer resistant ('deer tend to give it a pass'), common buckeye host (sheet), will reseed but not aggressive",
+      "license": "page text, not copied; photographs viewed in the browser pane only, never downloaded",
+      "published": "page undated; sheet PDF https://keweenaw.wildones.org/wp-content/uploads/sites/84/2026/06/Hoary-Vervain.pdf uploaded 2026-06",
+      "checked": "2026-12-24",
+      "status": "READ (page by fetch; PDF by pdftotext of the fetch-saved copy)"
+    },
+    {
+      "id": "prairienursery",
+      "name": "Prairie Nursery (Wisconsin), Hoary Vervain",
+      "url": "https://www.prairienursery.com/hoary-vervain-verbena-stricta.html",
+      "reputable": false,
+      "tier": "second tier",
+      "shows": "2 to 4 ft, July to September, full sun only (part shade not mentioned), dry to medium, deer resistant, leaves host food for common buckeye caterpillar, spacing 1 ft, blooms 4 to 6 weeks",
+      "license": "page text, not copied; photographs viewed in the browser pane only, never downloaded",
+      "published": "undated",
+      "checked": "2026-12-24",
+      "status": "READ (fetch, quoted)"
+    },
+    {
+      "id": "blazingstar",
+      "name": "Blazing Star Gardens, Hoary Vervain 12-pack of plugs (nursery)",
+      "url": "https://ladybug-tortoise-ghcn.squarespace.com/plants/p/hoary-vervain-verbena-stricta-native-plant-plugs",
+      "reputable": false,
+      "tier": "second tier",
+      "shows": "plugs 1.6 in wide by 3.2 in deep; 'often blooms the first year it's planted'; 2 ft; full sun, part shade; can be short-lived but re-seeds; spacing 12 in",
+      "license": "page text, not copied; photographs viewed in the browser pane only, never downloaded",
+      "published": "undated (listing sold out)",
+      "checked": "2026-12-24",
+      "status": "READ (fetch, quoted)"
+    },
+    {
+      "id": "growitbuildit",
+      "name": "Grow It Build It, Hoary Vervain A Beautiful Plant (garden blog)",
+      "url": "https://growitbuildit.com/hoary-vervain/",
+      "reputable": false,
+      "tier": "second tier",
+      "shows": "prefers full sun, in richer soil often shaded out by taller natives; a single plant often blooms six weeks; author's own blooms from July to mid August; seed heads stand into winter, cut below seed heads about a month after bloom ends, usually by October; short-lived perennial; winter-sown seedlings 2023 (no bloom date given); no spike counts",
+      "license": "page text, not copied; photographs viewed in the browser pane only, never downloaded",
+      "published": "undated (copyright 2026)",
+      "checked": "2026-12-24",
+      "status": "READ (fetch, twice)"
+    },
+    {
+      "id": "ritas",
+      "name": "Rita's Garden Path, Hoary Vervain (garden site)",
+      "url": "https://ritasgardenpath.com/plants/287473-hoary-vervain-verbena-stricta",
+      "reputable": false,
+      "tier": "second tier",
+      "shows": "full sun needed to bloom well and keep a compact upright habit; rich soil causes flopping; from seed usually blooms second season; 2 to 4 ft, spread 1.5 to 2 ft; zones 4-7",
+      "license": "page text, not copied; photographs viewed in the browser pane only, never downloaded",
+      "published": "undated",
+      "checked": "2026-12-24",
+      "status": "READ (fetch, quoted)"
+    },
+    {
+      "id": "eloisebutler",
+      "name": "Friends of Eloise Butler Wildflower Garden (Minneapolis), Hoary Vervain",
+      "url": "https://www.friendsofeloisebutler.org/pages/plants/hoaryvervain.html",
+      "reputable": false,
+      "tier": "second tier",
+      "shows": "up to 3+ ft; flowers 1/8 to 1/4 in; open individually bottom to top with only a few open at once; a few tall spikes branching from the top of the main stem, fewer than blue vervain; first noted in garden log 1 July 1914",
+      "license": "page text, not copied; photographs viewed in the browser pane only, never downloaded",
+      "published": "undated",
+      "checked": "2026-12-24",
+      "status": "READ (fetch, quoted)"
+    },
+    {
+      "id": "prairiemoon-plugs",
+      "name": "Prairie Moon Nursery, potted plants and plugs (same page as prairiemoon)",
+      "url": "https://www.prairiemoon.com/verbena-stricta-hoary-vervain",
+      "reputable": false,
+      "tier": "second tier",
+      "shows": "potted plants typically 4 to 9 months old when shipped (April to June spring); 3-packs in 2.5 in by 3.5 in pots, trays in 2 in by 5 in plugs; Deer Resistant listed under Advantages",
+      "license": "page text, not copied; photographs viewed in the browser pane only, never downloaded",
+      "published": "undated",
+      "checked": "2026-12-24",
+      "status": "READ (fetch, quoted)"
+    },
+    {
+      "id": "inat-wide",
+      "name": "iNaturalist API weekly histogram, taxon 63319, Flowering annotation, Ohio 31 + Indiana 20 + Michigan 29 + Pennsylvania 42 + Kentucky 26 + West Virginia 33 (supplemental)",
+      "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=63319&place_id=31,20,29,42,26,33&term_id=12&term_value_id=13&date_field=observed&interval=week_of_year",
+      "reputable": true,
+      "tier": "reputable",
+      "shows": "116 flowering observations all years, 61 in 2021-2025; place names confirmed by API (Indiana, Michigan, Pennsylvania, Kentucky, West Virginia); West Virginia 0, Kentucky 1, Pennsylvania 5",
+      "license": "page text, not copied; photographs viewed in the browser pane only, never downloaded",
+      "published": "observed: all years to 2026-12-24; five complete years 2021-2025",
+      "checked": "2026-12-24",
+      "status": "READ (API); weekly sums equal API totals (116 and 61)"
+    },
+    {
+      "id": "inat-photos",
+      "name": "iNaturalist photographs found through the API (dated, Ohio and neighbouring states), opened in the browser pane",
+      "url": "https://api.inaturalist.org/v1/observations?taxon_id=63319&place_id=31,20,29,42,26,33&photos=true&per_page=60",
+      "reputable": true,
+      "tier": "reputable",
+      "shows": "winter and spring frames: 2022-12-29 Morocco IN (research grade) standing seed spikes with gray curled dead leaves at the base; 2022-01-05 Hendricks Co IN and 2022-02-14 Indianapolis (needs ID) dead leaves hanging on stems, stems arching in snow; 2023-04-07 Portage IN (research grade) about 10 seed spikes still standing; 2024-03-06 Traverse City MI (research grade) cut stem with 7 to 8 spikes; 2022-05-28 Gary IN (research grade) new shoot rising beside last year's dark stems; 2024-11-02 Grand Rapids MI (research grade) leaves yellowing, dark spikes standing; 2026-04-24 Brown Co IN (needs ID) about 7 shoots from one clump; 2024-05-24 Carmel IN first-season garden plant; 2021-05-26 Kimmell IN single-stem seedling; 2025-11-02 Indiana Dunes late flowers on a side spike",
+      "license": "page text, not copied; photographs viewed in the browser pane only, never downloaded",
+      "published": "observed 2021-12 to 2026-11",
+      "checked": "2026-12-24",
+      "status": "VIEWED (photo addresses from the API opened in the browser pane; observation pages not opened; some identifications are needs ID)"
+    }
+  ],
+  "bloomData": {
+    "place": {
+      "name": "Ohio",
+      "inaturalistPlaceId": 31
+    },
+    "taxon": {
+      "name": "Verbena stricta",
+      "inaturalistTaxonId": 63319
+    },
+    "weeklyFloweringObservations": {
+      "23": 1,
+      "25": 1,
+      "26": 4,
+      "27": 7,
+      "28": 9,
+      "29": 5,
+      "30": 4,
+      "31": 8,
+      "32": 2,
+      "34": 1,
+      "37": 1
+    },
+    "weeklyFloweringObservationsLastFiveCompleteYears": {
+      "years": "2021-2025",
+      "weeks": {
+        "26": 2,
+        "27": 4,
+        "28": 1,
+        "29": 1,
+        "30": 1,
+        "31": 3,
+        "32": 1,
+        "37": 1
+      },
+      "byYear": {
+        "2021": {
+          "27": 1
+        },
+        "2022": {
+          "26": 1,
+          "29": 1
+        },
+        "2023": {
+          "27": 1,
+          "28": 1,
+          "31": 1,
+          "37": 1
+        },
+        "2024": {
+          "26": 1,
+          "30": 1,
+          "31": 1
+        },
+        "2025": {
+          "27": 2,
+          "31": 1,
+          "32": 1
+        }
+      }
+    },
+    "note": "Retrieved 2026-12-10 from the iNaturalist histogram (week_of_year, Flowering annotation). All-years weekly sum 43 equals the API total 43; five-year sum 14 equals its total 14. Only 43 flowering-annotated observations exist for Ohio (365 observations of any kind), so every weekly count is tiny; counts show when people post photographs, not how much is in bloom. Week numbers are iNaturalist's and may be off by one against floor((day-1)/7)+1. 39 of 43 observations fall in weeks 26-32 (late June to mid August); outliers at weeks 23, 25, 34 and 37. Round 2 (2026-12-24): rechecked the Ohio numbers, unchanged (43 and 14).",
+    "supplemental_wider": {
+      "places": [
+        {
+          "name": "Ohio",
+          "inaturalistPlaceId": 31
+        },
+        {
+          "name": "Indiana",
+          "inaturalistPlaceId": 20
+        },
+        {
+          "name": "Michigan",
+          "inaturalistPlaceId": 29
+        },
+        {
+          "name": "Pennsylvania",
+          "inaturalistPlaceId": 42
+        },
+        {
+          "name": "Kentucky",
+          "inaturalistPlaceId": 26
+        },
+        {
+          "name": "West Virginia",
+          "inaturalistPlaceId": 33
+        }
+      ],
+      "label": "SUPPLEMENTAL, not the main reference (Ohio-only is the main reference)",
+      "weeklyFloweringObservations": {
+        "23": 3,
+        "25": 4,
+        "26": 13,
+        "27": 17,
+        "28": 20,
+        "29": 12,
+        "30": 8,
+        "31": 14,
+        "32": 11,
+        "33": 4,
+        "34": 4,
+        "35": 2,
+        "37": 1,
+        "38": 1,
+        "39": 1,
+        "40": 1
+      },
+      "lastFiveCompleteYears": {
+        "years": "2021-2025",
+        "weeks": {
+          "23": 2,
+          "26": 10,
+          "27": 11,
+          "28": 8,
+          "29": 5,
+          "30": 4,
+          "31": 7,
+          "32": 5,
+          "33": 2,
+          "34": 3,
+          "35": 1,
+          "37": 1,
+          "38": 1,
+          "39": 1
+        }
+      },
+      "perStateAllYears": {
+        "Ohio": 43,
+        "Indiana": 43,
+        "Michigan": 24,
+        "Pennsylvania": 5,
+        "Kentucky": 1,
+        "West Virginia": 0
+      },
+      "note": "Retrieved 2026-12-24. Weekly sum 116 equals the API total 116; five-year sum 61 equals 61. Peak week 28 (20); 10 percent of the peak is 2, so the last week with at least 10 percent is week 35 (all years, 2 observations); for 2021-2025 the peak is week 27 (11) and the last week with at least 10 percent is week 34 (3). Single stragglers reach weeks 37-40 (Michigan week 39, Indiana weeks 38 and 40)."
+    }
+  },
+  "checks": [
+    {
+      "id": "height-mean",
+      "label": "Mature plant height, mean over seeds, in feet",
+      "type": "heightMean",
+      "tier": "gate",
+      "origin": "sourced (two independent reputable sources agree: NCSU and BWSR, plus Wild Ones Front Range, all 2-4 ft; the overlap of every reputable range is 2-3 ft, with Kansas 1-5, Illinois up to 3.5, LBJ up to 6 and Chicago Botanic Garden 4 as outliers)",
+      "sources": [
+        "ncsu",
+        "bwsr",
+        "wildones-fr",
+        "tnyards",
+        "mnwf",
+        "ilwf",
+        "ksw",
+        "lbj",
+        "cbg",
+        "owner"
+      ],
+      "params": {
+        "range": [
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "id": "height-max",
+      "label": "No plant taller than the tall end of the garden sources, in feet",
+      "type": "heightMax",
+      "tier": "advisory",
+      "origin": "sourced (Kansas 1-5 ft, Missouri State 3-5 ft; LBJ 1-6 ft is a wild-plant outlier). Tolerance: 5 ft",
+      "sources": [
+        "ksw",
+        "mosu",
+        "lbj"
+      ],
+      "params": {
+        "max": 5
+      }
+    },
+    {
+      "id": "no-spikes-age0",
+      "label": "Plug in its first season (age 0) shows no flower spikes at the peak day",
+      "type": "absent",
+      "tier": "gate",
+      "origin": "owner decision plus sourced: owner's own plugs planted 2025 did not bloom that year and bloomed in 2026 (24 Dec 2026); NCSU, University of Tennessee and Rita's say seed-grown plants bloom in the second year. One plug seller (Blazing Star Gardens, second tier) says plugs often bloom the first year; the owner's experience and the reputable sources are kept",
+      "sources": [
+        "owner-2026-12-24",
+        "ncsu",
+        "tnyards",
+        "ritas",
+        "blazingstar"
+      ],
+      "params": {
+        "age": 0,
+        "stats": [
+          "heads",
+          "flowers"
+        ]
+      }
+    },
+    {
+      "id": "spikes-mature",
+      "label": "Flower spikes per mature plant at the peak day (counted from photographs)",
+      "type": "ramp",
+      "tier": "advisory",
+      "origin": "counted from photo: about 7 (garden, Minnesota Wildflowers 2001), about 11 (Prairie Moon gallery, undated), about 7 (winter spikes, Minnesota Wildflowers 2013-11-30), about 8 (wild clump, Glacial Ridge 2012-07-25); median about 7, smallest about 5, largest about 11; a 2010 wild frame holds 25 or more spikes but may hold several plants. Tolerance: 5-12. Round 2: a cut stem photographed 2024-03-06 (Traverse City MI, iNaturalist) carries 7 to 8 spikes on one stem; about 10 standing spikes 2023-04-07 (Portage IN)",
+      "sources": [
+        "mnwf",
+        "prairiemoon",
+        "photo-glacial",
+        "inat-photos",
+        "eloisebutler"
+      ],
+      "params": {
+        "stat": "heads",
+        "ages": [
+          3
+        ],
+        "range": [
+          5,
+          12
+        ]
+      }
+    },
+    {
+      "id": "bloom-median",
+      "label": "Median flowering week (iNaturalist Ohio, thin sample)",
+      "type": "bloomPercentile",
+      "tier": "advisory",
+      "origin": "sourced (iNaturalist: all-years median week 28, 2021-2025 median week 27-28); tolerance 2 weeks. Only 43 observations (14 in the last five years), so advisory",
+      "sources": [
+        "inat-bloom"
+      ],
+      "params": {
+        "q": 0.5,
+        "tolerance": 2,
+        "weeks": [
+          23,
+          37
+        ]
+      }
+    },
+    {
+      "id": "bloom-end-inat",
+      "label": "Bloom end from the iNaturalist tail",
+      "type": "bloomEnd",
+      "tier": "advisory",
+      "origin": "sourced from the iNaturalist tail: the last week with at least 10 percent of the peak week is week 37 (9-15 Sep) in all years and in 2021-2025, each time resting on a single observation; weeks 31-32 carry the last solid counts. Tolerance: week 34 to 37",
+      "sources": [
+        "inat-bloom",
+        "bwsr",
+        "mnwf",
+        "ksw",
+        "prairiemoon",
+        "inat-wide"
+      ],
+      "params": {
+        "fraction": 0.1,
+        "range": [
+          34,
+          37
+        ]
+      }
+    },
+    {
+      "id": "bloom-end-owner",
+      "label": "Bloom end by the owner's chart (June to September)",
+      "type": "bloomEnd",
+      "tier": "gate",
+      "origin": "owner decision (24 Dec 2026: her bloom end is later in September, weeks 37 to 39; tolerance weeks 36 to 39). It is later than the iNaturalist solid tail (Ohio weeks 31-32, wider set weeks 34-35) and later than any page's wording ('into September'); only single stragglers reach weeks 37-40, so the sourced range is kept as its own advisory checks",
+      "sources": [
+        "owner-2026-12-24",
+        "owner",
+        "mnwf",
+        "ksw",
+        "prairiemoon",
+        "bwsr",
+        "inat-wide"
+      ],
+      "params": {
+        "fraction": 0.1,
+        "range": [
+          36,
+          39
+        ]
+      }
+    },
+    {
+      "id": "bloom-correlation",
+      "label": "Weekly shape against iNaturalist (timing only)",
+      "type": "bloomCorrelation",
+      "tier": "advisory",
+      "origin": "tolerance: minR 0.6 because the sample is 43 observations",
+      "sources": [
+        "inat-bloom"
+      ],
+      "params": {
+        "weeks": [
+          25,
+          37
+        ],
+        "minR": 0.6
+      }
+    },
+    {
+      "id": "winter-standing",
+      "label": "Seed spikes still standing in winter (day 20)",
+      "type": "winterStanding",
+      "tier": "advisory",
+      "origin": "counted from photo: 7 dark brown spikes standing on 2013-11-30 (Minnesota Wildflowers); about 10 spikes still standing 2023-04-07 (Portage IN, iNaturalist research grade); stems standing 2022-12-29, 2022-02-14 (arching in snow), 2025-02-01. Stems stand to early April at least; no source gives a breaking date. Tolerance: min 4",
+      "sources": [
+        "mnwf",
+        "prairiemoon",
+        "inat-photos",
+        "growitbuildit"
+      ],
+      "params": {
+        "stat": "seedHeads",
+        "day": 20,
+        "min": 4
+      }
+    },
+    {
+      "id": "winter-leaves",
+      "label": "Dead leaves held low on the stems or on the ground in winter",
+      "type": "winterLeaves",
+      "tier": "advisory",
+      "origin": "tolerance from photographs: gray, curled, woolly dead leaves cling to the stems and lie at the base from December to February (iNaturalist 2022-12-29 Morocco IN research grade; 2022-01-05 and 2022-02-14 Indiana, needs ID); no green basal rosette seen in any winter frame; no source for litter decay speed. Leaves hang on arching stems up to about half height, so maxHeightM is 0.5 (was 0.25 in round 1)",
+      "sources": [
+        "mnwf",
+        "inat-photos"
+      ],
+      "params": {
+        "day": 20,
+        "minCount": 6,
+        "maxHeightM": 0.5,
+        "minShare": 0.8
+      }
+    },
+    {
+      "id": "bloom-end-inat-wider",
+      "label": "Bloom end from the iNaturalist tail, wider set (SUPPLEMENTAL)",
+      "type": "bloomEnd",
+      "tier": "advisory",
+      "origin": "sourced, supplemental: Ohio+IN+MI+PA+KY+WV, last week with at least 10 percent of the peak week is week 35 (all years) and week 34 (2021-2025); tolerance week 33 to 36. Single stragglers reach weeks 37-40",
+      "sources": [
+        "inat-wide"
+      ],
+      "params": {
+        "fraction": 0.1,
+        "range": [
+          33,
+          36
+        ]
+      }
+    },
+    {
+      "id": "spikes-age1",
+      "label": "Plug in its second season (age 1) flowers (at least one spike) at the peak day",
+      "type": "ramp",
+      "tier": "gate",
+      "origin": "owner decision (her plugs bloomed in the second season, 2026). The count is not sourced for age 1; the upper end is the mature photo-count ceiling. Tolerance",
+      "sources": [
+        "owner-2026-12-24",
+        "ncsu"
+      ],
+      "params": {
+        "stat": "heads",
+        "ages": [
+          1
+        ],
+        "range": [
+          1,
+          12
+        ]
+      }
+    },
+    {
+      "id": "stems-age0",
+      "label": "Plug in its first season has one to two stems (shoots)",
+      "type": "ramp",
+      "tier": "advisory",
+      "origin": "counted from photo: 1 shoot in each of 5 young plants (iNaturalist 2024-05-24 Carmel IN bought garden plant, 2021-05-26 Kimmell IN, 2024-05-19 Avon OH, 2022-05-28 Gary IN, 2026-05-28 Fairborn OH); ages mostly unknown; tolerance 1 to 2",
+      "sources": [
+        "inat-photos"
+      ],
+      "params": {
+        "stat": "stems",
+        "ages": [
+          0
+        ],
+        "range": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": "winter-standing-april",
+      "label": "Seed spikes still standing in early April (day 97)",
+      "type": "winterStanding",
+      "tier": "advisory",
+      "origin": "counted from photo: about 10 spikes standing 2023-04-07 (Portage IN, iNaturalist research grade); single photograph. Tolerance: min 4",
+      "sources": [
+        "inat-photos"
+      ],
+      "params": {
+        "stat": "seedHeads",
+        "day": 97,
+        "min": 4
+      }
+    },
+    {
+      "id": "height-age5",
+      "label": "Height at age 5 (catalog reads age 5), mean over seeds, feet",
+      "type": "heightMean",
+      "tier": "gate",
+      "origin": "sourced: same sources as height-mean; the catalog reads mature height at age 5, so the thinned plant must stay in range",
+      "sources": [
+        "ncsu",
+        "bwsr",
+        "wildones-fr",
+        "tnyards"
+      ],
+      "params": {
+        "range": [
+          2,
+          4
+        ],
+        "age": 5
+      }
+    },
+    {
+      "id": "spread-mature",
+      "label": "Spread at age 3, mean over seeds, feet",
+      "type": "spreadRange",
+      "tier": "advisory",
+      "origin": "sourced (NCSU 1.5-2 ft, Wild Ones 1-2 ft; overlap 1.5-2 ft). Not blind: the builder had the report",
+      "sources": [
+        "ncsu",
+        "wildones-fr"
+      ],
+      "params": {
+        "range": [
+          1.5,
+          2
+        ]
+      }
+    }
+  ],
+  "note": "Draft by the research agent on 2026-12-10, written before any build. Ranges are sourced from the pages listed, not from a model. The stats map is left for the orchestrator. No check on stems per plant is included because no source gives stem counts and the photographs show spikes, not countable stems (see report, Needs a human). No check on flower width, spike length or open-flower share is included because the gate has no check type for them; the sourced numbers are in the report (spike 1-8 in, flower 1/4 to 1/3 in, ring of about 3 to 8 open flowers per spike). The two Karen rows disagree on moisture and light; no check depends on either. The owner decision for first-year bloom is pending, so no-spikes-age0 stays advisory. Round 2 (2026-12-24): the owner allowed second-tier sources (individual-run, nursery, blog); each source now carries tier reputable or second tier, and they are never averaged. Owner facts added: plugs planted 2025 first bloomed 2026, part shade, no photographs, bloom end later in September. No source gives stems or spikes by age for known-age plants, so only age 0 stems (5 photographs) and mature spikes are checked. The sequential-spike open share (see report) has no check type. Added by the orchestrator after the build: height-age5 and spread-mature (spread was in the builder's report, so it is not blind). Peak rule for this plant is the owner's (open share 10 to 25 percent of unspent flowers), not 9 in 10; the gate has no check for it, the plant's own test covers it.",
+  "visual": "Judged by eye on the board: colour of flower, bud and seed; leaf grey-green hairiness; spike shape with a ring of open flowers climbing; candelabra of several spikes at the top of each stem; leaves up the stem; winter stand of brown spikes with a few brown leaves at the base.",
+  "class": "Verbena",
+  "entry": "src/lib/plants/verbena/verbena.js"
+}

@@ -266,6 +266,25 @@ export {
   createCardinalisModel,
   evaluateCardinalisModel,
 } from './plants/lobelia/model.js';
+export { Verbena } from './plants/verbena/verbena.js';
+export {
+  STRICTA_PROFILE,
+  STRICTA_RENDER_ASSUMPTIONS,
+  STRICTA_SOURCES,
+} from './plants/verbena/stricta.js';
+export {
+  getVerbenaPhenology,
+  getVerbenaCareHints,
+  getVerbenaCalendar,
+  STRICTA_CALENDAR,
+  STRICTA_CALENDAR_PROVENANCE,
+  STRICTA_PHASE_ASSUMPTIONS,
+  STRICTA_SEASON_PROFILES,
+} from './plants/verbena/phenology.js';
+export {
+  createVerbenaModel,
+  evaluateVerbenaModel,
+} from './plants/verbena/model.js';
 export { Lateriflorum } from './plants/lateriflorum/lateriflorum.js';
 export {
   CALICO_PROFILE,

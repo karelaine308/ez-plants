@@ -266,6 +266,20 @@ const PEAKS = Object.freeze({
     triangles: [17077, 4284, 1486],
     draws: [3, 3, 3],
   },
+  // Hoary vervain, swept 2026-12 over seeds 'budget', seed-1, seed-3, seed-5,
+  // seed-8 and seed-12 at ages 3, 5 and 8, every fifth day (and ages 3, 4, 5 and
+  // 8 for 'budget'): heaviest at age 3 in late summer, when every flower of every
+  // spike is on the plant as a capsule, a faded or an open flower or a bud, about
+  // day 255. The heaviest of those seeds costs 13,762 / 4,368 / 2,258, inside the
+  // budget on every band; this entry is the ratchet's seed. Three draws at every
+  // band for the reason the sibling file gives (herbaceous, stems are a kind).
+  // Needs a re-sweep when the bloom dates or the flower count per spike move.
+  verbena: {
+    age: 3,
+    day: 200,
+    triangles: [23816, 6126, 3258],
+    draws: [3, 3, 3],
+  },
   monarda: {
     age: 5,
     day: 255,
