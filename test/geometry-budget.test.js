@@ -216,6 +216,16 @@ const RECORDED = Object.freeze({
   // Measured at age 5, day 230 on the ratchet's seed.
   'lobelia-siphilitica': { triangles: [2734, 828, 398], draws: [3, 3, 3] },
 
+  // Slender mountain mint: three parts at every band for the reason Echinacea
+  // gives above (herbaceous, no wood, so its stems are an instanced kind and the
+  // clusters would float over a clump of leaves without them). Up to about 60
+  // stems with about 110 clusters in all: a 70-triangle cluster at band 0 (flat
+  // dome, three crossed ball cards, four bracts, eight real ball tufts of three
+  // crossed cards; most balls, forks and flowers a texture), then 34 (four
+  // tufts) and 4; stems are 3-sided tubes, then cards; leaves are one-triangle
+  // fans of five needles, one in three and one in four drawn, larger, at the coarse bands.
+  pycnanthemum: { triangles: [19182, 7560, 3706], draws: [3, 3, 3] },
+
   // A light plant, about a third of the allowance at band 0: a clump of up to
   // 20 square stems with opposite leaf pairs, and about 62 heads at 146
   // triangles each (a calyx, 22 crossed tube cards, a 64-triangle seed ball with
