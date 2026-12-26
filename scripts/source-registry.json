@@ -53,7 +53,7 @@
       "access": "sometimes-blocked",
       "cause": "site-block",
       "seen": "2026-12-26",
-      "observed": "certificate error on both plant-finder addresses; only search snippets were read; certificate error twice on two addresses (Joe Pye review, 2026-11-27); 29 Nov 2026 wild bergamot: certificate error on an address the agent guessed from memory (agent error possible); 5 Dec 2026 cardinal flower: certificate error twice on the plant finder address from a search result (taxonid=278870); 9 Dec 2026 (golden ragwort): WebFetch certificate error again, but curl and the browser pane read the page; 9 Dec 2026 smooth blue aster page (kempercode g420): certificate error, so the site refused the agent again; the 2009 copy at webarchive.library.unt.edu returned empty; 25 Dec 2026 field pussytoes: certificate error in the fetch tool",
+      "observed": "certificate error on both plant-finder addresses; only search snippets were read; certificate error twice on two addresses (Joe Pye review, 2026-11-27); 29 Nov 2026 wild bergamot: certificate error on an address the agent guessed from memory (agent error possible); 5 Dec 2026 cardinal flower: certificate error twice on the plant finder address from a search result (taxonid=278870); 9 Dec 2026 (golden ragwort): WebFetch certificate error again, but curl and the browser pane read the page; 9 Dec 2026 smooth blue aster page (kempercode g420): certificate error, so the site refused the agent again; the 2009 copy at webarchive.library.unt.edu returned empty; 25 Dec 2026 field pussytoes: certificate error in the fetch tool; hoary vervain (Dec 2026): PlantFinder certificate error, tried twice",
       "worksInstead": "plantfinder.mobot.org (FullImageDisplay.aspx?documentid=<id> pages open in the browser pane); curl",
       "humanNeeds": "plant finder page text: height, spread, bloom, winter"
     },
@@ -85,8 +85,8 @@
       "reputable": true,
       "access": "sometimes-blocked",
       "cause": "unknown",
-      "seen": "2026-12-09",
-      "observed": "a native plant fact page came back empty; 9 Dec 2026 great blue lobelia: the native plants fact sheet PDF (Great_blue_lobelia.pdf) returned an empty fetch, and curl got an HTML page, not a PDF (refused or challenge); not retried by other means; 9 Dec 2026 smooth blue aster plant facts page https://www.canr.msu.edu/nativeplants/plant_facts/smooth_blue_aster empty to the fetch tool a third time (and its .../uploads/files/1Native_Plants_reupload/Smooth_blue_aster.pdf); the spread line came from the owner",
+      "seen": "2026-12-26",
+      "observed": "a native plant fact page came back empty; 9 Dec 2026 great blue lobelia: the native plants fact sheet PDF (Great_blue_lobelia.pdf) returned an empty fetch, and curl got an HTML page, not a PDF (refused or challenge); not retried by other means; 9 Dec 2026 smooth blue aster plant facts page https://www.canr.msu.edu/nativeplants/plant_facts/smooth_blue_aster empty to the fetch tool a third time (and its .../uploads/files/1Native_Plants_reupload/Smooth_blue_aster.pdf); the spread line came from the owner; hoary vervain (Dec 2026): plant_facts page empty via fetch, bot challenge via curl; not bypassed",
       "worksInstead": null,
       "humanNeeds": "height, spread, bloom, winter; height, spread, bloom, winter, first-flowering wording for smooth blue aster (seed 2nd-3rd year, plugs 1st-2nd)"
     },
@@ -602,8 +602,8 @@
       "reputable": true,
       "access": "sometimes-blocked",
       "cause": "site-block",
-      "seen": "2026-12-10",
-      "observed": "403 once for taxon 6398; not retried",
+      "seen": "2026-12-26",
+      "observed": "403 once for taxon 6398; not retried; hoary vervain (Dec 2026): page returned 403; only a search summary seen",
       "worksInstead": null,
       "humanNeeds": "the moth and butterfly host count for Solidago nemoralis"
     },
