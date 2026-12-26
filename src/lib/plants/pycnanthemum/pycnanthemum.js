@@ -5,6 +5,7 @@ import { PlantRenderer } from '../../plant-renderer.js';
 import { composeSegmentMatrix, makeBasisQuaternion, vector } from '../../plant-transforms.js';
 import { sharedTexture } from '../../shared-resources.js';
 import {
+  CLUSTER_ALPHA_TEST,
   CLUSTER_RUNGS,
   createClusterGeometry,
   createClusterBallTexture,
@@ -16,8 +17,12 @@ import { createTenuifoliumModel, evaluateTenuifoliumModel, LITTER_SHARE } from '
 import { TENUIFOLIUM_PROFILE } from './tenuifolium.js';
 
 const UP = new THREE.Vector3(0, 1, 0);
-/** Width of a leaf fan over the needle length. */
-const FAN_SPAN = 0.95;
+/**
+ * The leaf card (one sprig) over the model's leaf length: wide and long enough that the
+ * painted leaves come out 0.5 to 0.9 of that length and about 3 mm wide.
+ */
+const SPRIG_SPAN = 1.5;
+const SPRIG_LENGTH = 1.4;
 const INSTANCE_KINDS = Object.freeze(['stems', 'leaves', 'heads']);
 
 const DEFAULT_LOD_LEVELS = Object.freeze([
@@ -54,19 +59,19 @@ const LEAF_LITTER = new THREE.Color(0xa38a52);
 /**
  * Stage tints multiplied over the gray-green ball plate (linear). Open is the
  * plate itself; after the flowers the ball goes pale to yellow-green; seed balls
- * are dark gray to blue-gray, then gray-brown, then dark in winter.
+ * are dark gray to blue-gray, then gray, dark gray in winter (the tints offset the plate's green).
  */
 const HEAD_BUD = [1.02, 1.06, 0.98];
 const HEAD_OPEN = [1, 1, 1];
 const HEAD_YELLOW_GREEN = [1.12, 1.1, 0.55];
-const HEAD_SEED_DARK = [0.16, 0.17, 0.27];
-const HEAD_SEED_BROWN = [0.33, 0.23, 0.22];
-const HEAD_WINTER = [0.2, 0.15, 0.13];
+const HEAD_SEED_DARK = [0.22, 0.18, 0.35];
+const HEAD_SEED_BROWN = [0.21, 0.155, 0.25];
+const HEAD_WINTER = [0.16, 0.124, 0.21];
 
 const clamp01 = (value) => THREE.MathUtils.clamp(value, 0, 1);
 const mix3 = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 
-const CLUSTER_MORPH_VERSION = 'pycnanthemum-cluster-flowers-v1';
+const CLUSTER_MORPH_VERSION = 'pycnanthemum-cluster-flowers-v2';
 
 /**
  * The cluster's flowers live in their own plate. The instance colour carries
@@ -105,12 +110,18 @@ function installClusterMorph(material, flowerTexture) {
         `#include <color_fragment>
 #ifdef USE_MAP
   vec4 pycF = texture2D(uPycFlowers, vMapUv);
-  // Thin cards seen edge-on sample coarse mips where the flower plate's alpha averages out; require a solid flower texel.
-  float pycShow = smoothstep(0.5, 0.7, pycF.a) * step(pycF.r + 0.002, vPycOpen);
-  vec3 pycPetal = vec3(0.9, 0.89, 0.91) * pycF.b;
-  vec3 pycPurple = vec3(0.19, 0.074, 0.28);
+  // Up close, resharpen the magnified edge to about one screen pixel. Far away, use the mip's
+  // coverage as the blend share, so the white averages in and does not drop out.
+  float pycWidth = max(fwidth(pycF.a), 1e-4);
+  float pycEdge = clamp((pycF.a - 0.5) / pycWidth + 0.5, 0.0, 1.0);
+  float pycShow = mix(pycEdge, pycF.a, smoothstep(0.25, 0.6, pycWidth)) * step(pycF.r + 0.002, vPycOpen);
+  vec3 pycPetal = vec3(0.92, 0.89, 0.91) * pycF.b;
+  vec3 pycPurple = vec3(0.36, 0.07, 0.28);
   diffuseColor.rgb = mix(diffuseColor.rgb, mix(pycPetal, pycPurple, pycF.g), pycShow);
   diffuseColor.a = max(diffuseColor.a, pycShow);
+  // Drop cards seen nearly edge-on: they drew as thin pale crosses over the heads.
+  vec3 pycFace = normalize(cross(dFdx(vViewPosition), dFdy(vViewPosition)));
+  diffuseColor.a *= smoothstep(0.1, 0.24, abs(dot(pycFace, normalize(vViewPosition))));
 #endif`,
       );
   };
@@ -124,7 +135,7 @@ function installClusterMorph(material, flowerTexture) {
  *
  * Herbaceous: the crown persists and everything above it is rebuilt each year.
  * Stems and the short cluster branches are one instanced tube kind (a card at
- * coarse bands); leaves are narrow needle cards; each flat-topped cluster is one
+ * coarse bands); leaves are cards of narrow leaves in pairs; each flat-topped cluster is one
  * instance of a small card-built dome whose gray-green balls, forks and white
  * flowers are painted in two generated plates.
  */
@@ -200,7 +211,7 @@ export class Pycnanthemum extends PlantRenderer {
           color: 0xffffff,
           map: this._ballTexture,
           vertexColors: true,
-          alphaTest: 0.55,
+          alphaTest: CLUSTER_ALPHA_TEST,
           side: THREE.DoubleSide,
           roughness: 0.9,
           metalness: 0,
@@ -223,7 +234,7 @@ export class Pycnanthemum extends PlantRenderer {
         new THREE.MeshDepthMaterial({
           name: 'Pycnanthemum_Cluster_Depth',
           map: this._ballTexture,
-          alphaTest: 0.55,
+          alphaTest: CLUSTER_ALPHA_TEST,
           side: THREE.DoubleSide,
           depthPacking: THREE.RGBADepthPacking,
         }),
@@ -232,7 +243,7 @@ export class Pycnanthemum extends PlantRenderer {
         new THREE.MeshDistanceMaterial({
           name: 'Pycnanthemum_Cluster_Distance',
           map: this._ballTexture,
-          alphaTest: 0.55,
+          alphaTest: CLUSTER_ALPHA_TEST,
           side: THREE.DoubleSide,
         }),
       ),
@@ -371,8 +382,8 @@ export class Pycnanthemum extends PlantRenderer {
       new THREE.Matrix4().compose(
         vector(leaf.position),
         quaternion,
-        // One instance is a fan of five needles: its span is about the needle length, its length the needle's.
-        new THREE.Vector3(leaf.lengthM * FAN_SPAN * detailScale, leaf.lengthM * detailScale, leaf.lengthM * FAN_SPAN * detailScale),
+        // One instance is a sprig of narrow leaves.
+        new THREE.Vector3(leaf.lengthM * SPRIG_SPAN * detailScale, leaf.lengthM * SPRIG_LENGTH * detailScale, leaf.lengthM * SPRIG_SPAN * detailScale),
       ),
       this.#leafColour(leaf),
     );

@@ -25,42 +25,47 @@ function finishTexture(data, width, height, name, colorSpace) {
 }
 
 /**
- * Procedural leaf plate for slender mountain mint: a fan of five narrow,
- * needle-like lances with pale midribs, no teeth, springing from one point at
- * the bottom (v = 0) and reaching the top edge (v = 1), all inside the inverted
- * triangle of `createNeedleTriangleGeometry`. One triangle then carries five
- * needles, which is how the plant's leafy axillary shoots read at this size.
- * Neutral so instance colour sets the gray-green.
+ * Leaves of the sprig plate as [start height on the axis, tip u offset, tip v], with u
+ * across the card and v up it: four opposite pairs, shorter toward the tip, and one end leaf.
  */
-export function createNeedleLeafTexture({ width = 128, height = 128 } = {}) {
+const SPRIG_LEAVES = Object.freeze([
+  ...[[0.02, 0.29, 0.44], [0.24, 0.2, 0.63], [0.44, 0.12, 0.8], [0.62, 0.055, 0.91]].flatMap(([y, du, v]) => [
+    [y, -du, v],
+    [y + 0.015, du, v + 0.015],
+  ]),
+  [0.62, 0, 0.995],
+]);
+
+/**
+ * Procedural leaf plate for slender mountain mint: a short sprig, a thin central axis
+ * carrying narrow, smooth-edged leaves in opposite pairs, all inside the upright triangle
+ * of `createNeedleTriangleGeometry` (base at v = 0, point at v = 1). On the card as the
+ * renderer scales it a leaf is about 3 mm wide. Neutral so instance colour sets the green.
+ */
+export function createNeedleLeafTexture({ width = 256, height = 256 } = {}) {
   validatePositiveInteger(width, 'width');
   validatePositiveInteger(height, 'height');
   const data = new Uint8Array(width * height * 4);
-  const tips = [0.1, 0.3, 0.5, 0.7, 0.9];
-  // Needle half-width as a share of the card width, at its widest (a 3 mm needle on a 28 mm fan).
-  const HALF = 0.05;
+  const aa = 0.8 / width;
   for (let y = 0; y < height; y += 1) {
     const v = (y + 0.5) / height;
     for (let x = 0; x < width; x += 1) {
-      const u = (x + 0.5) / width;
-      let alpha = 0;
-      let shade = 0.88;
-      for (let k = 0; k < tips.length; k += 1) {
-        // Needle k runs from (0.5, 0) to (tips[k], 1); s is the position along it.
-        const dx = tips[k] - 0.5;
-        const len2 = dx * dx + 1;
-        const s = clamp01(((u - 0.5) * dx + v) / len2);
-        const px = 0.5 + dx * s;
-        const py = s;
-        const d = Math.hypot(u - px, v - py);
-        const taper = Math.pow(Math.sin(Math.PI * Math.pow(clamp01(s), 0.7)), 0.8);
-        const half = Math.max(0.012, HALF * (0.4 + 0.6 * (k === 2 ? 1 : 0.9)) * taper);
-        const aa = 1.2 / width;
+      const u = (x + 0.5) / width - 0.5;
+      // The axis.
+      let alpha = v < 0.66 ? 1 - smooth(Math.abs(u), 0.008 - aa, 0.008 + aa) : 0;
+      let shade = 0.68;
+      for (let k = 0; k < SPRIG_LEAVES.length; k += 1) {
+        const [y0, tu, tv] = SPRIG_LEAVES[k];
+        const dy = tv - y0;
+        const s = clamp01((u * tu + (v - y0) * dy) / (tu * tu + dy * dy));
+        const d = Math.hypot(u - tu * s, v - y0 - dy * s);
+        const half = 0.026 * Math.pow(Math.sin(Math.PI * clamp01(0.04 + 0.95 * s)), 0.55);
         const a = 1 - smooth(d, half - aa, half + aa);
-        if (a > alpha) {
-          alpha = a;
-          const midrib = 1 - smooth(d, half * 0.12, half * 0.3);
-          shade = Math.max(0.86 * (1 - 0.1 * smooth(d / Math.max(1e-4, half), 0.5, 1)), midrib * 0.96) * (0.95 + 0.05 * hash2(x, y, 43));
+        if (a > 0.02 && a >= alpha * 0.6) {
+          alpha = Math.max(alpha, a);
+          const midrib = 1 - smooth(d, 0.002, 0.007);
+          const tone = 0.8 + 0.14 * hash2(k, 3, 41);
+          shade = (tone + 0.12 * midrib) * (0.96 + 0.04 * hash2(x, y, 43));
         }
       }
       const index = (y * width + x) * 4;
@@ -71,18 +76,23 @@ export function createNeedleLeafTexture({ width = 128, height = 128 } = {}) {
       data[index + 3] = Math.round(clamp01(alpha) * 255);
     }
   }
-  return finishTexture(data, width, height, 'Pycnanthemum_NeedleFan', THREE.SRGBColorSpace);
+  const texture = finishTexture(data, width, height, 'Pycnanthemum_NeedleSprig', THREE.SRGBColorSpace);
+  dilate(data, width, height, 3);
+  // Thin leaves would vanish at the alpha test in plain mip levels.
+  texture.mipmaps = buildMipmaps(data, width, height, LEAF_ALPHA_TEST);
+  texture.generateMipmaps = false;
+  texture.anisotropy = 4;
+  return texture;
 }
 
 /**
- * A leaf fan as ONE triangle: point at the stem end (y = 0), the wide edge at
- * y = 1, in the unit frame of a leaf card (width 1, length 1). The fan plate's
- * five needles all lie inside it. Scaled in x by the fan's span, in y by the
- * needle length, so the needles keep the sourced length.
+ * A leaf sprig as ONE triangle: the wide edge at the stem end (y = 0), the point at
+ * y = 1, in the unit frame of a leaf card (width 1, length 1). The lower pairs of the
+ * plate are the longest, so all of them lie inside it.
  */
 export function createNeedleTriangleGeometry() {
   const geometry = new THREE.BufferGeometry();
-  const verts = [0, 0, 0, -0.5, 1, 0, 0.5, 1, 0];
+  const verts = [-0.5, 0, 0, 0.5, 0, 0, 0, 1, 0];
   const normals = [];
   for (let i = 0; i < 3; i += 1) {
     const n = new THREE.Vector3(0, 0, 1).add(new THREE.Vector3(verts[i * 3], verts[i * 3 + 1] * 0.5, verts[i * 3 + 2])).normalize();
@@ -90,8 +100,8 @@ export function createNeedleTriangleGeometry() {
   }
   geometry.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
   geometry.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3));
-  geometry.setAttribute('uv', new THREE.Float32BufferAttribute([0.5, 0, 0, 1, 1, 1], 2));
-  geometry.setIndex([0, 2, 1]);
+  geometry.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, 1, 0, 0.5, 1], 2));
+  geometry.setIndex([0, 1, 2]);
   geometry.computeBoundingSphere();
   return geometry;
 }
@@ -100,38 +110,49 @@ export function createNeedleTriangleGeometry() {
  * The cluster plate
  * ------------------------------------------------------------------ */
 
-export const ATLAS_WIDTH = 1024;
-export const ATLAS_HEIGHT = 256;
+/** Plate pixels per layout unit of the original 1024 x 256 plate: 2 keeps the flower edges crisp up close. */
+const S = 2;
+export const ATLAS_WIDTH = 1024 * S;
+export const ATLAS_HEIGHT = 256 * S;
+const rect = (...r) => Object.freeze(r.map((value) => value * S));
 /** Pixel rectangles of the plate cells: [x0, y0, x1, y1], y up from the bottom of the plate. */
-export const CELL_TOP = Object.freeze([0, 0, 256, 256]);
-export const CELL_SIDE = Object.freeze([256, 0, 512, 128]);
-export const CELL_SIDE_B = Object.freeze([256, 128, 512, 256]);
-export const CELL_BRACT = Object.freeze([520, 0, 584, 192]);
-/** Eight 96 px cells, each one painted ball with its own small flowers, for the real 3D ball tufts. */
-export const BALL_CELL = 96;
+export const CELL_TOP = rect(0, 0, 256, 256);
+export const CELL_SIDE = rect(256, 0, 512, 128);
+export const CELL_SIDE_B = rect(256, 128, 512, 256);
+export const CELL_BRACT = rect(520, 0, 584, 192);
+/** Eight cells, each one painted ball with its own small flowers, for the real 3D ball tufts. */
+export const BALL_CELL = 96 * S;
 export const CELL_BALLS = Object.freeze(
   Array.from({ length: 8 }, (_, i) => {
-    const x0 = 640 + (i % 4) * BALL_CELL;
+    const x0 = 640 * S + (i % 4) * BALL_CELL;
     const y0 = Math.floor(i / 4) * BALL_CELL;
     return Object.freeze([x0, y0, x0 + BALL_CELL, y0 + BALL_CELL]);
   }),
 );
 
-/** Ball plate colours (sRGB 0-1): gray-green hairy calyx and bracts, about #b4bfa0 (research, eyeballed). */
-const BALL = [0.706, 0.749, 0.627];
+/** Alpha test of the cluster materials; the ball plate's mip levels keep their coverage at it. */
+export const CLUSTER_ALPHA_TEST = 0.55;
+/** The leaf material's alpha test (the shared default for a mapped leaf). */
+const LEAF_ALPHA_TEST = 0.5;
+
+/** Ball plate colours (sRGB 0-1): pale gray-green hairy calyx and bracts (eyeballed from the owner's and reviewer's reading of photos). */
+const BALL = [0.66, 0.74, 0.56];
 const FORK = [0.42, 0.5, 0.33];
 const BRACT = [0.5, 0.62, 0.32];
 
 /**
  * Layout of one painted ball in cell coordinates (cell width = 1, y up).
- * Radii are in cluster-diameter units. 0.07 with a spiky rim up to 1.18 times
- * wider is at most 0.087, so on the largest cluster (44 mm) a ball is at most
- * 7.6 mm wide, inside the flora's 3 to 8 mm (NYBG).
+ * Radii are in cluster-diameter units. A button with its rim of calyx tips is at
+ * most 2 x 0.038 x 1.12 = 0.085, so on the largest cluster (3.7 in) it is at most
+ * 8 mm wide, the top of the flora's 3 to 8 mm (NYBG); on a typical one 6 to 7 mm.
  */
-export const BALL_RADIUS = 0.035;
-export const BALL_RADIUS_MIN = 0.024;
-/** Largest radius factor of a ball's bristly rim (spikyRadius). */
-export const BALL_RIM = 1.2;
+export const BALL_RADIUS = 0.038;
+export const BALL_RADIUS_MIN = 0.032;
+/** Largest radius factor of a ball's pointed rim (spikyRadius). */
+export const BALL_RIM = 1.12;
+/** Drawn face of one flower (upper lip tip to lower lip tip), in cluster diameters: 3 to 4 mm. */
+const FLOWER_MIN = 0.038;
+const FLOWER_MAX = 0.046;
 
 /** Small seeded generator so the painted layouts are fixed but irregular. */
 function makeRng(seed) {
@@ -149,13 +170,13 @@ function makeRng(seed) {
 function topLayout() {
   const rng = makeRng(9171);
   const balls = [];
-  for (let attempt = 0; attempt < 6000 && balls.length < 115; attempt += 1) {
+  for (let attempt = 0; attempt < 60000 && balls.length < 66; attempt += 1) {
     const a = rng() * Math.PI * 2;
-    const rr = 0.41 * Math.sqrt(rng());
+    const rr = 0.395 * Math.sqrt(rng());
     const r = BALL_RADIUS_MIN + (BALL_RADIUS - BALL_RADIUS_MIN) * Math.pow(rng(), 0.8);
     const x = 0.5 + Math.cos(a) * rr;
     const y = 0.5 + Math.sin(a) * rr * 0.94;
-    const fits = balls.every((o) => Math.hypot(o.x - x, o.y - y) > 0.72 * (o.r + r));
+    const fits = balls.every((o) => Math.hypot(o.x - x, o.y - y) > 0.93 * (o.r + r));
     if (fits) balls.push({ x, y, r, tone: 0.86 + 0.24 * rng() });
   }
   return balls;
@@ -165,7 +186,7 @@ function topLayout() {
 function sideLayout(seed) {
   const rng = makeRng(seed);
   const balls = [];
-  const count = 20;
+  const count = 13;
   for (let i = 0; i < count; i += 1) {
     const x = 0.12 + 0.76 * ((i + 0.15 + 0.7 * rng()) / count);
     const dome = 1 - Math.pow(Math.abs(x - 0.5) * 2, 1.6);
@@ -177,28 +198,109 @@ function sideLayout(seed) {
 }
 
 /**
- * Ragged rim of a ball: about 34 small, soft bract tips of unequal height
+ * Ragged rim of a ball: about 18 pointed bract and calyx tips of unequal height
  * (radius factor 1.0 to 1.2), so the edge is bristly and not a regular scallop.
  */
 function spikyRadius(angle, ballId) {
-  const bins = 34;
+  const bins = 14;
   const f = (angle / (Math.PI * 2) + 1) * bins + hash2(ballId, 7, 1) * bins;
   const i = Math.floor(f);
   const t = f - i;
   const tip = 0.35 + 0.65 * hash2(i % bins, ballId, 5);
   const tri = 1 - Math.abs(t - 0.5) * 2;
-  return 1.0 + 0.2 * tip * Math.pow(tri, 1.4);
+  return 0.94 + (BALL_RIM - 0.94) * tip * Math.pow(tri, 1.6);
+}
+
+/** Give empty texels the colour of their painted neighbours, so filtering never pulls in black. */
+function dilate(data, width, height, passes) {
+  let filled = new Uint8Array(width * height);
+  for (let i = 0; i < filled.length; i += 1) filled[i] = data[i * 4 + 3] > 0 ? 1 : 0;
+  for (let pass = 0; pass < passes; pass += 1) {
+    const next = filled.slice();
+    for (let y = 0; y < height; y += 1) {
+      for (let x = 0; x < width; x += 1) {
+        const i = y * width + x;
+        if (filled[i]) continue;
+        for (let side = 0; side < 4; side += 1) {
+          const j = side === 0 ? (x > 0 ? i - 1 : -1) : side === 1 ? (x < width - 1 ? i + 1 : -1) : side === 2 ? i - width : i + width;
+          if (j < 0 || j >= filled.length || !filled[j]) continue;
+          data[i * 4] = data[j * 4];
+          data[i * 4 + 1] = data[j * 4 + 1];
+          data[i * 4 + 2] = data[j * 4 + 2];
+          next[i] = 1;
+          break;
+        }
+      }
+    }
+    filled = next;
+  }
+}
+
+/**
+ * Own mip chain. Colour is averaged by alpha weight, so empty texels never gray
+ * or darken it (the flowers stay white far away). With `cutoff` (the material's
+ * alpha test), each level's alpha is rescaled so the share of texels that pass
+ * matches the full plate, and the balls do not thin out with distance.
+ */
+function buildMipmaps(base, width, height, cutoff = null) {
+  const passing = (data, scale) => {
+    let n = 0;
+    for (let i = 3; i < data.length; i += 4) if (data[i] * scale >= cutoff * 255) n += 1;
+    return n / (data.length / 4);
+  };
+  const target = cutoff === null ? 0 : passing(base, 1);
+  const levels = [{ data: base, width, height }];
+  let source = { data: base, width, height };
+  while (source.width > 1 || source.height > 1) {
+    const w = Math.max(1, source.width >> 1);
+    const h = Math.max(1, source.height >> 1);
+    const data = new Uint8Array(w * h * 4);
+    for (let y = 0; y < h; y += 1) {
+      for (let x = 0; x < w; x += 1) {
+        const sum = [0, 0, 0];
+        let alpha = 0;
+        for (const [dx, dy] of [[0, 0], [1, 0], [0, 1], [1, 1]]) {
+          const sx = Math.min(source.width - 1, x * 2 + dx);
+          const sy = Math.min(source.height - 1, y * 2 + dy);
+          const j = (sy * source.width + sx) * 4;
+          const a = source.data[j + 3];
+          alpha += a;
+          for (let c = 0; c < 3; c += 1) sum[c] += source.data[j + c] * a;
+        }
+        const i = (y * w + x) * 4;
+        for (let c = 0; c < 3; c += 1) data[i + c] = alpha > 0 ? Math.round(sum[c] / alpha) : 0;
+        data[i + 3] = Math.round(alpha / 4);
+      }
+    }
+    dilate(data, w, h, 2);
+    source = { data, width: w, height: h };
+    let out = data;
+    if (cutoff !== null) {
+      let low = 0.5;
+      let high = 3;
+      for (let step = 0; step < 10; step += 1) {
+        const mid = (low + high) / 2;
+        if (passing(data, mid) < target) low = mid;
+        else high = mid;
+      }
+      out = data.slice();
+      for (let i = 3; i < out.length; i += 4) out[i] = Math.min(255, Math.round(data[i] * high));
+    }
+    levels.push({ data: out, width: w, height: h });
+  }
+  return levels;
 }
 
 /**
  * Paint the cluster plate into two textures that share one atlas layout.
  *
- * Ball plate: RGB colour with alpha, the gray-green hairy balls on dark forks,
- * the narrow green bracts. Flower plate (linear data, not colour): r = the
- * flower's rank 0..1 (a flower shows once the cluster's openness passes its
- * rank, so flowers open and fall one by one), g = purple (dots and anthers),
- * b = petal shade, a = coverage. Flowers live in their own plate so the shader
- * can keep them white whatever stage tint the ball takes.
+ * Ball plate: RGB colour with alpha, the gray-green heads made of separate small
+ * buds and calyx tips, on thin forks, and the narrow green bracts. Flower plate
+ * (linear data, not colour): r = the flower's rank 0..1 (a flower shows once the
+ * cluster's openness passes its rank, so flowers open and fall one by one),
+ * g = pinkish purple (spots, blush and anthers), b = petal shade (darker rim), a = coverage.
+ * Flowers live in their own plate so the shader can keep them white whatever
+ * stage tint the ball takes.
  */
 export function createClusterPlates() {
   const width = ATLAS_WIDTH;
@@ -241,37 +343,79 @@ export function createClusterPlates() {
     }
   };
 
-  // Disc with a ragged, bristly rim in pixel space; centre and radius in pixels.
+  // One head, a small spiky dome: a softly shaded base and many small
+  // uneven calyx tips, round where they face the viewer and long and pointed toward the rim,
+  // some breaking the outline. Count, turn, squash, tone and warmth differ from head to head.
   const ballShape = (cx, cy, rad, id, tone, clip) => {
-    const reach = rad * 1.3;
+    const rng = makeRng(5000 + id * 131);
+    const turn = rng() * Math.PI * 2;
+    const squash = 0.86 + 0.14 * rng();
+    const lean = rng() * Math.PI;
+    const size = tone * (0.93 + 0.12 * rng());
+    const warm = (rng() - 0.5) * 0.05;
+    // Head-local offset of a pixel, with the squash taken out.
+    const unsquash = (px, py) => {
+      const u = (px - cx) * Math.cos(lean) + (py - cy) * Math.sin(lean);
+      const v = (-(px - cx) * Math.sin(lean) + (py - cy) * Math.cos(lean)) / squash;
+      return [u * Math.cos(lean) - v * Math.sin(lean), u * Math.sin(lean) + v * Math.cos(lean)];
+    };
+    // Dome light from above: lit upper side, darker lower rim.
+    const light = (px, py) => {
+      const nx = (px - cx) / rad;
+      const ny = (py - cy) / rad;
+      const nz = Math.sqrt(Math.max(0, 1 - nx * nx - ny * ny));
+      const facing = clamp01(-0.2 * nx + 0.68 * ny + 0.7 * nz);
+      return 0.82 + 0.25 * facing;
+    };
+    const shaded = (k) => [clamp01(BALL[0] * k * (1 + warm)), clamp01(BALL[1] * k), clamp01(BALL[2] * k * (1 - warm)), 1];
+    const reach = rad * 1.4;
     paint(
       ball,
       [cx - reach, cy - reach, cx + reach, cy + reach],
       (px, py) => {
-        const dx = px - cx;
-        const dy = py - cy;
-        const d = Math.hypot(dx, dy);
-        const edge = rad * spikyRadius(Math.atan2(dy, dx), id);
-        return 1 - smooth(d, edge - 1.1, edge + 0.9);
+        const [dx, dy] = unsquash(px, py);
+        const edge = 0.9 * rad * spikyRadius(Math.atan2(dy, dx), id);
+        return 1 - smooth(Math.hypot(dx, dy), edge - 0.8, edge + 0.6);
       },
-      (px, py) => {
-        const dx = px - cx;
-        const dy = py - cy;
-        const d = Math.hypot(dx, dy) / rad;
-        // A little sphere lit from the upper left, with a soft darker rim and hairy grain.
-        const lit = clamp01(((-dx + dy) / (rad * 1.4)) * 0.5 + 0.5);
-        const light = 0.82 + 0.26 * lit;
-        const rim = 1 - 0.28 * smooth(d, 0.55, 1.1);
-        const hair = 0.93 + 0.12 * hash2(Math.floor(px * 1.3), Math.floor(py * 1.3), id + 11);
-        const k = tone * light * rim * hair;
-        return [clamp01(BALL[0] * k), clamp01(BALL[1] * k), clamp01(BALL[2] * k), 1];
-      },
+      (px, py) => shaded(size * 0.93 * light(px, py)),
       clip,
     );
+    const count = 30 + Math.floor(rng() * 16);
+    for (let i = 0; i < count; i += 1) {
+      // A power under one half crowds the tips toward the rim, as on a dome.
+      const out = Math.pow((i + 0.3 + 0.6 * rng()) / count, 0.42);
+      const a = turn + i * 2.39996 + (rng() - 0.5) * 0.5;
+      const dir = a + (rng() - 0.5) * 0.7 * out;
+      const long = rad * (0.12 + 0.13 * out) * (0.75 + 0.45 * rng());
+      const short = rad * (0.085 + 0.035 * rng()) * (1.1 - 0.35 * out);
+      const at = rad * Math.min(out * 0.9, 1.1 - long / rad);
+      const bx = cx + Math.cos(a) * at;
+      const by = cy + Math.sin(a) * at * squash;
+      const pale = 0.9 + 0.26 * rng();
+      const co = Math.cos(dir);
+      const si = Math.sin(dir);
+      const local = (px, py) => [((px - bx) * co + (py - by) * si) / long, (-(px - bx) * si + (py - by) * co) / short];
+      paint(
+        ball,
+        [bx - long - 1, by - long - 1, bx + long + 1, by + long + 1],
+        (px, py) => {
+          const [u, v] = local(px, py);
+          // Round at the inner end, narrowing to a point at the outer end.
+          const d = u > 0 ? u + Math.abs(v) : Math.hypot(u, v);
+          return 1 - smooth((d - 1) * short, -0.6, 0.6);
+        },
+        (px, py) => {
+          const [u] = local(px, py);
+          // Shaded at the root, pale at the point.
+          return shaded(size * pale * light(px, py) * (0.9 + 0.2 * clamp01(u * 0.7 + 0.5)));
+        },
+        clip,
+      );
+    }
   };
 
   // A tapering curved branch (quadratic curve) painted as short segments.
-  const branch = (ax, ay, cx, cy, bx, by, w0, w1, clip) => {
+  const branch = (ax, ay, cx, cy, bx, by, w0, w1, clip, tint = FORK) => {
     const segs = 14;
     let px = ax;
     let py = ay;
@@ -292,7 +436,7 @@ export function createClusterPlates() {
           const d = Math.hypot(px + vx * u - qx, py + vy * u - qy);
           return 1 - smooth(d, hw - 0.7, hw + 0.7);
         },
-        () => [FORK[0] * dark, FORK[1] * dark, FORK[2] * dark, 1],
+        () => [tint[0] * dark, tint[1] * dark, tint[2] * dark, 1],
         clip,
       );
       px = x;
@@ -300,68 +444,117 @@ export function createClusterPlates() {
     }
   };
 
-  // One small two-lipped flower: a small upper lip, a wider three-lobed lower lip, purple dots.
-  // `tilt` (0.55 to 1) squashes it along its facing axis; `mask` hides it where a later ball
-  // covers it and where it sinks into the hairs of its own ball.
-  const flowerShape = (cx, cy, size, angle, tilt, rank, id, mask, clip) => {
+  // One two-lipped flower, `len` pixels from the tip of the upper lip to the tip of the lower:
+  // an unlobed upper lip, a three-lobed lower lip with purple dots, and two stamens with purple
+  // anthers reaching past the upper lip. A darker rim keeps neighbouring flowers separate.
+  // `tilt` (0.65 to 1) squashes it along its own axis; `mask` hides it under nearer heads.
+  const flowerShape = (cx, cy, len, angle, tilt, rank, mask, clip) => {
     const ca = Math.cos(angle);
     const sa = Math.sin(angle);
-    const rot = (lx, ly) => [cx + (lx * ca - ly * sa * tilt) * size, cy + (lx * sa + ly * ca * tilt) * size];
-    const lobe = (lx, ly, lr, colour) => {
-      const [px, py] = rot(lx, ly);
-      const rad = Math.max(1.0, lr * size);
-      paint(
-        flower,
-        [px - rad - 1, py - rad - 1, px + rad + 1, py + rad + 1],
-        (x, y) => (1 - smooth(Math.hypot(x - px, y - py), rad - 0.7, rad + 0.7)) * mask(x, y),
-        colour,
-        clip,
-      );
+    const sy = len * tilt;
+    // Petals as ellipses [x, y, half width, half length, turn], in flower units; the upper lip is +y.
+    const petals = [
+      [0, 0.25, 0.17, 0.25, 0],
+      [0, -0.27, 0.15, 0.24, 0],
+      [-0.22, -0.14, 0.12, 0.23, -0.95],
+      [0.22, -0.14, 0.12, 0.23, 0.95],
+      [0, 0, 0.14, 0.14, 0],
+    ];
+    // Large spots on the three lobes of the lower lip.
+    const dots = [
+      [-0.01, -0.3, 0.085],
+      [-0.23, -0.16, 0.068],
+      [0.23, -0.15, 0.068],
+      [0.02, -0.11, 0.055],
+    ];
+    const anthers = [[-0.17, 0.62], [0.15, 0.66]];
+    const reach = len * 0.75;
+    const local = (x, y) => [((x - cx) * ca + (y - cy) * sa) / len, (-(x - cx) * sa + (y - cy) * ca) / sy];
+    const turned = petals.map(([px, py, rx, ry, turn]) => [px, py, rx, ry, Math.cos(turn), Math.sin(turn)]);
+    const petalDistance = (lx, ly) => {
+      let best = Infinity;
+      for (let i = 0; i < turned.length; i += 1) {
+        const [px, py, rx, ry, c, s] = turned[i];
+        const u = (lx - px) * c + (ly - py) * s;
+        const v = -(lx - px) * s + (ly - py) * c;
+        best = Math.min(best, (Math.sqrt((u / rx) ** 2 + (v / ry) ** 2) - 1) * Math.min(rx, ry) * len);
+      }
+      return best;
     };
-    const petal = (x, y) => [rank, 0, 0.9 + 0.1 * hash2(Math.floor(x), Math.floor(y), id + 3), 1];
-    // Wider three-lobed lower lip, then the small upper lip.
-    lobe(-0.46, -0.22, 0.4, petal);
-    lobe(0.46, -0.22, 0.4, petal);
-    lobe(0, -0.5, 0.44, petal);
-    lobe(0, 0.3, 0.3, petal);
-    lobe(0, -0.2, 0.34, petal);
-    // Purple dots on the lower lip, and two purple anthers over the upper lip.
-    const spot = (lx, ly, lr) => lobe(lx, ly, lr, () => [rank, 0.85, 0.95, 1]);
-    spot(-0.38, -0.3, 0.13);
-    spot(0.38, -0.3, 0.13);
-    spot(0, -0.62, 0.13);
-    spot(-0.16, -0.5, 0.1);
-    spot(-0.2, 0.48, 0.12);
-    spot(0.2, 0.48, 0.12);
+    const antherRadius = Math.max(1.4, 0.085 * len);
+    const antherDistance = (lx, ly) => {
+      let best = Infinity;
+      for (let i = 0; i < anthers.length; i += 1) {
+        const dx = lx - anthers[i][0];
+        const dy = ly - anthers[i][1];
+        best = Math.min(best, Math.sqrt(dx * dx + dy * dy) * len - antherRadius);
+      }
+      return best;
+    };
+    const filamentDistance = (lx, ly) => {
+      let best = Infinity;
+      for (let i = 0; i < anthers.length; i += 1) {
+        const ax = anthers[i][0];
+        const ay = anthers[i][1];
+        const u = clamp01((lx * ax + ly * ay) / (ax * ax + ay * ay));
+        const dx = lx - ax * u;
+        const dy = ly - ay * u;
+        best = Math.min(best, Math.sqrt(dx * dx + dy * dy) * len - 0.8);
+      }
+      return best;
+    };
+    paint(
+      flower,
+      [cx - reach, cy - reach, cx + reach, cy + reach],
+      (x, y) => {
+        const [lx, ly] = local(x, y);
+        const d = Math.min(petalDistance(lx, ly), filamentDistance(lx, ly), antherDistance(lx, ly));
+        return (1 - smooth(d, -0.6, 0.6)) * mask(x, y);
+      },
+      (x, y) => {
+        const [lx, ly] = local(x, y);
+        if (antherDistance(lx, ly) < 0.5) return [rank, 1, 0.95, 1];
+        const d = petalDistance(lx, ly);
+        const spot = dots.some(([dx, dy, r]) => Math.hypot(lx - dx, ly - dy) * len < Math.max(1, r * len));
+        if (spot && d < -0.5) return [rank, 0.94, 0.95, 1];
+        // Thin darker rim, then a clean white face with a faint shadow in the throat.
+        const rim = d > -1.1 && d < 0.6;
+        const throat = 1 - 0.14 * (1 - smooth(Math.hypot(lx, ly), 0.04, 0.16));
+        // A pinkish blush over the throat and lower lip, so the colour still shows when small.
+        const blush = 0.3 * (1 - smooth(Math.hypot(lx, ly + 0.14), 0.1, 0.34));
+        return [rank, blush, (rim ? 0.7 : 1) * throat, 1];
+      },
+      clip,
+    );
     flowerCount += 1;
   };
 
-  // Flowers sit partly buried in the ball: placed near the ball's face, clipped to the ball
-  // and hidden wherever a ball painted later (in front) covers them.
-  const placeFlowers = (balls, toPx, rng, clip, view) => {
+  // One or two small flowers on about half the buttons (the rest in bud), at the edge of the button and
+  // pointing out, so most of the button still shows; hidden where a nearer button covers them.
+  const placeFlowers = (balls, toPx, w, rng, clip, view) => {
     balls.forEach((b, id) => {
       const [bx, by] = toPx(b);
-      const rad = b.r * 256;
+      const rad = b.r * w;
       const later = balls
         .slice(id + 1)
-        .filter((o) => Math.hypot(...[o.x - b.x, o.y - b.y]) < (o.r + b.r) * 1.6)
-        .map((o) => [...toPx(o), o.r * 256 * 0.95]);
+        .filter((o) => Math.hypot(o.x - b.x, o.y - b.y) < (o.r + b.r) * 1.6)
+        .map((o) => [...toPx(o), o.r * w * 0.6]);
       const mask = (x, y) => {
-        const d = Math.hypot(x - bx, y - by);
-        let m = 1 - smooth(d, rad * 0.88, rad * 1.0);
-        for (const [ox, oy, orad] of later) m *= smooth(Math.hypot(x - ox, y - oy), orad * 0.9, orad * 1.05);
+        let m = 1;
+        for (const [ox, oy, orad] of later) m *= smooth(Math.hypot(x - ox, y - oy), orad * 0.9, orad * 1.1);
         return m;
       };
-      const n = 1 + Math.floor(rng() * 2);
+      const pick = rng();
+      const n = pick < 0.45 ? 0 : pick < 0.75 ? 1 : 2;
+      const turn = rng() * Math.PI * 2;
       for (let f = 0; f < n; f += 1) {
-        const a = rng() * Math.PI * 2;
-        const off = rad * (view === 'top' ? 0.2 + 0.5 * rng() : 0.15 + 0.4 * rng());
-        const fx = bx + Math.cos(a) * off;
-        const fy = by + (view === 'top' ? Math.sin(a) * off : Math.abs(Math.sin(a)) * off + rad * 0.2);
-        const size = rad * (0.4 + 0.3 * rng());
-        const angle = view === 'top' ? rng() * Math.PI * 2 : (rng() - 0.5) * 1.6;
+        const a = view === 'top' ? turn + (f / n) * Math.PI * 2 + (rng() - 0.5) * 0.7 : Math.PI * (0.5 + (f - (n - 1) / 2) * 0.55) + (rng() - 0.5) * 0.5;
+        const off = rad * (0.68 + 0.24 * rng());
+        const len = w * (FLOWER_MIN + (FLOWER_MAX - FLOWER_MIN) * rng());
+        // The upper lip points out from the head's centre.
+        const angle = a - Math.PI / 2 + (rng() - 0.5) * 0.5;
         const rank = clamp01(0.04 + 0.94 * rng());
-        flowerShape(fx, fy, size, angle, 0.55 + 0.45 * rng(), rank, 100 * id + f, mask, clip);
+        flowerShape(bx + Math.cos(a) * off, by + Math.sin(a) * off, len, angle, 0.65 + 0.35 * rng(), rank, mask, clip);
       }
     });
   };
@@ -373,29 +566,46 @@ export function createClusterPlates() {
     const rng = makeRng(331);
     const balls = topLayout();
     const toPx = (b) => [x0 + b.x * w, y0 + b.y * w];
-    // Curved branches from near the centre, unequal, one to each ball (mostly under the balls).
-    balls.forEach((b, id) => {
-      const [bx, by] = toPx(b);
-      const ax = x0 + w * (0.5 + 0.04 * (rng() - 0.5));
-      const ay = y0 + w * (0.5 + 0.04 * (rng() - 0.5));
-      const bend = (rng() - 0.5) * 0.12 * w;
-      branch(ax, ay, (ax + bx) / 2 - (by - ay) * 0.25 + bend, (ay + by) / 2 + (bx - ax) * 0.25 + bend, bx, by, 1.5, 1.0, CELL_TOP);
+    // Forks in two steps: a few limbs from the centre, then a thin stalk from the nearest limb
+    // to each head, so the centre does not fill in as one green patch.
+    const mid = [x0 + w * 0.5, y0 + w * 0.5];
+    const hubs = Array.from({ length: 7 }, (_, i) => {
+      const a = ((i + 0.7 * rng()) / 7) * Math.PI * 2;
+      const rr = w * (0.16 + 0.09 * rng());
+      return [mid[0] + Math.cos(a) * rr, mid[1] + Math.sin(a) * rr];
     });
-    // A small calyx patch at the centre so gaps there read as dark green, not holes.
-    paint(
-      ball,
-      [x0, y0, x1, y1],
-      (x, y) => (1 - smooth(Math.hypot(x - (x0 + w * 0.5), y - (y0 + w * 0.5)) / (w * 0.5), 0.1, 0.2)) * 0.9,
-      () => [FORK[0] * 0.95, FORK[1] * 0.95, FORK[2] * 0.95, 1],
-      CELL_TOP,
-    );
+    const stalk = (ax, ay, bx, by, w0, w1) => {
+      const bend = (rng() - 0.5) * 0.25;
+      branch(ax, ay, (ax + bx) / 2 - (by - ay) * bend, (ay + by) / 2 + (bx - ax) * bend, bx, by, w0 * S, w1 * S, CELL_TOP);
+    };
+    hubs.forEach(([hx, hy]) => stalk(mid[0], mid[1], hx, hy, 0.75, 0.55));
+    balls.forEach((b) => {
+      const [bx, by] = toPx(b);
+      const [hx, hy] = hubs.reduce((near, hub) =>
+        Math.hypot(hub[0] - bx, hub[1] - by) < Math.hypot(near[0] - bx, near[1] - by) ? hub : near,
+      );
+      stalk(hx, hy, bx, by, 0.45, 0.35);
+    });
+    // Two or three short narrow green bracts under each button, their points showing past it.
+    balls.forEach((b) => {
+      const [bx, by] = toPx(b);
+      const n = 2 + Math.floor(rng() * 2);
+      const turn = rng() * Math.PI * 2;
+      for (let i = 0; i < n; i += 1) {
+        const a = turn + ((i + 0.5 * rng()) / n) * Math.PI * 2;
+        const reach = b.r * w * (1.35 + 0.35 * rng());
+        const ex = bx + Math.cos(a) * reach;
+        const ey = by + Math.sin(a) * reach;
+        branch(bx, by, (bx + ex) / 2, (by + ey) / 2, ex, ey, 2 * S, 0.3 * S, CELL_TOP, BRACT);
+      }
+    });
     // Back to front: farther (smaller y) balls first so nearer ones overlap them.
     balls.sort((p, q) => p.y - q.y);
     balls.forEach((b, id) => {
       const [bx, by] = toPx(b);
       ballShape(bx, by, b.r * w, id, b.tone, CELL_TOP);
     });
-    placeFlowers(balls, toPx, makeRng(77), CELL_TOP, 'top');
+    placeFlowers(balls, toPx, w, makeRng(77), CELL_TOP, 'top');
   }
 
   // --- Two side cells: balls at uneven heights on curved, unequal branches ---
@@ -410,14 +620,25 @@ export function createClusterPlates() {
       const sx = x0 + w * (0.5 + 0.06 * (rng() - 0.5));
       const joint = 0.1 + 0.2 * rng();
       const bend = (rng() - 0.5) * 0.3 * w;
-      branch(sx, y0, sx + (bx - sx) * 0.35 + bend, y0 + w * joint, bx, by - b.r * w * 0.2, 2.0, 1.1, cell);
+      branch(sx, y0, sx + (bx - sx) * 0.35 + bend, y0 + w * joint, bx, by - b.r * w * 0.2, 0.8 * S, 0.45 * S, cell);
+    });
+    // Short narrow bracts tucked under each button, pointing out and down.
+    balls.forEach((b) => {
+      const [bx, by] = toPx(b);
+      for (const side of [-1, 1]) {
+        const a = -Math.PI / 2 + side * (0.7 + 0.6 * rng());
+        const reach = b.r * w * (1.35 + 0.35 * rng());
+        const ex = bx + Math.cos(a) * reach;
+        const ey = by + Math.sin(a) * reach;
+        branch(bx, by, (bx + ex) / 2, (by + ey) / 2, ex, ey, 1.6 * S, 0.3 * S, cell, BRACT);
+      }
     });
     // Farther balls (higher in the cell here is nearer the top), lower ones painted first.
     balls.forEach((b, id) => {
       const [bx, by] = toPx(b);
       ballShape(bx, by, b.r * w, 40 + seed + id, b.tone, cell);
     });
-    placeFlowers(balls, toPx, makeRng(seed + 91), cell, 'side');
+    placeFlowers(balls, toPx, w, makeRng(seed + 91), cell, 'side');
   };
   paintSide(CELL_SIDE, 4103);
   paintSide(CELL_SIDE_B, 7919);
@@ -429,12 +650,13 @@ export function createClusterPlates() {
     const cy = (cell[1] + cell[3]) / 2;
     const rad = BALL_CELL * 0.38;
     ballShape(cx, cy, rad, 300 + index, 0.9 + 0.2 * rng(), cell);
-    const mask = (x, y) => 1 - smooth(Math.hypot(x - cx, y - cy), rad * 0.82, rad * 0.95);
-    const n = 2 + Math.floor(rng() * 3);
+    const n = 2 + (index % 2);
+    const turn = rng() * Math.PI * 2;
     for (let f = 0; f < n; f += 1) {
-      const a = rng() * Math.PI * 2;
-      const off = rad * (0.1 + 0.5 * rng());
-      flowerShape(cx + Math.cos(a) * off, cy + Math.sin(a) * off, rad * (0.26 + 0.14 * rng()), rng() * Math.PI * 2, 0.6 + 0.4 * rng(), clamp01(0.04 + 0.94 * rng()), 900 + index * 10 + f, mask, cell);
+      const a = turn + (f / n) * Math.PI * 2 + (rng() - 0.5) * 0.7;
+      const off = rad * (0.55 + 0.15 * rng());
+      const len = BALL_CELL * (0.38 + 0.06 * rng());
+      flowerShape(cx + Math.cos(a) * off, cy + Math.sin(a) * off, len, a - Math.PI / 2, 0.7 + 0.3 * rng(), clamp01(0.04 + 0.94 * rng()), () => 1, cell);
     }
   });
 
@@ -454,21 +676,26 @@ export function createClusterPlates() {
       },
       (x, y) => {
         const v = (y - y0) / h;
-        const rib = 1 - smooth(Math.abs(x - (x0 + w * 0.5)), 0.6, 1.8);
+        const rib = 1 - smooth(Math.abs(x - (x0 + w * 0.5)), 0.6 * S, 1.8 * S);
         const k = 0.92 + 0.12 * rib + 0.05 * hash2(Math.floor(x), Math.floor(y), 17) - 0.05 * v;
         return [clamp01(BRACT[0] * k), clamp01(BRACT[1] * k), clamp01(BRACT[2] * k), 1];
       },
     );
   }
 
-  const toBytes = (layer, name, colorSpace) => {
+  const toBytes = (layer, name, colorSpace, cutoff) => {
     const data = new Uint8Array(width * height * 4);
     for (let i = 0; i < width * height * 4; i += 1) data[i] = Math.round(clamp01(layer[i]) * 255);
-    return finishTexture(data, width, height, name, colorSpace);
+    dilate(data, width, height, 3);
+    const texture = finishTexture(data, width, height, name, colorSpace);
+    texture.mipmaps = buildMipmaps(data, width, height, cutoff);
+    texture.generateMipmaps = false;
+    texture.anisotropy = 4;
+    return texture;
   };
   return {
-    ball: toBytes(ball, 'Pycnanthemum_ClusterBalls', THREE.SRGBColorSpace),
-    flowers: toBytes(flower, 'Pycnanthemum_ClusterFlowers', THREE.NoColorSpace),
+    ball: toBytes(ball, 'Pycnanthemum_ClusterBalls', THREE.SRGBColorSpace, CLUSTER_ALPHA_TEST),
+    flowers: toBytes(flower, 'Pycnanthemum_ClusterFlowers', THREE.NoColorSpace, null),
     flowerCount,
   };
 }

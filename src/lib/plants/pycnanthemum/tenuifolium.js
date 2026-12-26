@@ -85,6 +85,7 @@ export const TENUIFOLIUM_RENDER_ASSUMPTIONS = Object.freeze([
   'leaf litter is assumed slow (leafLitterDecomposition: slow); fallen leaves stay until emergence, about day 105-135 (no source for the date)',
   'a few low green shoots persist through autumn and winter (one photograph, assumption) and grow into spring leaves; no rosette is sourced',
   'cutback in late winter, days 60-75 (default window); emergence from day 105',
+  'OWNER LOOK ROUNDS (26 Dec 2026): heads drawn as gray-green buttons with pointed calyx tips; one or two flowers on about half of them (45 percent none, 30 percent one, 25 percent two, an assumption from the Illinois Wildflowers photographs); pinkish-purple spots drawn larger and stronger than life so they read; each leaf card is a sprig of narrow leaves in pairs, drawn about 1.4 times the model leaf length, so outer leaves can reach up to about 0.8 in past the reported size. Heads still read paler and looser than the photographs close up; the owner accepted this',
   'PLANNER OBSERVATION (Sproutline, 24 Dec 2026, one screenshot each, not compared with photographs): age 3 in July and age 5 in July and October read as a full clump with frothy clusters and then pale seed balls; January shows dark seed heads over brown litter; April shows litter with low new shoots; the owner said the fixed age 0 plug reads as a plant. Leaves read darker olive than in the demo; the clump base looks nearly as wide as the top',
 ]);
 
