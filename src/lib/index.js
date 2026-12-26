@@ -363,6 +363,45 @@ export {
   evaluateAureaModel,
 } from './plants/packera/model.js';
 
+export { Allium } from './plants/allium/allium.js';
+export {
+  CERNUUM_PROFILE,
+  CERNUUM_RENDER_ASSUMPTIONS,
+  CERNUUM_SOURCES,
+} from './plants/allium/cernuum.js';
+export {
+  getCernuumPhenology,
+  getCernuumCareHints,
+  getCernuumCalendar,
+  CERNUUM_CALENDAR,
+  CERNUUM_CALENDAR_PROVENANCE,
+  CERNUUM_PHASE_ASSUMPTIONS,
+  CERNUUM_SEASON_PROFILES,
+} from './plants/allium/phenology.js';
+export {
+  createCernuumModel,
+  evaluateCernuumModel,
+} from './plants/allium/model.js';
+export { Antennaria } from './plants/antennaria/antennaria.js';
+export {
+  NEGLECTA_PROFILE,
+  NEGLECTA_RENDER_ASSUMPTIONS,
+  NEGLECTA_SOURCES,
+} from './plants/antennaria/neglecta.js';
+export {
+  getNeglectaPhenology,
+  getNeglectaCareHints,
+  getNeglectaCalendar,
+  NEGLECTA_CALENDAR,
+  NEGLECTA_CALENDAR_PROVENANCE,
+  NEGLECTA_PHASE_ASSUMPTIONS,
+  NEGLECTA_SEASON_PROFILES,
+} from './plants/antennaria/phenology.js';
+export {
+  createNeglectaModel,
+  evaluateNeglectaModel,
+} from './plants/antennaria/model.js';
+
 export { Schizachyrium } from './plants/schizachyrium/schizachyrium.js';
 export {
   SCOPARIUM_PROFILE,

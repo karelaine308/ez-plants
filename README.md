@@ -67,7 +67,7 @@ duplicate module is always bundler-side.
 
 # The plants
 
-Twenty-one plants so far (nine cultivars and twelve native species), each a digital twin rather than a generic plant: a
+Twenty-three plants so far (nine cultivars and fourteen native species), each a digital twin rather than a generic plant: a
 persistent structure driven by an **age** and a **day of year**, with a phenology
 calendar built from cited real-world sources.
 
@@ -94,6 +94,8 @@ calendar built from cited real-world sources.
 | Smooth blue aster (_Symphyotrichum laeve_) | Species | Upright vase of smooth blue-green clasping-leaved stems, about 0.9 × 0.9 m, 7 to 11 stems, branching panicles; a second species in the `symphyotrichum` folder, drawn by the same renderer from its own profile (`species: 'laeve'`) | **Dense panicle of about 700 pale blue-violet heads, 15 to 30 rays, 0.75 to 1 in across around a yellow disc that darkens**, late August to about 21 October, peak mid September; stems stand through winter over bare ground and slow brown litter, no rosette |
 | Slender mountain mint (_Pycnanthemum tenuifolium_) | Species | Spreading herbaceous clump, about 0.75 × 0.9 m at age 5, many thin branched stems with needle-narrow leaves | **Flat-topped frothy clusters of tiny white flowers**, June into September; pale then dark seed balls stand through winter over brown litter |
 | Hoary vervain (_Verbena stricta_) | Species | Short-lived taproot clump, about 0.9 × 0.85 m when mature, several square hairy stems with toothed gray-green leaves | **Narrow candelabra spikes, a ring of lavender flowers climbing each one**, June into September; brown seed spikes stand through winter |
+| Field pussytoes (_Antennaria neglecta_) | Species | Low mat of spoon-shaped rosettes joined by runners, about 7 in tall in bloom and 1 ft wide at age 5 (female plant) | **Silver gray-green mat, thin woolly stalks with tight clusters of white brush-like heads** in April, loose seed puffs in May, stalks gone by mid-July, silvery winter mat |
+| Nodding onion (_Allium cernuum_) | Species | Small grassy clump from a tight cluster of bulbs, about 0.38 × 0.28 m at age 5, flat strap leaves under leafless hooked stalks | **Loose half globes of small lilac-pink bells hanging from crooked stalks**, mid June to early September; dry stalks and seed heads stand into March |
 
 All plants are modelled in **metres**, share the same wind clock and backend
 contract, instance pools, LOD controller and validated state cycle, and extend a

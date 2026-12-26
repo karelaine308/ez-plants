@@ -30,6 +30,12 @@ import {
   FISTULOSA_SOURCES,
   AUREA_PROFILE,
   AUREA_SOURCES,
+  Allium,
+  CERNUUM_PROFILE,
+  CERNUUM_SOURCES,
+  Antennaria,
+  NEGLECTA_PROFILE,
+  NEGLECTA_SOURCES,
   LYNWOOD_PROFILE,
   LYNWOOD_SOURCES,
   MALEPARTUS_PROFILE,
@@ -1276,6 +1282,79 @@ export const PLANTS = Object.freeze({
     },
   }),
 
+  'allium-cernuum': Object.freeze({
+    id: 'allium-cernuum',
+    label: 'Nodding onion',
+    labelPl: 'Nodding onion',
+    cultivar: 'Species',
+    species: CERNUUM_PROFILE.species,
+    kicker: 'Garden digital twin · Sproutline',
+    profile: CERNUUM_PROFILE,
+    sources: CERNUUM_SOURCES,
+    defaults: Object.freeze({ age: 5, day: 213 }),
+    maxYears: 20,
+    size: Object.freeze({
+      heightM: CERNUUM_PROFILE.architecture.heightByAgeM[5],
+      radiusM: CERNUUM_PROFILE.architecture.clumpWidthByAgeM[5] / 2,
+    }),
+    bedRadiusM: 0.15,
+    // Close views on the tallest open umbel.
+    focusViews: Object.freeze([
+      ['head', 'Umbel'],
+      ['head-side', 'Umbel side'],
+      ['head-top', 'Umbel top'],
+    ]),
+    profileControl: Object.freeze({
+      key: 'seasonProfile',
+      label: 'Season timing',
+      options: Object.freeze([
+        ['typical', 'Typical'],
+        ['early', 'Early'],
+        ['late', 'Late'],
+      ]),
+    }),
+    seasons: Object.freeze([
+      { label: 'Winter seed heads', day: 20 },
+      { label: 'New blades', day: 100 },
+      { label: 'Hooked buds', day: 170 },
+      { label: 'Peak bloom', day: 213 },
+      { label: 'Capsules', day: 258 },
+      { label: 'Autumn', day: 300 },
+    ]),
+    stats: Object.freeze([
+      { key: 'visibleStems', label: 'Stalks' },
+      { key: 'visibleHeads', label: 'Umbels' },
+      { key: 'visibleOpenHeads', label: 'Open umbels' },
+      { key: 'visibleFlowers', label: 'Open bells' },
+      { key: 'visibleSeedHeads', label: 'Seed heads' },
+      { key: 'visibleLeaves', label: 'Leaves' },
+      { key: 'visibleLitterLeaves', label: 'Litter leaves' },
+    ]),
+    yieldLine: Object.freeze({
+      label: 'Modelled height × spread',
+      key: 'dimensions',
+      unit: 'm',
+      format: (value) =>
+        value
+          ? `${value.heightM.toFixed(2)} × ${value.spreadM.toFixed(2)} m`
+          : '—',
+      note: 'Each bell is one instance on its own short stalk; its tips close for buds and capsules.',
+    }),
+    actions: Object.freeze([]),
+    modelNote:
+      '<strong>A grassy clump under hooked stalks.</strong> Flat strap leaves rise from one tight base. Leafless stalks bend into a hook and hang a loose half globe of small lilac-pink bells, mid June to early September. The dry seed heads stand into March.',
+    create(state) {
+      return new Allium({
+        seed: state.seed ?? 1756,
+        leafWind: state.leafWind,
+        maxYears: 20,
+        ageYears: state.age,
+        dayOfYear: state.day,
+        seasonProfile: state.phenologyProfile,
+      });
+    },
+  }),
+
   'packera-aurea': Object.freeze({
     id: 'packera-aurea',
     label: 'Golden ragwort',
@@ -1410,6 +1489,80 @@ export const PLANTS = Object.freeze({
     create(state) {
       return new Verbena({
         seed: state.seed ?? 1812,
+        leafWind: state.leafWind,
+        maxYears: 20,
+        ageYears: state.age,
+        dayOfYear: state.day,
+        seasonProfile: state.phenologyProfile,
+      });
+    },
+  }),
+
+  'antennaria-neglecta': Object.freeze({
+    id: 'antennaria-neglecta',
+    label: 'Field pussytoes',
+    labelPl: 'Field pussytoes',
+    cultivar: 'Species',
+    species: NEGLECTA_PROFILE.species,
+    kicker: 'Garden digital twin · Sproutline',
+    profile: NEGLECTA_PROFILE,
+    sources: NEGLECTA_SOURCES,
+    defaults: Object.freeze({ age: 5, day: 110 }),
+    maxYears: 20,
+    size: Object.freeze({
+      heightM: NEGLECTA_PROFILE.architecture.matureHeightM,
+      radiusM: NEGLECTA_PROFILE.architecture.matureRadiusM,
+    }),
+    bedRadiusM: 0.2,
+    bedSurfaceM: -0.0002,
+    shadowNormalBias: 0.0015,
+    focusViews: Object.freeze([
+      ['head-top', 'Head top'],
+      ['head-side', 'Head side'],
+    ]),
+    profileControl: Object.freeze({
+      key: 'seasonProfile',
+      label: 'Season timing',
+      options: Object.freeze([
+        ['typical', 'Typical'],
+        ['early', 'Early'],
+        ['late', 'Late'],
+      ]),
+    }),
+    seasons: Object.freeze([
+      { label: 'Winter mat', day: 20 },
+      { label: 'Buds', day: 93 },
+      { label: 'Peak bloom', day: 110 },
+      { label: 'Seed puffs', day: 145 },
+      { label: 'Bare stalks', day: 175 },
+      { label: 'Summer mat', day: 210 },
+      { label: 'Autumn', day: 300 },
+    ]),
+    stats: Object.freeze([
+      { key: 'visibleStems', label: 'Stalks' },
+      { key: 'visibleLeaves', label: 'Leaves' },
+      { key: 'visibleFlowers', label: 'Open heads' },
+      { key: 'visibleFlowerBuds', label: 'Buds' },
+      { key: 'visibleFadedHeads', label: 'Fading heads' },
+      { key: 'visibleSeedHeads', label: 'Seed heads' },
+      { key: 'visibleLitterLeaves', label: 'Litter leaves' },
+    ]),
+    yieldLine: Object.freeze({
+      label: 'Modelled height × spread',
+      key: 'dimensions',
+      unit: 'm',
+      format: (value) =>
+        value
+          ? `${value.heightM.toFixed(2)} × ${value.spreadM.toFixed(2)} m`
+          : '—',
+      note: 'Each head is one instance: a cup of bracts, a silky brush and a seed puff.',
+    }),
+    actions: Object.freeze([]),
+    modelNote:
+      '<strong>A silver mat of small rosettes.</strong> Spoon-shaped woolly leaves, silvery beneath, on runners. Thin woolly stalks carry tight clusters of white female heads in April, fluff into seed puffs in May and are gone by mid-July.',
+    create(state) {
+      return new Antennaria({
+        seed: state.seed ?? 1799,
         leafWind: state.leafWind,
         maxYears: 20,
         ageYears: state.age,
