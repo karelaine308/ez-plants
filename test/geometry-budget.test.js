@@ -173,6 +173,12 @@ const RECORDED = Object.freeze({
   // path for every organ kind it has.
   echinacea: { triangles: [8172, 4340, 2206], draws: [3, 3, 3] },
 
+  // Nodding onion: herbaceous, no wood, so its stalks are an instanced kind and
+  // the umbels would float without them. A flower is one instance (stalk, bell
+  // and stamens): 33 triangles at band 0, then about 8 and 3, every flower kept
+  // at every band; leaves are a 16-triangle blade, then 6 and 4.
+  allium: { triangles: [18143, 4819, 2506], draws: [3, 3, 3] },
+
   // Three parts at every band for the reason Echinacea gives above: a
   // herbaceous plant has no wood, so its stems are an instanced kind, and
   // dropping them past band 0 leaves the arrays floating 1.8 m up in the air
@@ -204,6 +210,15 @@ const RECORDED = Object.freeze({
   // 54% / 33% / 24% of it on the ratchet's seed; the worst of 40 seeds swept
   // is about 22,808 / 4,688 / 1,808, still inside.
   lobelia: { triangles: [13572, 3256, 1184], draws: [3, 3, 3] },
+  // Hoary vervain: three parts at every band for the reason Echinacea gives above
+  // (herbaceous, no wood, so its stems are an instanced kind and the spikes would
+  // float over the leaves without them). A spike is rings of flower instances, each
+  // one geometry carrying the corolla, capsule and bud: 22 triangles at band 0 and
+  // 14 at bands 1 and 2, with the five lobes and the eye a texture and half or a
+  // quarter of the flowers drawn, larger, at the coarse bands. Inside the whole
+  // budget at every band; on this day (age 5, day 230) the plant is lighter than
+  // at its worst, which `geometry-budget-peak.test.js` holds.
+  verbena: { triangles: [9236, 2974, 1570], draws: [3, 3, 3] },
   // Calico aster, Phase 2a build: about 1,400 heads on five stems at age 5, each a
   // 9-triangle head (cup, a ray-plate quad with 14, 17 or 20 rays as a texture, a two-triangle flat disc
   // cone, one puff card), then 3 and 3 (a stable four in five and three in five of the heads drawn, wider). Three draws at every band for the reason

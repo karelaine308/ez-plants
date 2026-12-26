@@ -1,0 +1,446 @@
+{
+ "plant": "antennaria",
+ "peakAge": 5,
+ "peakDay": 115,
+ "sources": [
+  {
+   "id": "mobot",
+   "name": "Missouri Botanical Garden Plant Finder",
+   "url": "https://plantfinder.mobot.org/PlantFinderDetails.aspx?taxonid=302490",
+   "reputable": true,
+   "shows": "height, spread, bloom, leaves, heads, culture",
+   "license": "not checked",
+   "published": "undated",
+   "checked": "2026-12-25",
+   "status": "READ"
+  },
+  {
+   "id": "ncsu",
+   "name": "NC State Extension Plant Toolbox",
+   "url": "https://plants.ces.ncsu.edu/plants/Antennaria-neglecta",
+   "reputable": true,
+   "shows": "height, width, leaves, bloom",
+   "license": "not checked",
+   "published": "undated",
+   "checked": "2026-12-25",
+   "status": "READ"
+  },
+  {
+   "id": "lbj",
+   "name": "Lady Bird Johnson Wildflower Center",
+   "url": "https://www.wildflower.org/plants/result.php?id_plant=anne",
+   "reputable": true,
+   "shows": "height, bloom months, range, conditions",
+   "license": "not checked",
+   "published": "undated",
+   "checked": "2026-12-25",
+   "status": "READ"
+  },
+  {
+   "id": "ndsu",
+   "name": "NDSU DREC 17-1127, Autecology of field pussytoes",
+   "url": "https://www.ndsu.edu/agriculture/sites/default/files/2022-10/Field%20pussytoes%202017%20Drec%201127.pdf",
+   "reputable": true,
+   "shows": "stolons, leaves, winter leaves, scape elongation",
+   "license": "not checked",
+   "published": "2017-11",
+   "checked": "2026-12-25",
+   "status": "READ"
+  },
+  {
+   "id": "sdsu",
+   "name": "South Dakota State Open PRAIRIE native plant record",
+   "url": "https://openprairie.sdstate.edu/nativeplant/81/",
+   "reputable": true,
+   "shows": "stem height, leaves, involucre",
+   "license": "not checked",
+   "published": "2016-11-14",
+   "checked": "2026-12-25",
+   "status": "READ"
+  },
+  {
+   "id": "nybg",
+   "name": "NYBG monograph details",
+   "url": "https://sweetgum.nybg.org/science/world-flora/monographs-details/?irn=10130",
+   "reputable": true,
+   "shows": "stolons, head size, apomixis",
+   "license": "not checked",
+   "published": "undated",
+   "checked": "2026-12-25",
+   "status": "READ (summary)"
+  },
+  {
+   "id": "usda",
+   "name": "USDA PLANTS ANNE",
+   "url": "https://plants.sc.egov.usda.gov/plant-profile/ANNE",
+   "reputable": true,
+   "shows": "native status and map",
+   "license": "not checked",
+   "published": "undated",
+   "checked": "2026-12-25",
+   "status": "READ"
+  },
+  {
+   "id": "npt",
+   "name": "Native Plant Trust Garden Plant Finder",
+   "url": "https://plantfinder.nativeplanttrust.org/plant/Antennaria-neglecta",
+   "reputable": true,
+   "shows": "mat height, spread, litter",
+   "license": "not checked",
+   "published": "undated",
+   "checked": "2026-12-25",
+   "status": "READ"
+  },
+  {
+   "id": "bwsr",
+   "name": "Minnesota BWSR featured plant",
+   "url": "https://bwsr.state.mn.us/sites/default/files/2024-03/featured_plant_april_2024_field_pussytoes.pdf",
+   "reputable": true,
+   "shows": "slow spread, height, bloom, host",
+   "license": "not checked",
+   "published": "2024-04",
+   "checked": "2026-12-25",
+   "status": "READ"
+  },
+  {
+   "id": "unl",
+   "name": "University of Nebraska Backyard Farmer",
+   "url": "https://byf.unl.edu/prairie-pussytoes-antennaria-neglecta/",
+   "reputable": true,
+   "shows": "spread, hardiness, foliage",
+   "license": "not checked",
+   "published": "2026-04",
+   "checked": "2026-12-25",
+   "status": "READ"
+  },
+  {
+   "id": "mn-wf",
+   "name": "Minnesota Wildflowers",
+   "url": "https://www.minnesotawildflowers.info/flower/field-pussytoes",
+   "reputable": false,
+   "shows": "male and female heads, leaves, persistence; photographs 2006-2016",
+   "license": "not checked",
+   "published": "undated",
+   "checked": "2026-12-25",
+   "status": "READ"
+  },
+  {
+   "id": "illinois",
+   "name": "Illinois Wildflowers",
+   "url": "https://www.illinoiswildflowers.info/prairie/plantx/fld_pussytoesx.htm",
+   "reputable": false,
+   "shows": "height, bloom duration, leaves",
+   "license": "not checked",
+   "published": "undated",
+   "checked": "2026-12-25",
+   "status": "READ"
+  },
+  {
+   "id": "kansas",
+   "name": "Kansas Wildflowers and Grasses",
+   "url": "https://kswildflower.org/plants/antennaria-neglecta",
+   "reputable": false,
+   "shows": "head diameter, sexes, leaves",
+   "license": "not checked",
+   "published": "undated",
+   "checked": "2026-12-25",
+   "status": "READ"
+  },
+  {
+   "id": "prairie-moon",
+   "name": "Prairie Moon Nursery",
+   "url": "https://www.prairiemoon.com/antennaria-neglecta.html",
+   "reputable": false,
+   "shows": "spacing, plug size, semi-evergreen",
+   "license": "not checked",
+   "published": "undated",
+   "checked": "2026-12-25",
+   "status": "READ"
+  },
+  {
+   "id": "prairie-nursery",
+   "name": "Prairie Nursery",
+   "url": "https://www.prairienursery.com/field-pussytoes-antennaria-neglecta.html",
+   "reputable": false,
+   "shows": "height, spread rate, spacing",
+   "license": "not checked",
+   "published": "undated",
+   "checked": "2026-12-25",
+   "status": "READ"
+  },
+  {
+   "id": "inat",
+   "name": "iNaturalist histogram API, taxon 127005",
+   "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=127005&place_id=31,20,42&term_id=12&term_value_id=13&date_field=observed&interval=week_of_year",
+   "reputable": true,
+   "shows": "flowering timing",
+   "license": "not checked",
+   "published": "undated",
+   "checked": "2026-12-25",
+   "status": "READ",
+   "observed": "all years to 2026"
+  },
+  {
+   "id": "inat-photos",
+   "name": "iNaturalist cultivated photographs (observation ids in the report)",
+   "url": "https://www.inaturalist.org/observations/352132996",
+   "reputable": false,
+   "shows": "stem counts, proportions, winter mats; identifications unverified",
+   "license": "not checked",
+   "published": "2019-2026",
+   "checked": "2026-12-25",
+   "status": "READ"
+  },
+  {
+   "id": "owner",
+   "name": "Owner's chart row (her notes)",
+   "url": "",
+   "reputable": false,
+   "shows": "height 4-8 in, Apr-May, white",
+   "license": "not checked",
+   "published": "undated",
+   "checked": "2026-12-25",
+   "status": "READ"
+  }
+ ],
+ "bloomData": {
+  "place": {
+   "name": "Ohio + Indiana + Pennsylvania",
+   "inaturalistPlaceId": "31,20,42"
+  },
+  "weeklyFloweringObservations": {
+   "14": 1,
+   "15": 8,
+   "16": 9,
+   "17": 9,
+   "18": 5,
+   "19": 3,
+   "21": 1
+  },
+  "lastFiveYears": {
+   "2021-2025": {
+    "14": 1,
+    "15": 6,
+    "16": 6,
+    "17": 3,
+    "19": 1
+   }
+  },
+  "ohioOnly": {
+   "place": 31,
+   "all": {
+    "15": 3,
+    "16": 1,
+    "17": 1,
+    "18": 1,
+    "19": 1
+   },
+   "2021-2025": {
+    "15": 2,
+    "17": 1,
+    "19": 1
+   }
+  },
+  "retrieval": "Fetched 2026-12-25; Flowers annotation (term 12 value 13); regional sum 36 and Ohio sum 7 match API totals. Ohio alone is too sparse, so neighbors are pooled."
+ },
+ "checks": [
+  {
+   "id": "height-mean",
+   "label": "Flowering height at peak, 4-10 in (sourced overlap)",
+   "type": "heightMean",
+   "tier": "gate",
+   "origin": "sourced",
+   "sources": [
+    "mobot",
+    "lbj",
+    "sdsu",
+    "ncsu"
+   ],
+   "params": {
+    "range": [
+     0.33,
+     0.83
+    ]
+   }
+  },
+  {
+   "id": "height-owner",
+   "label": "Flowering height, owner chart 4-8 in",
+   "type": "heightMean",
+   "tier": "advisory",
+   "origin": "owner",
+   "sources": [
+    "owner"
+   ],
+   "params": {
+    "range": [
+     0.33,
+     0.67
+    ]
+   }
+  },
+  {
+   "id": "height-max",
+   "label": "Nothing taller than 16 in, including female seed stalks (tolerance on 12 in fruiting scapes)",
+   "type": "heightMax",
+   "tier": "gate",
+   "origin": "tolerance",
+   "sources": [
+    "mn-wf",
+    "ndsu"
+   ],
+   "params": {
+    "max": 1.33
+   }
+  },
+  {
+   "id": "stems-clump",
+   "label": "Flowering stems on an established clump (photo counts 8 to 40+, age unknown)",
+   "type": "ramp",
+   "tier": "advisory",
+   "origin": "sourced: counted from photo",
+   "sources": [
+    "inat-photos"
+   ],
+   "params": {
+    "stat": "stems",
+    "ages": [
+     3,
+     5
+    ],
+    "range": [
+     8,
+     40
+    ]
+   }
+  },
+  {
+   "id": "heads-clump",
+   "label": "Heads on an established clump: 8-40 stems x 2-8 heads",
+   "type": "ramp",
+   "tier": "advisory",
+   "origin": "tolerance: derived",
+   "sources": [
+    "inat-photos",
+    "mn-wf"
+   ],
+   "params": {
+    "stat": "heads",
+    "ages": [
+     5
+    ],
+    "range": [
+     25,
+     200
+    ]
+   }
+  },
+  {
+   "id": "plug-no-bloom",
+   "label": "Plug does not flower in its first season (owner to decide)",
+   "type": "absent",
+   "tier": "advisory",
+   "origin": "tolerance: awaiting owner",
+   "sources": [
+    "illinois"
+   ],
+   "params": {
+    "age": 0,
+    "stats": [
+     "heads",
+     "stems",
+     "seedHeads"
+    ]
+   }
+  },
+  {
+   "id": "bloom-median",
+   "label": "Median bloom week near 17 (OH+IN+PA)",
+   "type": "bloomPercentile",
+   "tier": "gate",
+   "origin": "sourced; tolerance 2 weeks for sparse data",
+   "sources": [
+    "inat"
+   ],
+   "params": {
+    "q": 0.5,
+    "tolerance": 2,
+    "weeks": [
+     10,
+     30
+    ]
+   }
+  },
+  {
+   "id": "bloom-end",
+   "label": "Last week with open flowers at 10% of peak",
+   "type": "bloomEnd",
+   "tier": "gate",
+   "origin": "sourced iNat tail, tolerance to early June",
+   "sources": [
+    "inat",
+    "mobot"
+   ],
+   "params": {
+    "fraction": 0.1,
+    "range": [
+     19,
+     23
+    ]
+   }
+  },
+  {
+   "id": "bloom-shape",
+   "label": "Weekly bloom curve follows observations",
+   "type": "bloomCorrelation",
+   "tier": "advisory",
+   "origin": "sourced; 36 records only",
+   "sources": [
+    "inat"
+   ],
+   "params": {
+    "weeks": [
+     10,
+     26
+    ],
+    "minR": 0.7
+   }
+  },
+  {
+   "id": "winter-leaves",
+   "label": "Low mat persists in winter",
+   "type": "winterLeaves",
+   "tier": "advisory",
+   "origin": "sourced behaviour; numbers are tolerance",
+   "sources": [
+    "ndsu",
+    "prairie-moon",
+    "mn-wf"
+   ],
+   "params": {
+    "day": 20,
+    "minCount": 30,
+    "maxHeightM": 0.08,
+    "minShare": 0.95
+   }
+  }
+ ],
+ "note": "Ranges written before any build. Dioecious: ranges assume a female plant (owner to decide). No winterStanding check: no stalks or seed heads are seen standing in winter. Counts by age have no source. Owner approved female, no year-0 bloom, April-May and the by-age counts on 2026-12-25.",
+ "visual": [
+  "mat of spoon-shaped silver gray-green rosettes on stolons",
+  "silver-white leaf undersides",
+  "thin woolly stalks with tiny linear leaves to the top",
+  "female white brush heads or male brown-dotted domes",
+  "female stalks lengthen then fluff",
+  "no tall winter structure",
+  "Owner review 25-26 Dec 2026: rosettes rest on the soil; winter mat silver gray with some muted purple-brown leaves (lightened until it read silver in the Sproutline planner; very pale in the demo)",
+  "Owner review 26 Dec 2026: stalks about 1.5 times thicker and female heads oval, about 1/4 by 3/8 in, as compact brushes (length from Minnesota Wildflowers; stalk thickness and head width judged from photographs, not sourced); April heads read cream-pink, more tan from a distance in the planner"
+ ],
+ "stats": {
+  "heads": "visibleHeads",
+  "flowers": "visibleFlowers",
+  "stems": "visibleStems",
+  "seedHeads": "visibleSeedHeads",
+  "height": "dimensions.heightM"
+ }
+}

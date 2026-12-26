@@ -266,10 +266,39 @@ const PEAKS = Object.freeze({
     triangles: [17077, 4284, 1486],
     draws: [3, 3, 3],
   },
+  // Hoary vervain, swept 2026-12 over seeds 'budget', seed-1, seed-3, seed-5,
+  // seed-8 and seed-12 at ages 3, 5 and 8, every fifth day (and ages 3, 4, 5 and
+  // 8 for 'budget'): heaviest at age 3 in late summer, when every flower of every
+  // spike is on the plant as a capsule, a faded or an open flower or a bud, about
+  // day 255. The heaviest of those seeds costs 13,762 / 4,368 / 2,258, inside the
+  // budget on every band; this entry is the ratchet's seed. Three draws at every
+  // band for the reason the sibling file gives (herbaceous, stems are a kind).
+  // Needs a re-sweep when the bloom dates or the flower count per spike move.
+  verbena: {
+    age: 3,
+    day: 200,
+    triangles: [23816, 6126, 3258],
+    draws: [3, 3, 3],
+  },
   monarda: {
     age: 5,
     day: 255,
     triangles: [12012, 3820, 1856],
+    draws: [3, 3, 3],
+  },
+  // Nodding onion: swept over ages 3, 5 and 8 every tenth day on the budget
+  // seed; the worst is the clump in full flower (about 17 umbels of 25 bells).
+  // Across 17 seeds the most was 24,446 / 6,568 / 3,466. Herbaceous, so three
+  // draws at every band.
+  allium: { age: 5, day: 215, triangles: [18399, 4915, 2570], draws: [3, 3, 3] },
+  // Swept over ages 3, 5 and 8, every tenth day: worst on day 95 at age 8, when
+  // last year's leaves and this year's overlap under the new stalks. Herbaceous,
+  // so three draws; the smooth bract cups put it near the top of the allowance
+  // (22,754 / 7,748 / 3,268 at most over 30 seeds at ages 8 and 20).
+  antennaria: {
+    age: 8,
+    day: 95,
+    triangles: [20333, 6912, 2946],
     draws: [3, 3, 3],
   },
   // Swept over ages 3, 5 and 8, every fifth day on the budget seed, and eight

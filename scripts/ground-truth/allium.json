@@ -1,0 +1,451 @@
+{
+ "plant": "allium",
+ "class": "Allium",
+ "peakAge": 5,
+ "peakDay": 212,
+ "sources": [
+  {
+   "id": "mbg",
+   "name": "Missouri Botanical Garden Plant Finder, Allium cernuum",
+   "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=282058",
+   "reputable": true,
+   "shows": "height, spread, bloom, sun, water, foliage dieback, self-seeding",
+   "license": "look-only",
+   "published": "undated",
+   "checked": "2026-12-25",
+   "status": "read"
+  },
+  {
+   "id": "uwisc",
+   "name": "University of Wisconsin Extension, Nodding onion",
+   "url": "https://hort.extension.wisc.edu/articles/nodding-onion-allium-cernuum/",
+   "reputable": true,
+   "shows": "height, leaves, flowers per umbel, first bloom year, seed head",
+   "license": "look-only",
+   "published": "2026",
+   "checked": "2026-12-25",
+   "status": "read"
+  },
+  {
+   "id": "ncsu",
+   "name": "NC State Extension Plant Toolbox",
+   "url": "https://plants.ces.ncsu.edu/plants/allium-cernuum/",
+   "reputable": true,
+   "shows": "height, width, leaf length, umbel width, flower size, pH",
+   "license": "look-only",
+   "published": "undated",
+   "checked": "2026-12-25",
+   "status": "read"
+  },
+  {
+   "id": "lbj",
+   "name": "Lady Bird Johnson Wildflower Center ALCE2",
+   "url": "https://www.wildflower.org/plants/result.php?id_plant=ALCE2",
+   "reputable": true,
+   "shows": "height, bloom months, habit, browsing",
+   "license": "look-only",
+   "published": "2026-11-10",
+   "checked": "2026-12-25",
+   "status": "read"
+  },
+  {
+   "id": "npt",
+   "name": "Native Plant Trust Plant Finder",
+   "url": "https://plantfinder.nativeplanttrust.org/plant/Allium-cernuum",
+   "reputable": true,
+   "shows": "height 12-18 in, spread 8-14 in, deer/rabbit resistant",
+   "license": "look-only",
+   "published": "undated",
+   "checked": "2026-12-25",
+   "status": "read"
+  },
+  {
+   "id": "sdsu",
+   "name": "South Dakota State University, Open Prairie native plants (R. N. Reese)",
+   "url": "https://openprairie.sdstate.edu/nativeplant/173",
+   "reputable": true,
+   "shows": "leaf width, tepal length, spathe, stamens, capsule",
+   "license": "look-only",
+   "published": "undated",
+   "checked": "2026-12-25",
+   "status": "read"
+  },
+  {
+   "id": "odnr",
+   "name": "Ohio DNR summer wildflower checklist",
+   "url": "https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/natural-areas/Wildflowers/wildflowerchecklist-summer.pdf",
+   "reputable": true,
+   "shows": "listed as an Ohio native summer wildflower",
+   "license": "look-only",
+   "published": "undated",
+   "checked": "2026-12-25",
+   "status": "read"
+  },
+  {
+   "id": "bonap",
+   "name": "BONAP county map, Allium cernuum",
+   "url": "https://bonap.net/TDC/Image/Map?taxonType=Species&taxonId=433&locationType=County&mapType=Normal",
+   "reputable": true,
+   "shows": "native in Ohio counties",
+   "license": "look-only",
+   "published": "2014-11-02",
+   "checked": "2026-12-25",
+   "status": "read"
+  },
+  {
+   "id": "washu",
+   "name": "University of Washington propagation protocol (E. Woods, student course protocol)",
+   "url": "https://courses.washington.edu/esrm412/protocols/2015/ALCE2.pdf",
+   "reputable": false,
+   "shows": "seedlings very small, several years to flower, capsule colour",
+   "license": "look-only",
+   "published": "2015-05-13",
+   "checked": "2026-12-25",
+   "status": "read"
+  },
+  {
+   "id": "ilw",
+   "name": "Illinois Wildflowers (J. Hilty)",
+   "url": "https://www.illinoiswildflowers.info/prairie/plantx/nod_onionx.htm",
+   "reputable": false,
+   "shows": "leaf, umbel, 3-4 week bloom, offsets",
+   "license": "look-only",
+   "published": "undated",
+   "checked": "2026-12-25",
+   "status": "read"
+  },
+  {
+   "id": "mnw",
+   "name": "Minnesota Wildflowers (includes garden photos by P. Dziuk, 2013)",
+   "url": "https://www.minnesotawildflowers.info/flower/nodding-wild-onion",
+   "reputable": false,
+   "shows": "umbel width, crook stays in fruit, garden clump photo",
+   "license": "look-only",
+   "published": "undated; comments 2017-2024",
+   "checked": "2026-12-25",
+   "status": "read"
+  },
+  {
+   "id": "eloise",
+   "name": "Friends of Eloise Butler Wildflower Garden",
+   "url": "https://www.friendsofeloisebutler.org/pages/plants/noddingwildonion.html",
+   "reputable": true,
+   "shows": "flowers per umbel 8-35, capsules turn upward",
+   "license": "look-only",
+   "published": "undated",
+   "checked": "2026-12-25",
+   "status": "read"
+  },
+  {
+   "id": "pnursery",
+   "name": "Prairie Nursery",
+   "url": "https://www.prairienursery.com/nodding-pink-onion-allium-cernuum.html",
+   "reputable": false,
+   "shows": "early emergence, leaves last to snow",
+   "license": "look-only",
+   "published": "undated",
+   "checked": "2026-12-25",
+   "status": "read"
+  },
+  {
+   "id": "inat",
+   "name": "iNaturalist, taxon 116364, Ohio place 31",
+   "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=116364&place_id=31&term_id=12&term_value_id=13&date_field=observed&interval=week_of_year",
+   "reputable": true,
+   "shows": "bloom timing",
+   "license": "look-only",
+   "published": "live",
+   "checked": "2026-12-25",
+   "status": "read",
+   "observed": "2006-2026"
+  },
+  {
+   "id": "photos",
+   "name": "iNaturalist observation photographs (ids in research-report.md)",
+   "url": "https://www.inaturalist.org/observations/303000488",
+   "reputable": false,
+   "shows": "clump counts, proportions, winter stand, winter leaves",
+   "license": "look-only",
+   "published": "2015-2026",
+   "checked": "2026-12-25",
+   "status": "read"
+  },
+  {
+   "id": "owner",
+   "name": "Owner chart row",
+   "url": "owner:chart",
+   "reputable": false,
+   "shows": "height 1-2 ft, Jul-Aug, pink, winter sown 2026-11-29",
+   "license": "look-only",
+   "published": "2026",
+   "checked": "2026-12-25",
+   "status": "owner"
+  },
+  {
+   "id": "photo-hook-1",
+   "name": "iNaturalist observation 281169307",
+   "url": "https://www.inaturalist.org/observations/281169307",
+   "reputable": false,
+   "shows": "young stalk already looped while still inside the leaf tuft (May)",
+   "license": "look-only",
+   "published": "2025",
+   "checked": "2026-12-26",
+   "status": "read"
+  },
+  {
+   "id": "photo-hook-2",
+   "name": "iNaturalist observation 279334033",
+   "url": "https://www.inaturalist.org/observations/279334033",
+   "reputable": false,
+   "shows": "tight young hook with the bud pointing sideways (May)",
+   "license": "look-only",
+   "published": "2025",
+   "checked": "2026-12-26",
+   "status": "read"
+  },
+  {
+   "id": "photo-hook-3",
+   "name": "iNaturalist observation 383483515",
+   "url": "https://www.inaturalist.org/observations/383483515",
+   "reputable": false,
+   "shows": "wide, lopsided bend of a stalk in bud",
+   "license": "look-only",
+   "published": "undated",
+   "checked": "2026-12-26",
+   "status": "read"
+  }
+ ],
+ "bloomData": {
+  "place": {
+   "name": "Ohio",
+   "inaturalistPlaceId": 31
+  },
+  "weeklyFloweringObservations": {
+   "24": 1,
+   "26": 2,
+   "27": 3,
+   "28": 5,
+   "29": 9,
+   "30": 8,
+   "31": 12,
+   "32": 7,
+   "33": 6,
+   "34": 6,
+   "35": 2,
+   "36": 2,
+   "38": 1
+  },
+  "weeklyFloweringObservations2021to2025": {
+   "26": 2,
+   "27": 2,
+   "28": 5,
+   "29": 6,
+   "30": 5,
+   "31": 9,
+   "32": 5,
+   "33": 3,
+   "34": 1,
+   "35": 1,
+   "36": 1
+  },
+  "note": "Retrieved 2026-12-25; Flowers annotation; sum 64 = API total 64; 2021-2025 sum 40 = API total 40; 2026 adds 12."
+ },
+ "checks": [
+  {
+   "id": "height-owner",
+   "label": "Mature clump height, owner chart 1-2 ft",
+   "type": "heightMean",
+   "tier": "gate",
+   "origin": "owner",
+   "sources": [
+    "owner",
+    "ncsu"
+   ],
+   "params": {
+    "range": [
+     1.0,
+     2.0
+    ]
+   }
+  },
+  {
+   "id": "height-sourced",
+   "label": "Typical height 1-1.5 ft (overlap of reputable ranges)",
+   "type": "heightMean",
+   "tier": "advisory",
+   "origin": "sourced",
+   "sources": [
+    "mbg",
+    "npt",
+    "ncsu"
+   ],
+   "params": {
+    "range": [
+     1.0,
+     1.5
+    ]
+   }
+  },
+  {
+   "id": "height-max",
+   "label": "No plant above 2 ft",
+   "type": "heightMax",
+   "tier": "gate",
+   "origin": "sourced",
+   "sources": [
+    "mbg",
+    "lbj",
+    "ncsu"
+   ],
+   "params": {
+    "max": 2.0
+   }
+  },
+  {
+   "id": "clump-umbels",
+   "label": "Umbels per mature clump (5 garden photos: 11-27, median 19; widened by 1)",
+   "type": "ramp",
+   "tier": "gate",
+   "origin": "counted from photo + tolerance",
+   "sources": [
+    "photos",
+    "mnw"
+   ],
+   "params": {
+    "stat": "heads",
+    "ages": [
+     5
+    ],
+    "range": [
+     10,
+     28
+    ]
+   }
+  },
+  {
+   "id": "plug-no-bloom",
+   "label": "No umbels at age 0 (owner approved 2026-12-25)",
+   "type": "absent",
+   "tier": "gate",
+   "origin": "owner decision + sourced",
+   "sources": [
+    "uwisc",
+    "washu"
+   ],
+   "params": {
+    "age": 0,
+    "stats": [
+     "heads",
+     "flowers",
+     "seedHeads"
+    ]
+   }
+  },
+  {
+   "id": "bloom-median",
+   "label": "Median bloom week near Ohio data",
+   "type": "bloomPercentile",
+   "tier": "gate",
+   "origin": "sourced + tolerance 2 weeks",
+   "sources": [
+    "inat"
+   ],
+   "params": {
+    "q": 0.5,
+    "tolerance": 2,
+    "weeks": [
+     23,
+     40
+    ]
+   }
+  },
+  {
+   "id": "bloom-end",
+   "label": "Last week with 10% of peak flowers",
+   "type": "bloomEnd",
+   "tier": "gate",
+   "origin": "sourced + tolerance",
+   "sources": [
+    "inat",
+    "mbg"
+   ],
+   "params": {
+    "fraction": 0.1,
+    "range": [
+     34,
+     38
+    ]
+   }
+  },
+  {
+   "id": "bloom-shape",
+   "label": "Weekly bloom correlation",
+   "type": "bloomCorrelation",
+   "tier": "advisory",
+   "origin": "tolerance",
+   "sources": [
+    "inat"
+   ],
+   "params": {
+    "weeks": [
+     23,
+     40
+    ],
+    "minR": 0.75
+   }
+  },
+  {
+   "id": "winter-seedheads",
+   "label": "Dry umbels still standing in January",
+   "type": "winterStanding",
+   "tier": "advisory",
+   "origin": "sourced (photos)",
+   "sources": [
+    "photos",
+    "mnw"
+   ],
+   "params": {
+    "stat": "seedHeads",
+    "day": 20,
+    "min": 4
+   }
+  },
+  {
+   "id": "winter-leaves",
+   "label": "Thin leaves and litter low on the ground in January",
+   "type": "winterLeaves",
+   "tier": "advisory",
+   "origin": "photos + tolerance",
+   "sources": [
+    "photos",
+    "pnursery"
+   ],
+   "params": {
+    "day": 20,
+    "minCount": 10,
+    "maxHeightM": 0.25,
+    "minShare": 0.9
+   }
+  }
+ ],
+ "note": "Ranges written before any build. heads = umbels (one per scape). Umbel size (1.5-2 in wide: ncsu, mnw; 1-2 in: ilw) and flowers per umbel (8-35: eloise, uwisc up to 30, sdsu up to 30; ilw 40-60 outlier) need a build-side test; the gate has no per-head type. Depth of umbel about 0.6-0.9 of width is eyeballed. Tolerances await owner approval. Owner approved the plan-review choices and ranges 2026-12-25 (height about 1.25 ft, bloom mid June to early Sept, pale lilac-pink, umbels 0/1/3/8/19 at ages 0/1/2/3/5; ages 1-3 are assumptions and are not gated).",
+ "visual": [
+  "scape crook and nodding umbel",
+  "bell flowers with exserted yellow anthers",
+  "buds in a pointed spathe hanging from the hook",
+  "capsules turn upward in fruit",
+  "straw-coloured winter scapes with open capsules and black seeds",
+  "flat grass-like leaf tuft",
+  "owner 2026-12-25: bells rounded, yellow tips as dots, hooks smooth; lighter yellow-green leaf and lilac-pink flower are the owner's choice",
+  "owner 2026-12-26: a constant half-circle bend looked unnatural; stalk bends and flower stalks reshaped to vary and arch, judged much better",
+  "owner 2026-12-26: stalks leave the ground straight; young stalks come up already hooked (iNaturalist 281169307)",
+  "open: some real young hooks curl further than the model's; dark flower-stalk arches can read thin and spidery close up"
+ ],
+ "stats": {
+  "heads": "visibleHeads",
+  "flowers": "visibleFlowers",
+  "stems": "visibleStems",
+  "seedHeads": "visibleSeedHeads",
+  "height": "dimensions.heightM"
+ }
+}

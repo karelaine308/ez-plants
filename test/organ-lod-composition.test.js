@@ -118,6 +118,9 @@ const EXPECTED = Object.freeze({
   // this plant's coarse-band cost and none of its coarse-band silhouette. See
   // `geometry-budget-peak.test.js`, where the ladder they used to flatten is
   // recorded.
+  'allium/flowers': ['subset'],
+  'allium/leaves': ['subset'],
+  'allium/stems': ['subset'],
   'blackcurrant/berries': ['dropped'],
   'blackcurrant/buds': ['dropped'],
   'blackcurrant/calyces': ['dropped'],
@@ -144,6 +147,9 @@ const EXPECTED = Object.freeze({
   'lobelia/flowers': ['subset'],
   'lobelia/leaves': ['subset'],
   'lobelia/stems': ['subset'],
+  'verbena/flowers': ['subset'],
+  'verbena/leaves': ['subset'],
+  'verbena/stems': ['subset'],
   'lateriflorum/heads': ['subset'],
   'lateriflorum/leaves': ['subset'],
   'lateriflorum/stems': ['subset'],
@@ -159,6 +165,9 @@ const EXPECTED = Object.freeze({
   'monarda/heads': ['subset'],
   'monarda/leaves': ['subset'],
   'monarda/stems': ['subset'],
+  'antennaria/heads': ['subset'],
+  'antennaria/leaves': ['subset'],
+  'antennaria/stems': ['subset'],
   'packera/heads': ['subset'],
   'packera/leaves': ['subset'],
   'packera/stems': ['subset'],
@@ -691,7 +700,7 @@ test('the compositional path has a majority of organ kinds to serve', () => {
     [],
     'a kind stopped composing; it cannot share one allocation across its bands',
   );
-  assert.equal(Object.keys(EXPECTED).length, 63);
+  assert.equal(Object.keys(EXPECTED).length, 72);
 });
 
 test('the reconstruction margin is reported, not merely asserted', () => {
