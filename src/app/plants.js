@@ -30,6 +30,9 @@ import {
   Allium,
   CERNUUM_PROFILE,
   CERNUUM_SOURCES,
+  Antennaria,
+  NEGLECTA_PROFILE,
+  NEGLECTA_SOURCES,
   LYNWOOD_PROFILE,
   LYNWOOD_SOURCES,
   MALEPARTUS_PROFILE,
@@ -1409,6 +1412,80 @@ export const PLANTS = Object.freeze({
     create(state) {
       return new Packera({
         seed: state.seed ?? 1798,
+        leafWind: state.leafWind,
+        maxYears: 20,
+        ageYears: state.age,
+        dayOfYear: state.day,
+        seasonProfile: state.phenologyProfile,
+      });
+    },
+  }),
+
+  'antennaria-neglecta': Object.freeze({
+    id: 'antennaria-neglecta',
+    label: 'Field pussytoes',
+    labelPl: 'Field pussytoes',
+    cultivar: 'Species',
+    species: NEGLECTA_PROFILE.species,
+    kicker: 'Garden digital twin · Sproutline',
+    profile: NEGLECTA_PROFILE,
+    sources: NEGLECTA_SOURCES,
+    defaults: Object.freeze({ age: 5, day: 110 }),
+    maxYears: 20,
+    size: Object.freeze({
+      heightM: NEGLECTA_PROFILE.architecture.matureHeightM,
+      radiusM: NEGLECTA_PROFILE.architecture.matureRadiusM,
+    }),
+    bedRadiusM: 0.2,
+    bedSurfaceM: -0.0002,
+    shadowNormalBias: 0.0015,
+    focusViews: Object.freeze([
+      ['head-top', 'Head top'],
+      ['head-side', 'Head side'],
+    ]),
+    profileControl: Object.freeze({
+      key: 'seasonProfile',
+      label: 'Season timing',
+      options: Object.freeze([
+        ['typical', 'Typical'],
+        ['early', 'Early'],
+        ['late', 'Late'],
+      ]),
+    }),
+    seasons: Object.freeze([
+      { label: 'Winter mat', day: 20 },
+      { label: 'Buds', day: 93 },
+      { label: 'Peak bloom', day: 110 },
+      { label: 'Seed puffs', day: 145 },
+      { label: 'Bare stalks', day: 175 },
+      { label: 'Summer mat', day: 210 },
+      { label: 'Autumn', day: 300 },
+    ]),
+    stats: Object.freeze([
+      { key: 'visibleStems', label: 'Stalks' },
+      { key: 'visibleLeaves', label: 'Leaves' },
+      { key: 'visibleFlowers', label: 'Open heads' },
+      { key: 'visibleFlowerBuds', label: 'Buds' },
+      { key: 'visibleFadedHeads', label: 'Fading heads' },
+      { key: 'visibleSeedHeads', label: 'Seed heads' },
+      { key: 'visibleLitterLeaves', label: 'Litter leaves' },
+    ]),
+    yieldLine: Object.freeze({
+      label: 'Modelled height × spread',
+      key: 'dimensions',
+      unit: 'm',
+      format: (value) =>
+        value
+          ? `${value.heightM.toFixed(2)} × ${value.spreadM.toFixed(2)} m`
+          : '—',
+      note: 'Each head is one instance: a cup of bracts, a silky brush and a seed puff.',
+    }),
+    actions: Object.freeze([]),
+    modelNote:
+      '<strong>A silver mat of small rosettes.</strong> Spoon-shaped woolly leaves, silvery beneath, on runners. Thin woolly stalks carry tight clusters of white female heads in April, fluff into seed puffs in May and are gone by mid-July.',
+    create(state) {
+      return new Antennaria({
+        seed: state.seed ?? 1799,
         leafWind: state.leafWind,
         maxYears: 20,
         ageYears: state.age,

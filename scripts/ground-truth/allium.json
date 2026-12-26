@@ -180,6 +180,39 @@
    "published": "2026",
    "checked": "2026-12-25",
    "status": "owner"
+  },
+  {
+   "id": "photo-hook-1",
+   "name": "iNaturalist observation 281169307",
+   "url": "https://www.inaturalist.org/observations/281169307",
+   "reputable": false,
+   "shows": "young stalk already looped while still inside the leaf tuft (May)",
+   "license": "look-only",
+   "published": "2025",
+   "checked": "2026-12-26",
+   "status": "read"
+  },
+  {
+   "id": "photo-hook-2",
+   "name": "iNaturalist observation 279334033",
+   "url": "https://www.inaturalist.org/observations/279334033",
+   "reputable": false,
+   "shows": "tight young hook with the bud pointing sideways (May)",
+   "license": "look-only",
+   "published": "2025",
+   "checked": "2026-12-26",
+   "status": "read"
+  },
+  {
+   "id": "photo-hook-3",
+   "name": "iNaturalist observation 383483515",
+   "url": "https://www.inaturalist.org/observations/383483515",
+   "reputable": false,
+   "shows": "wide, lopsided bend of a stalk in bud",
+   "license": "look-only",
+   "published": "undated",
+   "checked": "2026-12-26",
+   "status": "read"
   }
  ],
  "bloomData": {
@@ -402,7 +435,11 @@
   "buds in a pointed spathe hanging from the hook",
   "capsules turn upward in fruit",
   "straw-coloured winter scapes with open capsules and black seeds",
-  "flat grass-like leaf tuft"
+  "flat grass-like leaf tuft",
+  "owner 2026-12-25: bells rounded, yellow tips as dots, hooks smooth; lighter yellow-green leaf and lilac-pink flower are the owner's choice",
+  "owner 2026-12-26: a constant half-circle bend looked unnatural; stalk bends and flower stalks reshaped to vary and arch, judged much better",
+  "owner 2026-12-26: stalks leave the ground straight; young stalks come up already hooked (iNaturalist 281169307)",
+  "open: some real young hooks curl further than the model's; dark flower-stalk arches can read thin and spidery close up"
  ],
  "stats": {
   "heads": "visibleHeads",

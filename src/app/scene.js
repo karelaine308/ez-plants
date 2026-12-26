@@ -43,7 +43,8 @@ function addGardenGround(scene, descriptor) {
   );
   plantingBed.name = `${descriptor.label} planting bed`;
   plantingBed.rotation.x = -Math.PI / 2;
-  plantingBed.position.y = -0.004;
+  // A mat plant needs the bed at soil level, or its leaves look to hover.
+  plantingBed.position.y = descriptor.bedSurfaceM ?? -0.004;
   plantingBed.receiveShadow = true;
   group.add(plantingBed);
 
@@ -95,7 +96,8 @@ function addNeutralLighting(scene, descriptor) {
   key.shadow.camera.top = extent;
   key.shadow.camera.bottom = -extent;
   key.shadow.bias = -0.00015;
-  key.shadow.normalBias = 0.018;
+  // 18 mm of normal bias detaches the shadows of anything flat on the soil.
+  key.shadow.normalBias = descriptor.shadowNormalBias ?? 0.018;
   scene.add(key);
 
   const fill = new THREE.DirectionalLight(0xc9ddff, 1.05);
