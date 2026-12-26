@@ -258,6 +258,16 @@ const PEAKS = Object.freeze({
     triangles: [12012, 3820, 1856],
     draws: [3, 3, 3],
   },
+  // Swept over ages 3, 5 and 8, every tenth day: worst on day 95 at age 8, when
+  // last year's leaves and this year's overlap under the new stalks. Herbaceous,
+  // so three draws; the smooth bract cups put it near the top of the allowance
+  // (22,754 / 7,748 / 3,268 at most over 30 seeds at ages 8 and 20).
+  antennaria: {
+    age: 8,
+    day: 95,
+    triangles: [20333, 6912, 2946],
+    draws: [3, 3, 3],
+  },
   // Swept over ages 3, 5 and 8, every fifth day on the budget seed, and eight
   // seeds at ages 5, 8 and 12 (the model holds its age-8 size after that):
   // worst on day 70 at age 8, when last year's stalks still lie as litter, the

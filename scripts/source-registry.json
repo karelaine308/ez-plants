@@ -1,6 +1,6 @@
 {
   "note": "Where agents could and could not fetch sources, and why. Entries come from agent reports and are unverified until a person or a later run confirms them. access: ok, sometimes-blocked, always-blocked. cause: site-block (the site refused the agent), tool-limit (the fetch tool could not handle it), agent-error (the agent used a wrong address or id). A host marked always-blocked is dropped from the preferred list. Only site-block entries are places the owner has to visit; the rest are fixed by changing how the work is done.",
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "hosts": [
     {
       "host": "www.inaturalist.org",
@@ -8,8 +8,8 @@
       "reputable": true,
       "access": "sometimes-blocked",
       "cause": "site-block",
-      "seen": "2026-12-09",
-      "observed": "observation grid pages returned a 403 bot challenge; not bypassed; 29 Nov 2026 wild bergamot observation pages: Cloudflare 403 in the browser pane; image hosts loaded fine; 5 Dec 2026 cardinal flower observation page 241130242: Cloudflare 403 in the browser pane, not bypassed; 9 Dec 2026 golden ragwort: observation pages 403 again; the API (histogram, counts) and image hosts worked",
+      "seen": "2026-12-26",
+      "observed": "observation grid pages returned a 403 bot challenge; not bypassed; 29 Nov 2026 wild bergamot observation pages: Cloudflare 403 in the browser pane; image hosts loaded fine; 5 Dec 2026 cardinal flower observation page 241130242: Cloudflare 403 in the browser pane, not bypassed; 9 Dec 2026 golden ragwort: observation pages 403 again; the API (histogram, counts) and image hosts worked; 26 Dec 2026 field pussytoes: observation 352132996 returned a Cloudflare check (403) to the builder, not bypassed; API and image hosts worked",
       "worksInstead": null,
       "humanNeeds": "photographs and observation lists for a plant, place and month"
     },
@@ -52,8 +52,8 @@
       "reputable": true,
       "access": "sometimes-blocked",
       "cause": "site-block",
-      "seen": "2026-12-09",
-      "observed": "certificate error on both plant-finder addresses; only search snippets were read; certificate error twice on two addresses (Joe Pye review, 2026-11-27); 29 Nov 2026 wild bergamot: certificate error on an address the agent guessed from memory (agent error possible); 5 Dec 2026 cardinal flower: certificate error twice on the plant finder address from a search result (taxonid=278870); 9 Dec 2026 (golden ragwort): WebFetch certificate error again, but curl and the browser pane read the page; 9 Dec 2026 smooth blue aster page (kempercode g420): certificate error, so the site refused the agent again; the 2009 copy at webarchive.library.unt.edu returned empty",
+      "seen": "2026-12-26",
+      "observed": "certificate error on both plant-finder addresses; only search snippets were read; certificate error twice on two addresses (Joe Pye review, 2026-11-27); 29 Nov 2026 wild bergamot: certificate error on an address the agent guessed from memory (agent error possible); 5 Dec 2026 cardinal flower: certificate error twice on the plant finder address from a search result (taxonid=278870); 9 Dec 2026 (golden ragwort): WebFetch certificate error again, but curl and the browser pane read the page; 9 Dec 2026 smooth blue aster page (kempercode g420): certificate error, so the site refused the agent again; the 2009 copy at webarchive.library.unt.edu returned empty; 25 Dec 2026 field pussytoes: certificate error in the fetch tool",
       "worksInstead": "plantfinder.mobot.org (FullImageDisplay.aspx?documentid=<id> pages open in the browser pane); curl",
       "humanNeeds": "plant finder page text: height, spread, bloom, winter"
     },
@@ -404,8 +404,8 @@
       "reputable": true,
       "access": "always-blocked",
       "cause": "site-block",
-      "seen": "2026-12-09",
-      "observed": "Cloudflare challenge in the browser pane on the calico aster treatment; not bypassed. Karen saved the treatment as a PDF on 1 Dec 2026, which was read instead.; 9 Dec 2026 smooth blue aster var. laeve treatment: 403 to the fetch tool and the browser pane (site refused)",
+      "seen": "2026-12-26",
+      "observed": "Cloudflare challenge in the browser pane on the calico aster treatment; not bypassed. Karen saved the treatment as a PDF on 1 Dec 2026, which was read instead.; 9 Dec 2026 smooth blue aster var. laeve treatment: 403 to the fetch tool and the browser pane (site refused); 25 Dec 2026 field pussytoes: not tried, listed as always blocked",
       "worksInstead": "the owner saved a PDF copy",
       "humanNeeds": "flora treatments (leaf base, variety traits)"
     },
@@ -415,8 +415,8 @@
       "reputable": true,
       "access": "sometimes-blocked",
       "cause": "tool-limit",
-      "seen": "2026-12-09",
-      "observed": "403 to the fetch tool on a guessed taxon address (the guess was the agent error); 9 Dec 2026 smooth blue aster taxon page flora_id=1 taxon_id=250066665: Cloudflare \"Just a moment\" bot challenge, not bypassed (site refused)",
+      "seen": "2026-12-26",
+      "observed": "403 to the fetch tool on a guessed taxon address (the guess was the agent error); 9 Dec 2026 smooth blue aster taxon page flora_id=1 taxon_id=250066665: Cloudflare \"Just a moment\" bot challenge, not bypassed (site refused); 25 Dec 2026 field pussytoes: 403 bot challenge, not bypassed",
       "worksInstead": null,
       "humanNeeds": "flora treatments"
     },
@@ -683,6 +683,50 @@
       "observed": "9 Dec 2026 plantguide pg_sylal3.pdf: page shell only, no plant text",
       "worksInstead": null,
       "humanNeeds": "plant guide text: hardiness, wetland status, flowering from seed"
+    },
+    {
+      "host": "www.missouriplants.com",
+      "kind": "wildflower site",
+      "reputable": false,
+      "access": "sometimes-blocked",
+      "cause": "site-block",
+      "seen": "2026-12-26",
+      "observed": "25 Dec 2026 field pussytoes: 403",
+      "worksInstead": null,
+      "humanNeeds": null
+    },
+    {
+      "host": "www.worldfloraonline.org",
+      "kind": "flora",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "site-block",
+      "seen": "2026-12-26",
+      "observed": "25 Dec 2026 field pussytoes: 403",
+      "worksInstead": null,
+      "humanNeeds": null
+    },
+    {
+      "host": "sernecportal.org",
+      "kind": "herbarium portal",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "site-block",
+      "seen": "2026-12-26",
+      "observed": "25 Dec 2026 field pussytoes: asked for a login",
+      "worksInstead": null,
+      "humanNeeds": null
+    },
+    {
+      "host": "biokic3.rc.asu.edu",
+      "kind": "herbarium portal",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "unknown",
+      "seen": "2026-12-26",
+      "observed": "25 Dec 2026 field pussytoes: SEINet page timed out",
+      "worksInstead": null,
+      "humanNeeds": null
     }
   ]
 }
