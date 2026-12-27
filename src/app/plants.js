@@ -56,6 +56,9 @@ import {
   Pennisetum,
   Pycnanthemum,
   Ratibida,
+  HIRTA_PROFILE,
+  HIRTA_SOURCES,
+  Rudbeckia,
   ROTUNDIFOLIA_PROFILE,
   ROTUNDIFOLIA_SOURCES,
   SCOPARIUM_PROFILE,
@@ -779,6 +782,77 @@ export const PLANTS = Object.freeze({
     create(state) {
       return new Ratibida({
         seed: state.seed ?? 1822,
+        leafWind: state.leafWind,
+        maxYears: 20,
+        ageYears: state.age,
+        dayOfYear: state.day,
+        seasonProfile: state.phenologyProfile,
+      });
+    },
+  }),
+
+  'rudbeckia-hirta': Object.freeze({
+    id: 'rudbeckia-hirta',
+    label: 'Black-eyed Susan',
+    labelPl: 'Rudbekia owłosiona',
+    cultivar: 'Species',
+    species: HIRTA_PROFILE.species,
+    kicker: 'Garden digital twin · Sproutline',
+    profile: HIRTA_PROFILE,
+    sources: HIRTA_SOURCES,
+    defaults: Object.freeze({ age: 5, day: 183 }),
+    maxYears: 20,
+    size: Object.freeze({
+      heightM: HIRTA_PROFILE.architecture.matureHeightM,
+      radiusM: HIRTA_PROFILE.architecture.matureRadiusM,
+    }),
+    bedRadiusM: 0.4,
+    focusViews: Object.freeze([
+      ['head', 'Head'],
+      ['head-top', 'Head top'],
+      ['head-side', 'Head side'],
+    ]),
+    profileControl: Object.freeze({
+      key: 'seasonProfile',
+      label: 'Season timing',
+      options: Object.freeze([
+        ['typical', 'Typical'],
+        ['early', 'Early'],
+        ['late', 'Late'],
+      ]),
+    }),
+    seasons: Object.freeze([
+      { label: 'Winter stems', day: 20 },
+      { label: 'Cut back', day: 100 },
+      { label: 'Rising stems', day: 135 },
+      { label: 'Buds', day: 150 },
+      { label: 'Peak bloom', day: 183 },
+      { label: 'Late heads', day: 250 },
+      { label: 'Winter', day: 340 },
+    ]),
+    stats: Object.freeze([
+      { key: 'visibleStems', label: 'Stems' },
+      { key: 'visibleLeaves', label: 'Leaves' },
+      { key: 'visibleFlowers', label: 'Open heads' },
+      { key: 'visibleFlowerBuds', label: 'Buds' },
+      { key: 'visibleSeedHeads', label: 'Seed heads' },
+    ]),
+    yieldLine: Object.freeze({
+      label: 'Modelled height × spread',
+      key: 'dimensions',
+      unit: 'm',
+      format: (value) =>
+        value
+          ? `${value.heightM.toFixed(2)} × ${value.spreadM.toFixed(2)} m`
+          : '—',
+      note: 'A patch: a few short-lived plants and their seedling rosettes.',
+    }),
+    actions: Object.freeze([]),
+    modelNote:
+      '<strong>A short-lived plant kept going by its own seed.</strong> Stiff hairy stems branch one side shoot at a time, each ending in a gold head with a dark dome, mostly from June into July with a thinner show to October. Dark seed heads stand through winter.',
+    create(state) {
+      return new Rudbeckia({
+        seed: state.seed ?? 1931,
         leafWind: state.leafWind,
         maxYears: 20,
         ageYears: state.age,

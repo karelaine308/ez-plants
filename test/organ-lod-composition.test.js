@@ -174,6 +174,10 @@ const EXPECTED = Object.freeze({
   'ratibida/heads': ['subset'],
   'ratibida/leaves': ['subset'],
   'ratibida/stems': ['subset'],
+  'rudbeckia/heads': ['subset'],
+  // Coarse bands widen the surviving leaves without lengthening them.
+  'rudbeckia/leaves': ['axes'],
+  'rudbeckia/stems': ['subset'],
   'forsythia/buds': ['dropped'],
   'forsythia/capsules': ['dropped'],
   'forsythia/flowers': ['dropped'],
@@ -700,7 +704,7 @@ test('the compositional path has a majority of organ kinds to serve', () => {
     [],
     'a kind stopped composing; it cannot share one allocation across its bands',
   );
-  assert.equal(Object.keys(EXPECTED).length, 72);
+  assert.equal(Object.keys(EXPECTED).length, 75);
 });
 
 test('the reconstruction margin is reported, not merely asserted', () => {

@@ -187,6 +187,14 @@ const PEAKS = Object.freeze({
     triangles: [15038, 7626, 3426],
     draws: [3, 3, 3],
   },
+  // scripts/peak-sweep.mjs rudbeckia: the old seed heads and litter of early
+  // autumn on a full patch.
+  rudbeckia: {
+    age: 8,
+    day: 260,
+    triangles: [22646, 8582, 2520],
+    draws: [3, 3, 3],
+  },
   // Swept over ages 0-5, 8 and 12, every fifth day and eight seeds (and 80
   // seeds at the worst day): worst in early August (day 216), when every
   // bud is out on a full clump with its leaves up and almost no litter down.

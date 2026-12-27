@@ -460,3 +460,19 @@ export {
   createSmaragdModel,
   evaluateSmaragdModel,
 } from './plants/thuja/model.js';
+
+export { Rudbeckia } from './plants/rudbeckia/rudbeckia.js';
+export {
+  HIRTA_PROFILE,
+  HIRTA_RENDER_ASSUMPTIONS,
+  HIRTA_SOURCES,
+} from './plants/rudbeckia/hirta.js';
+export {
+  RUDBECKIA_SEASON_PROFILES,
+  getRudbeckiaCareHints,
+  getRudbeckiaPhenology,
+} from './plants/rudbeckia/phenology.js';
+export {
+  createRudbeckiaModel,
+  evaluateRudbeckiaModel,
+} from './plants/rudbeckia/model.js';

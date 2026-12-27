@@ -1,0 +1,423 @@
+{
+ "plant": "rudbeckia-hirta",
+ "entry": "src/lib/plants/rudbeckia/rudbeckia.js",
+ "peakAge": 5,
+ "peakDay": 183,
+ "stats": {
+  "heads": "visibleHeads",
+  "flowers": "visibleFlowers",
+  "stems": "visibleStems",
+  "seedHeads": "visibleSeedHeads",
+  "height": "dimensions.heightM",
+  "spread": "dimensions.spreadM",
+  "litterLeaves": "visibleLitterLeaves"
+ },
+ "sources": [
+  {
+   "id": "mobot",
+   "name": "Missouri Botanical Garden Plant Finder",
+   "url": "https://plantfinder.mobot.org/PlantFinderDetails.aspx?taxonid=277225",
+   "reputable": true,
+   "shows": "size, bloom, head width, first-year bloom, self-seeding",
+   "license": "link only, not copied",
+   "published": "undated",
+   "checked": "2026-12-27",
+   "status": "read"
+  },
+  {
+   "id": "usda",
+   "name": "USDA NRCS Plant Guide (Brakie)",
+   "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_ruhi2.pdf",
+   "reputable": true,
+   "shows": "height, leaves, seedlings, rosettes",
+   "license": "link only, not copied",
+   "published": "2019-07",
+   "checked": "2026-12-27",
+   "status": "read"
+  },
+  {
+   "id": "lbj",
+   "name": "Lady Bird Johnson Wildflower Center",
+   "url": "https://www.wildflower.org/plants/result.php?id_plant=RUHI2",
+   "reputable": true,
+   "shows": "head width, height, bloom June-October, seed",
+   "license": "link only, not copied",
+   "published": "undated",
+   "checked": "2026-12-27",
+   "status": "read"
+  },
+  {
+   "id": "ncsu",
+   "name": "NC State Extension Plant Toolbox",
+   "url": "https://plants.ces.ncsu.edu/plants/rudbeckia-hirta/",
+   "reputable": true,
+   "shows": "size, leaves, rosette, overwintered foliage photo",
+   "license": "link only, not copied",
+   "published": "undated",
+   "checked": "2026-12-27",
+   "status": "read"
+  },
+  {
+   "id": "clemson",
+   "name": "Clemson HGIC 1192",
+   "url": "https://hgic.clemson.edu/factsheet/rudbeckia/",
+   "reputable": true,
+   "shows": "size, spread, lifespan",
+   "license": "link only, not copied",
+   "published": "2017-03-01",
+   "checked": "2026-12-27",
+   "status": "read"
+  },
+  {
+   "id": "npt",
+   "name": "Native Plant Trust",
+   "url": "https://plantfinder.nativeplanttrust.org/plant/Rudbeckia-hirta",
+   "reputable": true,
+   "shows": "size, spread, first-year rosette, biennial",
+   "license": "link only, not copied",
+   "published": "undated",
+   "checked": "2026-12-27",
+   "status": "read"
+  },
+  {
+   "id": "umd",
+   "name": "University of Maryland Extension",
+   "url": "https://extension.umd.edu/resource/black-eyed-susan",
+   "reputable": true,
+   "shows": "height, bloom June-October, winter cones",
+   "license": "link only, not copied",
+   "published": "2023-03-06",
+   "checked": "2026-12-27",
+   "status": "read"
+  },
+  {
+   "id": "il",
+   "name": "Illinois Wildflowers (individual site)",
+   "url": "https://www.illinoiswildflowers.info/prairie/plantx/be_susanx.htm",
+   "reputable": false,
+   "shows": "leaves, stems, rays, taproot",
+   "license": "link only, not copied",
+   "published": "undated",
+   "checked": "2026-12-27",
+   "status": "read"
+  },
+  {
+   "id": "mn",
+   "name": "Minnesota Wildflowers",
+   "url": "https://www.minnesotawildflowers.info/flower/black-eyed-susan",
+   "reputable": false,
+   "shows": "leaves, hairs, bracts, seed head, photos",
+   "license": "link only, not copied",
+   "published": "undated (photos 2001-2013)",
+   "checked": "2026-12-27",
+   "status": "read"
+  },
+  {
+   "id": "pm",
+   "name": "Prairie Moon Nursery",
+   "url": "https://www.prairiemoon.com/rudbeckia-hirta-black-eyed-susan",
+   "reputable": false,
+   "shows": "spacing 10-12 in, biennial, C(30), bloom June-October",
+   "license": "link only, not copied",
+   "published": "undated",
+   "checked": "2026-12-27",
+   "status": "read"
+  },
+  {
+   "id": "inat",
+   "name": "iNaturalist Flowers histogram, Ohio, taxon 62741",
+   "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=62741&place_id=31&term_id=12&term_value_id=13&date_field=observed&interval=week_of_year",
+   "reputable": true,
+   "shows": "bloom timing",
+   "license": "link only, not copied",
+   "published": "live",
+   "checked": "2026-12-27",
+   "status": "read",
+   "observed": "2009-2026"
+  },
+  {
+   "id": "photo_mentor",
+   "name": "iNaturalist 379715953, whole clump, Mentor OH 2026-07-07 (casual, cultivated)",
+   "url": "https://www.inaturalist.org/observations/379715953",
+   "reputable": false,
+   "shows": "clump habit",
+   "license": "link only, not copied",
+   "published": "2026-07-07",
+   "checked": "2026-12-27",
+   "status": "read"
+  },
+  {
+   "id": "photo_toledo",
+   "name": "iNaturalist 198214999, winter stand, Toledo OH 2024-02-02 (needs_id)",
+   "url": "https://www.inaturalist.org/observations/198214999",
+   "reputable": false,
+   "shows": "winter stems and heads",
+   "license": "link only, not copied",
+   "published": "2024-02-02",
+   "checked": "2026-12-27",
+   "status": "read"
+  },
+  {
+   "id": "photo_shaker",
+   "name": "iNaturalist 263098951, winter rosette, Shaker Heights OH 2025-02-25 (needs_id)",
+   "url": "https://www.inaturalist.org/observations/263098951",
+   "reputable": false,
+   "shows": "winter rosette",
+   "license": "link only, not copied",
+   "published": "2025-02-25",
+   "checked": "2026-12-27",
+   "status": "read"
+  },
+  {
+   "id": "owner",
+   "name": "Karen's decisions",
+   "url": "",
+   "reputable": false,
+   "shows": "chart row: June-October, 1-2 ft",
+   "license": "link only, not copied",
+   "published": "undated",
+   "checked": "2026-12-27",
+   "status": "read"
+  }
+ ],
+ "bloomData": {
+  "place": {
+   "name": "Ohio",
+   "inaturalistPlaceId": 31
+  },
+  "weeklyFloweringObservations": {
+   "19": 1,
+   "22": 12,
+   "23": 38,
+   "24": 107,
+   "25": 202,
+   "26": 268,
+   "27": 291,
+   "28": 191,
+   "29": 132,
+   "30": 131,
+   "31": 125,
+   "32": 79,
+   "33": 58,
+   "34": 43,
+   "35": 42,
+   "36": 55,
+   "37": 59,
+   "38": 151,
+   "39": 226,
+   "40": 147,
+   "41": 131,
+   "42": 32,
+   "43": 13,
+   "44": 11,
+   "45": 6,
+   "46": 7,
+   "47": 3,
+   "50": 1
+  },
+  "weeklyFloweringObservations2021to2025": {
+   "19": 1,
+   "22": 10,
+   "23": 33,
+   "24": 95,
+   "25": 168,
+   "26": 211,
+   "27": 216,
+   "28": 143,
+   "29": 98,
+   "30": 93,
+   "31": 87,
+   "32": 68,
+   "33": 38,
+   "34": 31,
+   "35": 31,
+   "36": 46,
+   "37": 40,
+   "38": 124,
+   "39": 190,
+   "40": 127,
+   "41": 107,
+   "42": 23,
+   "43": 5,
+   "44": 6,
+   "45": 4,
+   "46": 4,
+   "47": 2,
+   "50": 1
+  },
+  "note": "Retrieved 2026-12-27. All years total 2562, 2021-2025 total 2002, both sums match the API total. Peak week 27; 15-day smoothed day-of-year peak is day 183; median day 205. A second hump in weeks 38-41 is mostly wild plants from many observers. Casual and captive records included."
+ },
+ "checks": [
+  {
+   "id": "height-mean",
+   "label": "Mature height near 2 ft",
+   "type": "heightMean",
+   "tier": "gate",
+   "origin": "sourced range narrowed by tolerance (most sources centre on 2 ft; full range 1-3 ft)",
+   "sources": [
+    "usda",
+    "mobot",
+    "npt",
+    "clemson"
+   ],
+   "params": {
+    "range": [
+     1.5,
+     2.5
+    ]
+   }
+  },
+  {
+   "id": "height-max",
+   "label": "No plant taller than 3 ft",
+   "type": "heightMax",
+   "tier": "gate",
+   "origin": "sourced",
+   "sources": [
+    "usda",
+    "mobot",
+    "lbj"
+   ],
+   "params": {
+    "max": 3.0
+   }
+  },
+  {
+   "id": "height-owner",
+   "label": "Karen's chart height 1-2 ft",
+   "type": "heightMean",
+   "tier": "advisory",
+   "origin": "owner",
+   "sources": [
+    "owner",
+    "npt"
+   ],
+   "params": {
+    "range": [
+     1.0,
+     2.0
+    ]
+   }
+  },
+  {
+   "id": "stems-mature",
+   "label": "Stems per mature plant (photo counts; put to Karen)",
+   "type": "ramp",
+   "tier": "advisory",
+   "origin": "counted from photo, tolerance",
+   "sources": [
+    "photo_mentor",
+    "photo_toledo",
+    "mn"
+   ],
+   "params": {
+    "stat": "stems",
+    "ages": [
+     3,
+     5
+    ],
+    "range": [
+     4,
+     8
+    ]
+   }
+  },
+  {
+   "id": "bloom-median",
+   "label": "Median bloom week",
+   "type": "bloomPercentile",
+   "tier": "gate",
+   "origin": "sourced, tolerance 2 weeks",
+   "sources": [
+    "inat"
+   ],
+   "params": {
+    "q": 0.5,
+    "tolerance": 2,
+    "weeks": [
+     22,
+     47
+    ]
+   }
+  },
+  {
+   "id": "bloom-end",
+   "label": "Bloom runs into October",
+   "type": "bloomEnd",
+   "tier": "gate",
+   "origin": "sourced (iNat tail week 42) plus tolerance",
+   "sources": [
+    "inat",
+    "lbj",
+    "umd",
+    "owner"
+   ],
+   "params": {
+    "fraction": 0.1,
+    "range": [
+     39,
+     43
+    ]
+   }
+  },
+  {
+   "id": "bloom-shape",
+   "label": "Weekly correlation (two humps in data, July and late September)",
+   "type": "bloomCorrelation",
+   "tier": "advisory",
+   "origin": "tolerance",
+   "sources": [
+    "inat"
+   ],
+   "params": {
+    "weeks": [
+     22,
+     47
+    ],
+    "minR": 0.6
+   }
+  },
+  {
+   "id": "winter-heads",
+   "label": "Seed heads stand in January",
+   "type": "winterStanding",
+   "tier": "gate",
+   "origin": "photo, tolerance (at least 8 of roughly 35-45 counted)",
+   "sources": [
+    "photo_toledo",
+    "mn"
+   ],
+   "params": {
+    "stat": "seedHeads",
+    "day": 20,
+    "min": 8
+   }
+  },
+  {
+   "id": "winter-leaves",
+   "label": "Low green rosette and litter in winter",
+   "type": "winterLeaves",
+   "tier": "advisory",
+   "origin": "photo and USDA, tolerance",
+   "sources": [
+    "usda",
+    "ncsu",
+    "photo_shaker"
+   ],
+   "params": {
+    "day": 20,
+    "minCount": 8,
+    "maxHeightM": 0.25,
+    "minShare": 0.6
+   }
+  }
+ ],
+ "note": "Ranges written before any build. Required head width 2 to 3 in (5 to 7.5 cm) from mobot/lbj (NC State gives 1-3 in): builder carries it into a test, no gate type covers it. peakAge 5 is the gate default; what age 5 shows (one aging plant or a renewed patch) is Karen's decision, and age 5 must never draw zero stems. No absent check at age 0 because a plug can flower its first summer. headFraction, leavesLow, leafFreeTop, leafElevation omitted: no sourced number. Owner decisions (27 Dec 2026): ages 3 and 5 are a seedling-renewed patch at most 1.5 ft wide; age 0 flowers lightly. Ranges unchanged from the pre-build draft.",
+ "visual": [
+  "dark domed disk about one quarter of head width, yellow pollen ring",
+  "rays drooping slightly on open heads",
+  "bristly white hairs on stems, leaves and bracts",
+  "seed heads dark brown, rays gone, pale hairy bracts",
+    "owner accepted the Sproutline planner look 2026-12-27 (screens checked: ages 0, 1, 3, 5; straight-down view in July and August only); by-eye board items not given one by one"
+ ]
+}

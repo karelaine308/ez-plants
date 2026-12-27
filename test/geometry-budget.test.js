@@ -191,6 +191,10 @@ const RECORDED = Object.freeze({
   // leaves. Far inside the triangle budget at every band: about a tenth of it.
   ratibida: { triangles: [15038, 7626, 3426], draws: [3, 3, 3] },
 
+  // Three kinds: hairy stem tubes (cards past band 0), leaf cards, and one
+  // head instance for every stage from bud to winter dome.
+  rudbeckia: { triangles: [20274, 7622, 2232], draws: [3, 3, 3] },
+
   // Three parts at every band for the reason Echinacea gives above: a
   // herbaceous plant has no wood, so its stems are an instanced kind, and
   // dropping them past band 0 leaves the heads floating over a clump of

@@ -1,6 +1,6 @@
 {
   "note": "Where agents could and could not fetch sources, and why. Entries come from agent reports and are unverified until a person or a later run confirms them. access: ok, sometimes-blocked, always-blocked. cause: site-block (the site refused the agent), tool-limit (the fetch tool could not handle it), agent-error (the agent used a wrong address or id). A host marked always-blocked is dropped from the preferred list. Only site-block entries are places the owner has to visit; the rest are fixed by changing how the work is done.",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "hosts": [
     {
       "host": "www.inaturalist.org",
@@ -105,12 +105,12 @@
       "host": "www.wildflower.org",
       "kind": "university botanical garden",
       "reputable": true,
-      "access": "ok",
-      "cause": null,
-      "seen": "2026-11-26",
-      "observed": "worked in the coneflower runs",
+      "access": "sometimes-blocked",
+      "cause": "site-block",
+      "seen": "2026-12-27",
+      "observed": "worked in the coneflower runs; 27 Dec 2026 black-eyed Susan: the gallery pages returned a Cloudflare check (403), not bypassed; plant pages worked",
       "worksInstead": null,
-      "humanNeeds": null
+      "humanNeeds": "gallery photographs by plant"
     },
     {
       "host": "mdc.mo.gov",
