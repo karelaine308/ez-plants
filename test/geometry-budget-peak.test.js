@@ -181,6 +181,14 @@ const PEAKS = Object.freeze({
   // mid-summer with the stems fully leafy and the heads open. A light plant,
   // about a tenth of the allowance, with the third coarse draw argued for in
   // the sibling file.
+  // False sunflower: swept over ages 3, 5 and 8 every 5 to 10 days; other seeds reach about 23,500. Three draws at
+  // every band as for the other herbaceous plants.
+  heliopsis: {
+    age: 5,
+    day: 250,
+    triangles: [21523, 8802, 4413],
+    draws: [3, 3, 3],
+  },
   ratibida: {
     age: 5,
     day: 205,
