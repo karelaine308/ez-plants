@@ -118,8 +118,8 @@
       "reputable": true,
       "access": "ok",
       "cause": null,
-      "seen": "2026-11-26",
-      "observed": "worked in the coneflower runs",
+      "seen": "2026-12-26",
+      "observed": "worked in the coneflower runs; 26 Dec 2026 false sunflower: a guessed gray-head coneflower address gave 404",
       "worksInstead": null,
       "humanNeeds": null
     },
@@ -162,8 +162,8 @@
       "reputable": false,
       "access": "ok",
       "cause": null,
-      "seen": "2026-12-09",
-      "observed": "worked in the coneflower runs; 9 Dec 2026 great blue lobelia: guessed address gt_bl_lobelia.htm gave 404; the working address is /wetland/plants/gb_lobeliax.htm",
+      "seen": "2026-12-26",
+      "observed": "worked in the coneflower runs; 9 Dec 2026 great blue lobelia: guessed address gt_bl_lobelia.htm gave 404; the working address is /wetland/plants/gb_lobeliax.htm; 26 Dec 2026 false sunflower: two guessed /prairie/plantx addresses gave 404; the m. address works",
       "worksInstead": null,
       "humanNeeds": null
     },
@@ -580,8 +580,8 @@
       "reputable": true,
       "access": "ok",
       "cause": null,
-      "seen": "2026-12-09",
-      "observed": "FullImageDisplay.aspx?documentid=<id> photo pages opened in the browser pane without a challenge (golden ragwort gallery 131706, 132249, 132250, 135908 to 135910, 188344)",
+      "seen": "2026-12-26",
+      "observed": "FullImageDisplay.aspx?documentid=<id> photo pages opened in the browser pane without a challenge (golden ragwort gallery 131706, 132249, 132250, 135908 to 135910, 188344); 26 Dec 2026 false sunflower: a guessed kempercode (j510) gave a certificate error; the g520 page opened by curl and browser",
       "worksInstead": null,
       "humanNeeds": null
     },
@@ -756,8 +756,8 @@
       "reputable": true,
       "access": "sometimes-blocked",
       "cause": "tool-limit",
-      "seen": "2026-12-10",
-      "observed": "10 Dec 2026 slender mountain mint: the county map is an image the agent could not read; Franklin County presence unconfirmed",
+      "seen": "2026-12-26",
+      "observed": "10 Dec 2026 slender mountain mint: the county map is an image the agent could not read; Franklin County presence unconfirmed; 26 Dec 2026 false sunflower: county map too small to read; Franklin County unconfirmed",
       "worksInstead": null,
       "humanNeeds": "county map for Ohio"
     },

@@ -152,6 +152,26 @@ export {
   evaluateMaculatumModel,
 } from './plants/eutrochium/model.js';
 
+export { Heliopsis } from './plants/heliopsis/heliopsis.js';
+export {
+  HELIANTHOIDES_PROFILE,
+  HELIANTHOIDES_RENDER_ASSUMPTIONS,
+  HELIANTHOIDES_SOURCES,
+} from './plants/heliopsis/helianthoides.js';
+export {
+  getHelianthoidesPhenology,
+  getHelianthoidesCareHints,
+  getHelianthoidesCalendar,
+  HELIANTHOIDES_CALENDAR,
+  HELIANTHOIDES_CALENDAR_PROVENANCE,
+  HELIANTHOIDES_PHASE_ASSUMPTIONS,
+  HELIANTHOIDES_SEASON_PROFILES,
+} from './plants/heliopsis/phenology.js';
+export {
+  createHelianthoidesModel,
+  evaluateHelianthoidesModel,
+} from './plants/heliopsis/model.js';
+
 export { Ratibida } from './plants/ratibida/ratibida.js';
 export {
   PINNATA_PROFILE,
