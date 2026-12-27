@@ -16,6 +16,9 @@ import {
   HAMELN_SOURCES,
   HIDCOTE_PROFILE,
   HIDCOTE_SOURCES,
+  HELIANTHOIDES_PROFILE,
+  HELIANTHOIDES_SOURCES,
+  Heliopsis,
   Hydrangea,
   Lateriflorum,
   Lavender,
@@ -856,6 +859,76 @@ export const PLANTS = Object.freeze({
     create(state) {
       return new Rudbeckia({
         seed: state.seed ?? 1931,
+        leafWind: state.leafWind,
+        maxYears: 20,
+        ageYears: state.age,
+        dayOfYear: state.day,
+        seasonProfile: state.phenologyProfile,
+      });
+    },
+  }),
+
+  'heliopsis-helianthoides': Object.freeze({
+    id: 'heliopsis-helianthoides',
+    label: 'False sunflower',
+    labelPl: 'Słoneczniczek szorstki',
+    cultivar: 'Species',
+    species: HELIANTHOIDES_PROFILE.species,
+    kicker: 'Garden digital twin · Sproutline',
+    profile: HELIANTHOIDES_PROFILE,
+    sources: HELIANTHOIDES_SOURCES,
+    defaults: Object.freeze({ age: 5, day: 208 }),
+    maxYears: 20,
+    size: Object.freeze({
+      heightM: HELIANTHOIDES_PROFILE.architecture.matureHeightM,
+      radiusM: HELIANTHOIDES_PROFILE.architecture.matureRadiusM,
+    }),
+    bedRadiusM: 0.6,
+    focusViews: Object.freeze([
+      ['head-top', 'Head top'],
+      ['head-side', 'Head side'],
+    ]),
+    profileControl: Object.freeze({
+      key: 'seasonProfile',
+      label: 'Season timing',
+      options: Object.freeze([
+        ['typical', 'Typical'],
+        ['early', 'Early'],
+        ['late', 'Late'],
+      ]),
+    }),
+    seasons: Object.freeze([
+      { label: 'Winter stalks', day: 25 },
+      { label: 'Emerging', day: 115 },
+      { label: 'Buds', day: 162 },
+      { label: 'Peak bloom', day: 208 },
+      { label: 'Going to seed', day: 245 },
+      { label: 'Autumn', day: 290 },
+      { label: 'Winter', day: 340 },
+    ]),
+    stats: Object.freeze([
+      { key: 'visibleStems', label: 'Stems' },
+      { key: 'visibleLeaves', label: 'Leaves' },
+      { key: 'visibleFlowers', label: 'Open heads' },
+      { key: 'visibleFlowerBuds', label: 'Buds' },
+      { key: 'visibleSeedHeads', label: 'Seed heads' },
+    ]),
+    yieldLine: Object.freeze({
+      label: 'Modelled height × spread',
+      key: 'dimensions',
+      unit: 'm',
+      format: (value) =>
+        value
+          ? `${value.heightM.toFixed(2)} × ${value.spreadM.toFixed(2)} m`
+          : '—',
+      note: 'Each head is one instance: a low orange cone with twelve flat rays; hanging and upright rays are drawn with the stems.',
+    }),
+    actions: Object.freeze([]),
+    modelNote:
+      '<strong>A persistent crown, entirely annual top growth.</strong> Leafy stems carry simple toothed leaves in opposite pairs and fork into flat orange-yellow daisies with low cones from mid June. The brown seed heads stand through winter until the late March cutback.',
+    create(state) {
+      return new Heliopsis({
+        seed: state.seed ?? 1767,
         leafWind: state.leafWind,
         maxYears: 20,
         ageYears: state.age,
