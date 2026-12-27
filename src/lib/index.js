@@ -402,6 +402,23 @@ export {
   evaluateNeglectaModel,
 } from './plants/antennaria/model.js';
 
+export { Phlox } from './plants/phlox/phlox.js';
+export {
+  SUBULATA_PROFILE,
+  SUBULATA_RENDER_ASSUMPTIONS,
+  SUBULATA_SOURCES,
+} from './plants/phlox/subulata.js';
+export {
+  getPhloxPhenology,
+  getPhloxCareHints,
+  getPhloxCalendar,
+  PHLOX_SEASON_PROFILES,
+} from './plants/phlox/phenology.js';
+export {
+  createPhloxModel,
+  evaluatePhloxModel,
+} from './plants/phlox/model.js';
+
 export { Schizachyrium } from './plants/schizachyrium/schizachyrium.js';
 export {
   SCOPARIUM_PROFILE,

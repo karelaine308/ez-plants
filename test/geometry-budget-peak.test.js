@@ -303,6 +303,14 @@ const PEAKS = Object.freeze({
   // last year's leaves and this year's overlap under the new stalks. Herbaceous,
   // so three draws; the smooth bract cups put it near the top of the allowance
   // (22,754 / 7,748 / 3,268 at most over 30 seeds at ages 8 and 20).
+  // Swept over ages 3, 5 and 8 every tenth day on the budget seed: worst in
+  // full flower at age 8. Two instanced kinds and no wood.
+  phlox: {
+    age: 8,
+    day: 115,
+    triangles: [21928, 6425, 3018],
+    draws: [2, 2, 2],
+  },
   antennaria: {
     age: 8,
     day: 95,

@@ -36,6 +36,9 @@ import {
   Antennaria,
   NEGLECTA_PROFILE,
   NEGLECTA_SOURCES,
+  Phlox,
+  SUBULATA_PROFILE,
+  SUBULATA_SOURCES,
   LYNWOOD_PROFILE,
   LYNWOOD_SOURCES,
   MALEPARTUS_PROFILE,
@@ -1637,6 +1640,79 @@ export const PLANTS = Object.freeze({
     create(state) {
       return new Antennaria({
         seed: state.seed ?? 1799,
+        leafWind: state.leafWind,
+        maxYears: 20,
+        ageYears: state.age,
+        dayOfYear: state.day,
+        seasonProfile: state.phenologyProfile,
+      });
+    },
+  }),
+
+  'phlox-subulata': Object.freeze({
+    id: 'phlox-subulata',
+    label: 'Creeping phlox',
+    labelPl: 'Creeping phlox',
+    cultivar: 'Species',
+    species: SUBULATA_PROFILE.species,
+    kicker: 'Garden digital twin · Sproutline',
+    profile: SUBULATA_PROFILE,
+    sources: SUBULATA_SOURCES,
+    defaults: Object.freeze({ age: 5, day: 112 }),
+    maxYears: 20,
+    size: Object.freeze({
+      heightM: SUBULATA_PROFILE.architecture.matureHeightM,
+      radiusM: SUBULATA_PROFILE.architecture.matureRadiusM,
+    }),
+    bedRadiusM: 0.36,
+    fogRange: Object.freeze([2.5, 6]),
+    bedSurfaceM: -0.0002,
+    shadowNormalBias: 0.0015,
+    focusViews: Object.freeze([
+      ['close-up', 'Close'],
+      ['head-top', 'Flowers top'],
+      ['top', 'Whole top'],
+    ]),
+    profileControl: Object.freeze({
+      key: 'seasonProfile',
+      label: 'Season timing',
+      options: Object.freeze([
+        ['typical', 'Typical'],
+        ['early', 'Early'],
+        ['late', 'Late'],
+      ]),
+    }),
+    seasons: Object.freeze([
+      { label: 'Winter mat', day: 20 },
+      { label: 'Buds', day: 80 },
+      { label: 'Peak bloom', day: 112 },
+      { label: 'Fading', day: 135 },
+      { label: 'Summer mat', day: 200 },
+      { label: 'Autumn', day: 310 },
+    ]),
+    stats: Object.freeze([
+      { key: 'visibleShoots', label: 'Shoot tufts' },
+      { key: 'visibleFlowers', label: 'Flowers' },
+      { key: 'visibleFlowerBuds', label: 'Buds' },
+      { key: 'visibleHeads', label: 'Clusters' },
+      { key: 'visibleLitterLeaves', label: 'Straw and fallen leaves' },
+    ]),
+    yieldLine: Object.freeze({
+      label: 'Modelled height × spread',
+      key: 'dimensions',
+      unit: 'm',
+      format: (value) =>
+        value
+          ? `${value.heightM.toFixed(2)} × ${value.spreadM.toFixed(2)} m`
+          : '—',
+      note: 'Each shoot tuft is one instance of real needle blades; each flower is one card.',
+    }),
+    actions: Object.freeze([]),
+    modelNote:
+      '<strong>A low needle-leaved mat.</strong> Lavender five-lobed flowers with a dark eye sheet it in April; it stays green all year, duller in winter.',
+    create(state) {
+      return new Phlox({
+        seed: state.seed ?? 1121,
         leafWind: state.leafWind,
         maxYears: 20,
         ageYears: state.age,

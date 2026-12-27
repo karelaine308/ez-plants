@@ -168,6 +168,9 @@ const EXPECTED = Object.freeze({
   'antennaria/heads': ['subset'],
   'antennaria/leaves': ['subset'],
   'antennaria/stems': ['subset'],
+  'phlox/flowers': ['subset'],
+  // Coarse bands widen a shoot tuft without making it taller.
+  'phlox/shoots': ['axes'],
   'packera/heads': ['subset'],
   'packera/leaves': ['subset'],
   'packera/stems': ['subset'],
@@ -704,7 +707,7 @@ test('the compositional path has a majority of organ kinds to serve', () => {
     [],
     'a kind stopped composing; it cannot share one allocation across its bands',
   );
-  assert.equal(Object.keys(EXPECTED).length, 75);
+  assert.equal(Object.keys(EXPECTED).length, 77);
 });
 
 test('the reconstruction margin is reported, not merely asserted', () => {
