@@ -109,7 +109,7 @@ export const STRICTA_RENDER_ASSUMPTIONS = Object.freeze([
   'bloom: first open flower about 153 to 165 (June, research: June), so the plant peak is day 193 (owner); about 6 weeks above half the peak open count; about an eighth of the spikes are late side spikes of 36 to 46 flowers that open 222 to 234 onward and carry real flowers into weeks 37 to 39, last flowers about day 262 to 273 (late September, owner; the sourced tail is weeks 35 to 37)',
   'winter: stems stand until about day 98, the gardener cuts them between day 98 and 112 (assumption, RHS: early spring); about 40 percent of the leaves cling, gray and curled, to the stems, and fall between day 1 and day 60; the rest fall from day 300 to 335 as litter; the lowest two pairs shed from day 225 (Illinois, drought)',
   'leafLitterDecomposition: slow (assumption; the research says litter decay is unknown); litter and old leaves are removed over the emergence window day 112 to 135',
-  'colours: see the flower block for the blue-violet and eye; stem about #92b06c (assumption) with pink-red nodes about #a8506a, dry spikes dark brown #5a4a3c, dead leaves gray about #8a8478 (assumption)',
+  'colours: see the flower block for the blue-violet and eye; stem about #92b06c (assumption) with pink-red nodes about #a8506a, dry spikes medium brown about #947d63 (lightened 26 Dec 2026 at the owner request), dead leaves gray about #8a8478 (assumption)',
 ]);
 
 /** Weather-timing brackets around the central-Ohio baseline. */
@@ -346,8 +346,8 @@ export const STRICTA_PROFILE = Object.freeze({
     leafYellow: '#b5ab55',
     leafBrown: '#7a5f3c',
     leafDead: '#8a8478',
-    litterFresh: '#8d7a55',
-    litterOld: '#6a5a44',
+    litterFresh: '#b09c70',
+    litterOld: '#958265',
     stem: '#92b06c',
     stemNode: '#a8506a',
     stemDry: '#6a5642',
@@ -356,7 +356,10 @@ export const STRICTA_PROFILE = Object.freeze({
     // The soft purplish-gray point of a spike (eyeballed from the owner's photograph).
     spikeTip: '#aaa6a8',
     // Ripening seed along a finished spike (eyeballed; timing of about six weeks is an assumption).
-    spikeRipe: '#8c6c48',
+    spikeRipe: '#b39470',
+    // Dry spikes, lighter than the dry stems so they read in the planner (owner request, 26 Dec 2026).
+      spikeDry: '#947d63',
+      spikeWeathered: '#84735f',
     // The unopened upper part of a spike, where the buds would be (bud geometry is not drawn).
     spikeBudZone: '#a8b690',
     stemWeathered: '#5a4a3c',

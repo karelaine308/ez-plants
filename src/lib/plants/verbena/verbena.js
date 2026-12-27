@@ -232,6 +232,8 @@ export class Verbena extends PlantRenderer {
       spikeBudZone: c(C.spikeBudZone),
       spikeTip: c(C.spikeTip),
       spikeRipe: c(C.spikeRipe),
+      spikeDry: c(C.spikeDry),
+      spikeWeathered: c(C.spikeWeathered),
       stemWeathered: c(C.stemWeathered),
       leaf: lit(C.leaf, LEAF_PLATE_GREY),
       leafYoung: lit(C.leafYoung, LEAF_PLATE_GREY),
@@ -425,8 +427,8 @@ export class Verbena extends PlantRenderer {
     const k_ = this.#colours;
     const dry = (c) =>
       axis.cohort === 'dry'
-        ? k_.stemDry.clone().lerp(k_.stemWeathered, clamp01(axis.weathering * 0.8))
-        : c.clone().lerp(k_.stemDry, clamp01(phenology.dryProgress * 0.9));
+        ? k_.spikeDry.clone().lerp(k_.spikeWeathered, clamp01(axis.weathering * 0.8))
+        : c.clone().lerp(k_.spikeDry, clamp01(phenology.dryProgress * 0.9));
     const from = stemEnd / last;
     const span = Math.max(1e-6, 1 - axis.spikeFrom);
     // Break points as fractions of the spike, 0 at the first flower and 1 at the tip.
