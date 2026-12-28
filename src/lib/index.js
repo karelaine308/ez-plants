@@ -363,6 +363,26 @@ export {
   evaluateAureaModel,
 } from './plants/packera/model.js';
 
+export { Heuchera } from './plants/heuchera/heuchera.js';
+export {
+  AMERICANA_PROFILE,
+  AMERICANA_RENDER_ASSUMPTIONS,
+  AMERICANA_SOURCES,
+} from './plants/heuchera/americana.js';
+export {
+  getAmericanaPhenology,
+  getAmericanaCareHints,
+  getAmericanaCalendar,
+  AMERICANA_CALENDAR,
+  AMERICANA_CALENDAR_PROVENANCE,
+  AMERICANA_PHASE_ASSUMPTIONS,
+  AMERICANA_SEASON_PROFILES,
+} from './plants/heuchera/phenology.js';
+export {
+  createAmericanaModel,
+  evaluateAmericanaModel,
+} from './plants/heuchera/model.js';
+
 export { Allium } from './plants/allium/allium.js';
 export {
   CERNUUM_PROFILE,
