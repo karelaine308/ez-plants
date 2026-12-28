@@ -1,0 +1,236 @@
+{
+ "plant": "phlox",
+ "peakAge": 5,
+ "peakDay": 112,
+ "stats": {
+  "heads": "visibleHeads",
+  "flowers": "visibleFlowers",
+  "stems": "visibleStems",
+  "seedHeads": "visibleSeedHeads",
+  "height": "dimensions.heightM"
+ },
+ "sources": [
+  {
+   "id": "mbg",
+   "name": "Missouri Botanical Garden Plant Finder",
+   "url": "https://plantfinder.mobot.org/PlantFinderDetails.aspx?taxonid=285439",
+   "reputable": true,
+   "shows": "size, flower, leaf, bloom months",
+   "license": "not checked",
+   "published": "undated",
+   "checked": "2026-12-27",
+   "status": "read"
+  },
+  {
+   "id": "ncsu",
+   "name": "NC State Extension Plant Toolbox",
+   "url": "https://plants.ces.ncsu.edu/plants/phlox-subulata/",
+   "reputable": true,
+   "shows": "size, leaf and flower dimensions, rooting",
+   "license": "not checked",
+   "published": "undated",
+   "checked": "2026-12-26",
+   "status": "read"
+  },
+  {
+   "id": "clemson",
+   "name": "Clemson HGIC Phlox",
+   "url": "https://hgic.clemson.edu/factsheet/phlox/",
+   "reputable": true,
+   "shows": "size, coverage, eye",
+   "license": "not checked",
+   "published": "undated",
+   "checked": "2026-12-26",
+   "status": "read"
+  },
+  {
+   "id": "iowa",
+   "name": "Iowa State Extension Growing Phlox",
+   "url": "https://yardandgarden.extension.iastate.edu/how-to/growing-phlox-iowa",
+   "reputable": true,
+   "shows": "height",
+   "license": "not checked",
+   "published": "2022-07",
+   "checked": "2026-12-27",
+   "status": "read"
+  },
+  {
+   "id": "psu",
+   "name": "Penn State Extension Phlox in the Home Garden",
+   "url": "https://extension.psu.edu/phlox-in-the-home-garden",
+   "reputable": true,
+   "shows": "height, spread, bloom months",
+   "license": "not checked",
+   "published": "undated",
+   "checked": "2026-12-26",
+   "status": "read"
+  },
+  {
+   "id": "inat",
+   "name": "iNaturalist flowering histogram, Ohio",
+   "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=68884&place_id=31&term_id=12&term_value_id=13&date_field=observed&interval=week_of_year",
+   "reputable": true,
+   "shows": "bloom timing",
+   "license": "per observation",
+   "published": "live",
+   "observed": "all years to 2026",
+   "checked": "2026-12-27",
+   "status": "read"
+  },
+  {
+   "id": "owner",
+   "name": "Owner decisions",
+   "url": "",
+   "reputable": false,
+   "shows": "lavender, very old mat about 1 ft deep, no tidying, 9 of 10 open at peak",
+   "license": "",
+   "published": "2026-12-26",
+   "checked": "2026-12-26",
+   "status": "owner"
+  }
+ ],
+ "bloomData": {
+  "place": {
+   "name": "Ohio",
+   "inaturalistPlaceId": 31
+  },
+  "weeklyFloweringObservations": {
+   "12": 6,
+   "13": 12,
+   "14": 32,
+   "15": 60,
+   "16": 53,
+   "17": 73,
+   "18": 45,
+   "19": 28,
+   "20": 23,
+   "21": 11,
+   "22": 2,
+   "23": 1,
+   "40": 1,
+   "48": 1,
+   "49": 1
+  },
+  "lastFiveYears2021to2025": {
+   "12": 5,
+   "13": 10,
+   "14": 23,
+   "15": 45,
+   "16": 36,
+   "17": 46,
+   "18": 19,
+   "19": 9,
+   "20": 11,
+   "21": 6,
+   "49": 1
+  },
+  "retrieval": "iNaturalist API, taxon 68884, place 31, term 12 value 13, read 2026-12-27; all years total 349, five years 211; sums match"
+ },
+ "checks": [
+  {
+   "id": "height-mean",
+   "label": "Mature mat height 3 to 6 in",
+   "type": "heightMean",
+   "tier": "gate",
+   "origin": "sourced",
+   "sources": [
+    "mbg",
+    "clemson",
+    "iowa"
+   ],
+   "params": {
+    "range": [
+     0.25,
+     0.5
+    ]
+   }
+  },
+  {
+   "id": "height-max",
+   "label": "No part above 8 in (tolerance over the 6 in sourced top)",
+   "type": "heightMax",
+   "tier": "gate",
+   "origin": "tolerance",
+   "sources": [
+    "mbg",
+    "ncsu"
+   ],
+   "params": {
+    "max": 0.67
+   }
+  },
+  {
+   "id": "bloom-median",
+   "label": "Median of bloom near Ohio week 16 to 17",
+   "type": "bloomPercentile",
+   "tier": "gate",
+   "origin": "sourced; 2 week tolerance",
+   "sources": [
+    "inat"
+   ],
+   "params": {
+    "q": 0.5,
+    "tolerance": 2,
+    "weeks": [
+     10,
+     24
+    ]
+   }
+  },
+  {
+   "id": "bloom-end",
+   "label": "Main bloom ends mid to late May",
+   "type": "bloomEnd",
+   "tier": "gate",
+   "origin": "sourced; 1 week tolerance",
+   "sources": [
+    "inat",
+    "mbg",
+    "psu"
+   ],
+   "params": {
+    "fraction": 0.1,
+    "range": [
+     20,
+     22
+    ]
+   }
+  },
+  {
+   "id": "bloom-shape",
+   "label": "Weekly bloom follows Ohio counts",
+   "type": "bloomCorrelation",
+   "tier": "advisory",
+   "origin": "sourced",
+   "sources": [
+    "inat"
+   ],
+   "params": {
+    "weeks": [
+     10,
+     24
+    ],
+    "minR": 0.75
+   }
+  },
+  {
+   "id": "winter-leaves",
+   "label": "Evergreen mat present and low in winter",
+   "type": "winterLeaves",
+   "tier": "advisory",
+   "origin": "sourced presence; counts are tolerance",
+   "sources": [
+    "mbg",
+    "clemson"
+   ],
+   "params": {
+    "day": 20,
+    "minCount": 100,
+    "maxHeightM": 0.15,
+    "minShare": 0.95
+   }
+  }
+ ],
+ "note": "Ranges written before any build. stats left for the orchestrator. No width check: the gate has no spread type confirmed here; sourced mature width is 1 to 3 ft (mbg, ncsu, psu) and should be checked by the orchestrator if a width stat exists. No flower or stem count checks: no reputable counts. winterStanding removed: no standing seed heads. Owner's mat is about 1 ft deep and curved; that is a layout decision, not a species range. Judged after the build: the owner asked for paler, varied petals, a softer eye and shallower notches, and approved the board. Planner check 27 Dec 2026: the winter mat reads dark there, and thin and patchy at year 10 in January; not changed.",
+ "visual": "Judge by eye: 9 of 10 flowers open at peak and leaves mostly hidden; lavender petals with dark eye and notched lobes; needle foliage; olive winter mat with straw leaves and caught litter; thin woody centre on old unsheared mats; no fall flowers (owner); visible above the planting bed surface at every age."
+}

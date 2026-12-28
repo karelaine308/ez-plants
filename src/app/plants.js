@@ -16,6 +16,9 @@ import {
   HAMELN_SOURCES,
   HIDCOTE_PROFILE,
   HIDCOTE_SOURCES,
+  HELIANTHOIDES_PROFILE,
+  HELIANTHOIDES_SOURCES,
+  Heliopsis,
   Hydrangea,
   Lateriflorum,
   Lavender,
@@ -36,6 +39,9 @@ import {
   Antennaria,
   NEGLECTA_PROFILE,
   NEGLECTA_SOURCES,
+  Phlox,
+  SUBULATA_PROFILE,
+  SUBULATA_SOURCES,
   LYNWOOD_PROFILE,
   LYNWOOD_SOURCES,
   MALEPARTUS_PROFILE,
@@ -59,6 +65,9 @@ import {
   Pennisetum,
   Pycnanthemum,
   Ratibida,
+  HIRTA_PROFILE,
+  HIRTA_SOURCES,
+  Rudbeckia,
   ROTUNDIFOLIA_PROFILE,
   ROTUNDIFOLIA_SOURCES,
   SCOPARIUM_PROFILE,
@@ -782,6 +791,147 @@ export const PLANTS = Object.freeze({
     create(state) {
       return new Ratibida({
         seed: state.seed ?? 1822,
+        leafWind: state.leafWind,
+        maxYears: 20,
+        ageYears: state.age,
+        dayOfYear: state.day,
+        seasonProfile: state.phenologyProfile,
+      });
+    },
+  }),
+
+  'rudbeckia-hirta': Object.freeze({
+    id: 'rudbeckia-hirta',
+    label: 'Black-eyed Susan',
+    labelPl: 'Rudbekia owłosiona',
+    cultivar: 'Species',
+    species: HIRTA_PROFILE.species,
+    kicker: 'Garden digital twin · Sproutline',
+    profile: HIRTA_PROFILE,
+    sources: HIRTA_SOURCES,
+    defaults: Object.freeze({ age: 5, day: 183 }),
+    maxYears: 20,
+    size: Object.freeze({
+      heightM: HIRTA_PROFILE.architecture.matureHeightM,
+      radiusM: HIRTA_PROFILE.architecture.matureRadiusM,
+    }),
+    bedRadiusM: 0.4,
+    focusViews: Object.freeze([
+      ['head', 'Head'],
+      ['head-top', 'Head top'],
+      ['head-side', 'Head side'],
+    ]),
+    profileControl: Object.freeze({
+      key: 'seasonProfile',
+      label: 'Season timing',
+      options: Object.freeze([
+        ['typical', 'Typical'],
+        ['early', 'Early'],
+        ['late', 'Late'],
+      ]),
+    }),
+    seasons: Object.freeze([
+      { label: 'Winter stems', day: 20 },
+      { label: 'Cut back', day: 100 },
+      { label: 'Rising stems', day: 135 },
+      { label: 'Buds', day: 150 },
+      { label: 'Peak bloom', day: 183 },
+      { label: 'Late heads', day: 250 },
+      { label: 'Winter', day: 340 },
+    ]),
+    stats: Object.freeze([
+      { key: 'visibleStems', label: 'Stems' },
+      { key: 'visibleLeaves', label: 'Leaves' },
+      { key: 'visibleFlowers', label: 'Open heads' },
+      { key: 'visibleFlowerBuds', label: 'Buds' },
+      { key: 'visibleSeedHeads', label: 'Seed heads' },
+    ]),
+    yieldLine: Object.freeze({
+      label: 'Modelled height × spread',
+      key: 'dimensions',
+      unit: 'm',
+      format: (value) =>
+        value
+          ? `${value.heightM.toFixed(2)} × ${value.spreadM.toFixed(2)} m`
+          : '—',
+      note: 'A patch: a few short-lived plants and their seedling rosettes.',
+    }),
+    actions: Object.freeze([]),
+    modelNote:
+      '<strong>A short-lived plant kept going by its own seed.</strong> Stiff hairy stems branch one side shoot at a time, each ending in a gold head with a dark dome, mostly from June into July with a thinner show to October. Dark seed heads stand through winter.',
+    create(state) {
+      return new Rudbeckia({
+        seed: state.seed ?? 1931,
+        leafWind: state.leafWind,
+        maxYears: 20,
+        ageYears: state.age,
+        dayOfYear: state.day,
+        seasonProfile: state.phenologyProfile,
+      });
+    },
+  }),
+
+  'heliopsis-helianthoides': Object.freeze({
+    id: 'heliopsis-helianthoides',
+    label: 'False sunflower',
+    labelPl: 'Słoneczniczek szorstki',
+    cultivar: 'Species',
+    species: HELIANTHOIDES_PROFILE.species,
+    kicker: 'Garden digital twin · Sproutline',
+    profile: HELIANTHOIDES_PROFILE,
+    sources: HELIANTHOIDES_SOURCES,
+    defaults: Object.freeze({ age: 5, day: 208 }),
+    maxYears: 20,
+    size: Object.freeze({
+      heightM: HELIANTHOIDES_PROFILE.architecture.matureHeightM,
+      radiusM: HELIANTHOIDES_PROFILE.architecture.matureRadiusM,
+    }),
+    bedRadiusM: 0.6,
+    focusViews: Object.freeze([
+      ['head-top', 'Head top'],
+      ['head-side', 'Head side'],
+    ]),
+    profileControl: Object.freeze({
+      key: 'seasonProfile',
+      label: 'Season timing',
+      options: Object.freeze([
+        ['typical', 'Typical'],
+        ['early', 'Early'],
+        ['late', 'Late'],
+      ]),
+    }),
+    seasons: Object.freeze([
+      { label: 'Winter stalks', day: 25 },
+      { label: 'Emerging', day: 115 },
+      { label: 'Buds', day: 162 },
+      { label: 'Peak bloom', day: 208 },
+      { label: 'Going to seed', day: 245 },
+      { label: 'Autumn', day: 290 },
+      { label: 'Winter', day: 340 },
+    ]),
+    stats: Object.freeze([
+      { key: 'visibleStems', label: 'Stems' },
+      { key: 'visibleLeaves', label: 'Leaves' },
+      { key: 'visibleFlowers', label: 'Open heads' },
+      { key: 'visibleFlowerBuds', label: 'Buds' },
+      { key: 'visibleSeedHeads', label: 'Seed heads' },
+    ]),
+    yieldLine: Object.freeze({
+      label: 'Modelled height × spread',
+      key: 'dimensions',
+      unit: 'm',
+      format: (value) =>
+        value
+          ? `${value.heightM.toFixed(2)} × ${value.spreadM.toFixed(2)} m`
+          : '—',
+      note: 'Each head is one instance: a low orange cone with twelve flat rays; hanging and upright rays are drawn with the stems.',
+    }),
+    actions: Object.freeze([]),
+    modelNote:
+      '<strong>A persistent crown, entirely annual top growth.</strong> Leafy stems carry simple toothed leaves in opposite pairs and fork into flat orange-yellow daisies with low cones from mid June. The brown seed heads stand through winter until the late March cutback.',
+    create(state) {
+      return new Heliopsis({
+        seed: state.seed ?? 1767,
         leafWind: state.leafWind,
         maxYears: 20,
         ageYears: state.age,
@@ -1635,6 +1785,79 @@ export const PLANTS = Object.freeze({
     create(state) {
       return new Antennaria({
         seed: state.seed ?? 1799,
+        leafWind: state.leafWind,
+        maxYears: 20,
+        ageYears: state.age,
+        dayOfYear: state.day,
+        seasonProfile: state.phenologyProfile,
+      });
+    },
+  }),
+
+  'phlox-subulata': Object.freeze({
+    id: 'phlox-subulata',
+    label: 'Creeping phlox',
+    labelPl: 'Creeping phlox',
+    cultivar: 'Species',
+    species: SUBULATA_PROFILE.species,
+    kicker: 'Garden digital twin · Sproutline',
+    profile: SUBULATA_PROFILE,
+    sources: SUBULATA_SOURCES,
+    defaults: Object.freeze({ age: 5, day: 112 }),
+    maxYears: 20,
+    size: Object.freeze({
+      heightM: SUBULATA_PROFILE.architecture.matureHeightM,
+      radiusM: SUBULATA_PROFILE.architecture.matureRadiusM,
+    }),
+    bedRadiusM: 0.36,
+    fogRange: Object.freeze([2.5, 6]),
+    bedSurfaceM: -0.0002,
+    shadowNormalBias: 0.0015,
+    focusViews: Object.freeze([
+      ['close-up', 'Close'],
+      ['head-top', 'Flowers top'],
+      ['top', 'Whole top'],
+    ]),
+    profileControl: Object.freeze({
+      key: 'seasonProfile',
+      label: 'Season timing',
+      options: Object.freeze([
+        ['typical', 'Typical'],
+        ['early', 'Early'],
+        ['late', 'Late'],
+      ]),
+    }),
+    seasons: Object.freeze([
+      { label: 'Winter mat', day: 20 },
+      { label: 'Buds', day: 80 },
+      { label: 'Peak bloom', day: 112 },
+      { label: 'Fading', day: 135 },
+      { label: 'Summer mat', day: 200 },
+      { label: 'Autumn', day: 310 },
+    ]),
+    stats: Object.freeze([
+      { key: 'visibleShoots', label: 'Shoot tufts' },
+      { key: 'visibleFlowers', label: 'Flowers' },
+      { key: 'visibleFlowerBuds', label: 'Buds' },
+      { key: 'visibleHeads', label: 'Clusters' },
+      { key: 'visibleLitterLeaves', label: 'Straw and fallen leaves' },
+    ]),
+    yieldLine: Object.freeze({
+      label: 'Modelled height × spread',
+      key: 'dimensions',
+      unit: 'm',
+      format: (value) =>
+        value
+          ? `${value.heightM.toFixed(2)} × ${value.spreadM.toFixed(2)} m`
+          : '—',
+      note: 'Each shoot tuft is one instance of real needle blades; each flower is one card.',
+    }),
+    actions: Object.freeze([]),
+    modelNote:
+      '<strong>A low needle-leaved mat.</strong> Lavender five-lobed flowers with a dark eye sheet it in April; it stays green all year, duller in winter.',
+    create(state) {
+      return new Phlox({
+        seed: state.seed ?? 1121,
         leafWind: state.leafWind,
         maxYears: 20,
         ageYears: state.age,

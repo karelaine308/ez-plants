@@ -185,11 +185,21 @@ const RECORDED = Object.freeze({
   // over a clump of leaves. Inside the triangle budget at every band.
   eutrochium: { triangles: [21124, 7564, 4384], draws: [3, 3, 3] },
 
+  // False sunflower: herbaceous, so three parts at every band (stems, leaves,
+  // heads) as for Echinacea. About 80 heads, 620 opposite leaves and ten stems
+  // with their side branches; the hanging rays of fading heads are drawn as stem
+  // segments. Its heaviest day is late August, held by the peak file.
+  heliopsis: { triangles: [19606, 8160, 4009], draws: [3, 3, 3] },
+
   // Three parts at every band for the reason Echinacea gives above: a
   // herbaceous plant has no wood, so its stems are an instanced kind, and
   // dropping them past band 0 leaves the heads floating over a clump of
   // leaves. Far inside the triangle budget at every band: about a tenth of it.
   ratibida: { triangles: [15038, 7626, 3426], draws: [3, 3, 3] },
+
+  // Three kinds: hairy stem tubes (cards past band 0), leaf cards, and one
+  // head instance for every stage from bud to winter dome.
+  rudbeckia: { triangles: [20274, 7622, 2232], draws: [3, 3, 3] },
 
   // Three parts at every band for the reason Echinacea gives above: a
   // herbaceous plant has no wood, so its stems are an instanced kind, and

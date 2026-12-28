@@ -168,15 +168,25 @@ const EXPECTED = Object.freeze({
   'antennaria/heads': ['subset'],
   'antennaria/leaves': ['subset'],
   'antennaria/stems': ['subset'],
+  'phlox/flowers': ['subset'],
+  // Coarse bands widen a shoot tuft without making it taller.
+  'phlox/shoots': ['axes'],
   'packera/heads': ['subset'],
   'packera/leaves': ['subset'],
   'packera/stems': ['subset'],
+  'heliopsis/heads': ['subset'],
+  'heliopsis/leaves': ['subset'],
+  'heliopsis/stems': ['subset'],
   'heuchera/flowers': ['subset'],
   'heuchera/leaves': ['subset'],
   'heuchera/stems': ['subset'],
   'ratibida/heads': ['subset'],
   'ratibida/leaves': ['subset'],
   'ratibida/stems': ['subset'],
+  'rudbeckia/heads': ['subset'],
+  // Coarse bands widen the surviving leaves without lengthening them.
+  'rudbeckia/leaves': ['axes'],
+  'rudbeckia/stems': ['subset'],
   'forsythia/buds': ['dropped'],
   'forsythia/capsules': ['dropped'],
   'forsythia/flowers': ['dropped'],
@@ -703,7 +713,7 @@ test('the compositional path has a majority of organ kinds to serve', () => {
     [],
     'a kind stopped composing; it cannot share one allocation across its bands',
   );
-  assert.equal(Object.keys(EXPECTED).length, 75);
+  assert.equal(Object.keys(EXPECTED).length, 83);
 });
 
 test('the reconstruction margin is reported, not merely asserted', () => {

@@ -181,10 +181,26 @@ const PEAKS = Object.freeze({
   // mid-summer with the stems fully leafy and the heads open. A light plant,
   // about a tenth of the allowance, with the third coarse draw argued for in
   // the sibling file.
+  // False sunflower: swept over ages 3, 5 and 8 every 5 to 10 days; other seeds reach about 23,500. Three draws at
+  // every band as for the other herbaceous plants.
+  heliopsis: {
+    age: 5,
+    day: 250,
+    triangles: [21523, 8802, 4413],
+    draws: [3, 3, 3],
+  },
   ratibida: {
     age: 5,
     day: 205,
     triangles: [15038, 7626, 3426],
+    draws: [3, 3, 3],
+  },
+  // scripts/peak-sweep.mjs rudbeckia: the old seed heads and litter of early
+  // autumn on a full patch.
+  rudbeckia: {
+    age: 8,
+    day: 260,
+    triangles: [22646, 8582, 2520],
     draws: [3, 3, 3],
   },
   // Swept over ages 0-5, 8 and 12, every fifth day and eight seeds (and 80
@@ -295,6 +311,14 @@ const PEAKS = Object.freeze({
   // last year's leaves and this year's overlap under the new stalks. Herbaceous,
   // so three draws; the smooth bract cups put it near the top of the allowance
   // (22,754 / 7,748 / 3,268 at most over 30 seeds at ages 8 and 20).
+  // Swept over ages 3, 5 and 8 every tenth day on the budget seed: worst in
+  // full flower at age 8. Two instanced kinds and no wood.
+  phlox: {
+    age: 8,
+    day: 115,
+    triangles: [21928, 6425, 3018],
+    draws: [2, 2, 2],
+  },
   antennaria: {
     age: 8,
     day: 95,

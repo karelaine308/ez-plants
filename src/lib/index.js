@@ -152,6 +152,26 @@ export {
   evaluateMaculatumModel,
 } from './plants/eutrochium/model.js';
 
+export { Heliopsis } from './plants/heliopsis/heliopsis.js';
+export {
+  HELIANTHOIDES_PROFILE,
+  HELIANTHOIDES_RENDER_ASSUMPTIONS,
+  HELIANTHOIDES_SOURCES,
+} from './plants/heliopsis/helianthoides.js';
+export {
+  getHelianthoidesPhenology,
+  getHelianthoidesCareHints,
+  getHelianthoidesCalendar,
+  HELIANTHOIDES_CALENDAR,
+  HELIANTHOIDES_CALENDAR_PROVENANCE,
+  HELIANTHOIDES_PHASE_ASSUMPTIONS,
+  HELIANTHOIDES_SEASON_PROFILES,
+} from './plants/heliopsis/phenology.js';
+export {
+  createHelianthoidesModel,
+  evaluateHelianthoidesModel,
+} from './plants/heliopsis/model.js';
+
 export { Ratibida } from './plants/ratibida/ratibida.js';
 export {
   PINNATA_PROFILE,
@@ -422,6 +442,23 @@ export {
   evaluateNeglectaModel,
 } from './plants/antennaria/model.js';
 
+export { Phlox } from './plants/phlox/phlox.js';
+export {
+  SUBULATA_PROFILE,
+  SUBULATA_RENDER_ASSUMPTIONS,
+  SUBULATA_SOURCES,
+} from './plants/phlox/subulata.js';
+export {
+  getPhloxPhenology,
+  getPhloxCareHints,
+  getPhloxCalendar,
+  PHLOX_SEASON_PROFILES,
+} from './plants/phlox/phenology.js';
+export {
+  createPhloxModel,
+  evaluatePhloxModel,
+} from './plants/phlox/model.js';
+
 export { Schizachyrium } from './plants/schizachyrium/schizachyrium.js';
 export {
   SCOPARIUM_PROFILE,
@@ -480,3 +517,19 @@ export {
   createSmaragdModel,
   evaluateSmaragdModel,
 } from './plants/thuja/model.js';
+
+export { Rudbeckia } from './plants/rudbeckia/rudbeckia.js';
+export {
+  HIRTA_PROFILE,
+  HIRTA_RENDER_ASSUMPTIONS,
+  HIRTA_SOURCES,
+} from './plants/rudbeckia/hirta.js';
+export {
+  RUDBECKIA_SEASON_PROFILES,
+  getRudbeckiaCareHints,
+  getRudbeckiaPhenology,
+} from './plants/rudbeckia/phenology.js';
+export {
+  createRudbeckiaModel,
+  evaluateRudbeckiaModel,
+} from './plants/rudbeckia/model.js';
