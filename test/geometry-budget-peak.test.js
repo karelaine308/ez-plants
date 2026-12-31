@@ -181,6 +181,14 @@ const PEAKS = Object.freeze({
   // mid-summer with the stems fully leafy and the heads open. A light plant,
   // about a tenth of the allowance, with the third coarse draw argued for in
   // the sibling file.
+  // Celandine poppy: swept over ages 3, 5 and 8 every tenth day; worst in late April with buds,
+  // flowers and pods out together. Three instanced kinds (no wood).
+  stylophorum: {
+    age: 5,
+    day: 115,
+    triangles: [29736, 11964, 6304],
+    draws: [3, 3, 3],
+  },
   ratibida: {
     age: 5,
     day: 205,

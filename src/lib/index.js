@@ -460,3 +460,23 @@ export {
   createSmaragdModel,
   evaluateSmaragdModel,
 } from './plants/thuja/model.js';
+
+export { Stylophorum } from './plants/stylophorum/stylophorum.js';
+export {
+  DIPHYLLUM_PROFILE,
+  DIPHYLLUM_RENDER_ASSUMPTIONS,
+  DIPHYLLUM_SOURCES,
+} from './plants/stylophorum/diphyllum.js';
+export {
+  getDiphyllumPhenology,
+  getDiphyllumCareHints,
+  getDiphyllumCalendar,
+  DIPHYLLUM_CALENDAR,
+  DIPHYLLUM_CALENDAR_PROVENANCE,
+  DIPHYLLUM_PHASE_ASSUMPTIONS,
+  DIPHYLLUM_SEASON_PROFILES,
+} from './plants/stylophorum/phenology.js';
+export {
+  createDiphyllumModel,
+  evaluateDiphyllumModel,
+} from './plants/stylophorum/model.js';

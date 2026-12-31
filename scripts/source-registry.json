@@ -1,6 +1,6 @@
 {
   "note": "Where agents could and could not fetch sources, and why. Entries come from agent reports and are unverified until a person or a later run confirms them. access: ok, sometimes-blocked, always-blocked. cause: site-block (the site refused the agent), tool-limit (the fetch tool could not handle it), agent-error (the agent used a wrong address or id). A host marked always-blocked is dropped from the preferred list. Only site-block entries are places the owner has to visit; the rest are fixed by changing how the work is done.",
-  "updated": "2026-12-26",
+  "updated": "2026-12-30",
   "hosts": [
     {
       "host": "www.inaturalist.org",
@@ -815,6 +815,42 @@
       "observed": "25 Dec 2026 nodding onion: a restoration page timed out",
       "worksInstead": null,
       "humanNeeds": "species notes"
+    },
+    {
+      "host": "davesgarden.com",
+      "kind": "forum",
+      "reputable": false,
+      "access": "sometimes-blocked",
+      "cause": "site-block",
+      "seen": "2026-12-27",
+      "observed": "bot check and 403; not bypassed"
+    },
+    {
+      "host": "indianapublicmedia.org",
+      "kind": "news",
+      "reputable": false,
+      "access": "sometimes-blocked",
+      "cause": "site-block",
+      "seen": "2026-12-27",
+      "observed": "403"
+    },
+    {
+      "host": "cotswoldgardenflowers.co.uk",
+      "kind": "nursery",
+      "reputable": false,
+      "access": "sometimes-blocked",
+      "cause": "site-block",
+      "seen": "2026-12-27",
+      "observed": "429"
+    },
+    {
+      "host": "gardenia.net",
+      "kind": "commercial",
+      "reputable": false,
+      "access": "sometimes-blocked",
+      "cause": "site-block",
+      "seen": "2026-12-27",
+      "observed": "403"
     }
   ]
 }

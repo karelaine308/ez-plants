@@ -1,0 +1,498 @@
+{
+ "plant": "stylophorum",
+ "class": "Stylophorum",
+ "entry": "src/lib/plants/stylophorum/stylophorum.js",
+ "peakAge": 5,
+ "peakDay": 110,
+ "stats": {
+  "heads": "visibleHeads",
+  "flowers": "visibleFlowers",
+  "stems": "visibleStems",
+  "seedHeads": "visibleSeedHeads",
+  "height": "dimensions.heightM",
+  "litterLeaves": "visibleLitterLeaves"
+ },
+ "sources": [
+  {
+   "id": "cosewic6",
+   "name": "COSEWIC status report, wood-poppy, Biology (Environment and Climate Change Canada)",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/cosewic-assessments-status-reports/wood-poppy/chapter-6.html",
+   "reputable": true,
+   "shows": "stems per individual avg 8.3 max 19, 1-4 flowers per stem, first-year bloom ex situ, decline after 4-5 years, leaves to early fall, indeterminate rebloom, very short rhizome, ant dispersal",
+   "license": "unknown",
+   "published": "2014-03-06 page date (report itself older)",
+   "checked": "2026-12-27",
+   "status": "ok (read in browser)"
+  },
+  {
+   "id": "cosewic3",
+   "name": "COSEWIC status report, wood-poppy, Species information",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/cosewic-assessments-status-reports/wood-poppy/chapter-3.html",
+   "reputable": true,
+   "shows": "about 40 cm, leaves mostly basal, pale beneath, 5-7 segments, petals, nodding grey-green capsule splitting into 3 or 4",
+   "license": "unknown",
+   "published": "undated",
+   "checked": "2026-12-27",
+   "status": "ok"
+  },
+  {
+   "id": "recovery",
+   "name": "Canada recovery strategy, wood-poppy, ch. 3",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/recovery-strategies/wood-poppy/chapter-3.html",
+   "reputable": true,
+   "shows": "up to 40 cm, usually first flowers in year 2 or 3 in the wild, lives at least 10 and possibly 20+ years",
+   "license": "unknown",
+   "published": "2011",
+   "checked": "2026-12-27",
+   "status": "ok"
+  },
+  {
+   "id": "ontario",
+   "name": "Ontario government, Wood-poppy",
+   "url": "https://www.ontario.ca/page/wood-poppy",
+   "reputable": true,
+   "shows": "to 40 cm, 5-7 main lobes, seeds dispersed late June to July, hackberry among associated trees",
+   "license": "unknown",
+   "published": "2021-08-12",
+   "checked": "2026-12-27",
+   "status": "ok (browser; WebFetch 403)"
+  },
+  {
+   "id": "uwex",
+   "name": "University of Wisconsin Extension, Celandine Poppy",
+   "url": "https://hort.extension.wisc.edu/articles/celandine-poppy-stylophorum-diphyllum/",
+   "reputable": true,
+   "shows": "1-1.5 ft, spread to 1 ft, leaf size and lobing, flower 1-2 in, pod 1 in, dormancy when very dry, rebloom if deadheaded; photos of flower stages, pods and split pod, spring/peak/summer decline",
+   "license": "unknown",
+   "published": "revised 2026-09",
+   "checked": "2026-12-27",
+   "status": "ok"
+  },
+  {
+   "id": "mobot",
+   "name": "Missouri Botanical Garden Plant Finder",
+   "url": "https://plantfinder.mobot.org/PlantFinderDetails.aspx?kempercode=m450",
+   "reputable": true,
+   "shows": "height 1-1.5 ft, spread 0.75-1 ft, bloom April to June, part to full shade, medium to wet, dormant early summer if dry, landscape photos",
+   "license": "unknown",
+   "published": "undated",
+   "checked": "2026-12-27",
+   "status": "ok in browser"
+  },
+  {
+   "id": "ncsu",
+   "name": "NC State Extension Plant Toolbox",
+   "url": "https://plants.ces.ncsu.edu/plants/stylophorum-diphyllum/common-name/celandine-poppy/",
+   "reputable": true,
+   "shows": "1 ft to 1 ft 2 in, 9-12 in wide, flower 1.5-2 in, pod 1 in, dormant if dry, acid to neutral",
+   "license": "unknown",
+   "published": "undated",
+   "checked": "2026-12-27",
+   "status": "ok"
+  },
+  {
+   "id": "mtcuba",
+   "name": "Mt. Cuba Center",
+   "url": "https://mtcubacenter.org/plants/celandine-poppy/",
+   "reputable": true,
+   "shows": "1-1.5 ft, nearly 1 ft wide, flowers 1.25-2.25 in, leaf 6 by 4 in, yellows by midsummer, pods nod below foliage",
+   "license": "unknown",
+   "published": "undated",
+   "checked": "2026-12-27",
+   "status": "ok"
+  },
+  {
+   "id": "npt",
+   "name": "Native Plant Trust Plant Finder",
+   "url": "https://plantfinder.nativeplanttrust.org/plant/Stylophorum-diphyllum",
+   "reputable": true,
+   "shows": "12-18 in by 8-12 in, zones 4-9",
+   "license": "unknown",
+   "published": "undated",
+   "checked": "2026-12-27",
+   "status": "ok"
+  },
+  {
+   "id": "mdc",
+   "name": "Missouri Department of Conservation field guide",
+   "url": "https://mdc.mo.gov/discover-nature/field-guide/celandine-poppy-wood-poppy",
+   "reputable": true,
+   "shows": "to 18 in, flowers about 2 in, 2 stem leaves, April-June",
+   "license": "unknown",
+   "published": "undated",
+   "checked": "2026-12-27",
+   "status": "ok"
+  },
+  {
+   "id": "lbj",
+   "name": "Lady Bird Johnson Wildflower Center",
+   "url": "https://www.wildflower.org/plants/result.php?id_plant=STDI3",
+   "reputable": true,
+   "shows": "to about 20 in, flowers 1-2 in, March-April, leaves yellow and wither in drought",
+   "license": "unknown",
+   "published": "2026-06-23",
+   "checked": "2026-12-27",
+   "status": "ok"
+  },
+  {
+   "id": "lowden",
+   "name": "Lowden 1997, Manual of the Vascular Plants of Franklin County (OSU Herbarium)",
+   "url": "https://franklincountyflora.ohioplants.org/wp-content/uploads/2019/01/Papaveraceae.pdf",
+   "reputable": true,
+   "shows": "native, Franklin Co. records 1834-1969; 2 opposite stem leaves, flowers 3-5 cm, 2 sepals, 4 petals, many stamens",
+   "license": "unknown",
+   "published": "1997",
+   "checked": "2026-12-27",
+   "status": "ok (PDF read)"
+  },
+  {
+   "id": "inat",
+   "name": "iNaturalist, taxon 1614093 (listed there as Chelidonium diphyllum), Ohio place 31",
+   "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=1614093&place_id=31&term_id=12&term_value_id=13&date_field=observed&interval=week_of_year",
+   "reputable": true,
+   "shows": "weekly Flowers-annotated counts; dated photographs",
+   "license": "per photo",
+   "published": "live data",
+   "observed": "all years to 2026; recent 2021-2025",
+   "checked": "2026-12-27",
+   "status": "ok (API and image hosts)"
+  },
+  {
+   "id": "owner",
+   "name": "Owner decisions and photographs",
+   "url": "",
+   "reputable": true,
+   "shows": "sheet rows; planted early 2026; plan approved 2026-12-27; no observations of own plants",
+   "license": "owner",
+   "published": "2026-12-27",
+   "checked": "2026-12-27",
+   "status": "ok"
+  },
+  {
+   "id": "inat-garden",
+   "name": "iNaturalist cultivated observations of the species (captive=true)",
+   "url": "https://www.inaturalist.org/observations?taxon_id=1614093&captive=true&verifiable=any",
+   "reputable": true,
+   "shows": "dated garden photographs: flower counts, young plantings, summer, winter",
+   "license": "unknown",
+   "published": "live data",
+   "checked": "2026-12-27",
+   "status": "ok (API and image hosts)"
+  },
+  {
+   "id": "illwf",
+   "name": "Illinois Wildflowers, Celandine Poppy",
+   "url": "https://www.illinoiswildflowers.info/woodland/plants/cel_poppy.htm",
+   "reputable": true,
+   "shows": "blooming period lasts about 2 to 3 weeks",
+   "license": "unknown",
+   "published": "undated",
+   "checked": "2026-12-27",
+   "status": "ok"
+  },
+  {
+   "id": "msd",
+   "name": "Louisville MSD rain garden plant page",
+   "url": "https://louisvillemsd.org/node/28590",
+   "reputable": true,
+   "shows": "dormant in early summer if too dry; dead material breaks down quickly; April-May",
+   "license": "unknown",
+   "published": "undated",
+   "checked": "2026-12-27",
+   "status": "ok (only source on breakdown)"
+  }
+ ],
+ "bloomData": {
+  "place": {
+   "name": "Ohio",
+   "inaturalistPlaceId": 31
+  },
+  "weeklyFloweringObservations": {
+   "12": 3,
+   "13": 15,
+   "14": 36,
+   "15": 62,
+   "16": 63,
+   "17": 82,
+   "18": 29,
+   "19": 25,
+   "20": 5,
+   "21": 7,
+   "22": 3,
+   "23": 5,
+   "24": 1,
+   "25": 2,
+   "26": 2,
+   "27": 1,
+   "28": 1,
+   "30": 1,
+   "36": 1
+  },
+  "weeklyFloweringObservations2021to2025": {
+   "12": 2,
+   "13": 15,
+   "14": 29,
+   "15": 50,
+   "16": 46,
+   "17": 66,
+   "18": 15,
+   "19": 12,
+   "20": 3,
+   "21": 4,
+   "23": 4,
+   "26": 2,
+   "28": 1,
+   "36": 1
+  },
+  "retrieval": "2026-12-27, API histogram. Sums 344 (all) and 250 (2021-2025) match the API totals. Median day of year of flowering records 113 (all), 112 (2021-2025); 2026 alone 94 (only 10 records). Late April may be inflated by City Nature Challenge (my inference, not sourced)."
+ },
+ "checks": [
+  {
+   "id": "height-mean",
+   "label": "Mature height in flower 1 to 1.5 ft",
+   "type": "heightMean",
+   "tier": "gate",
+   "origin": "sourced",
+   "sources": [
+    "mobot",
+    "uwex",
+    "npt",
+    "mtcuba"
+   ],
+   "params": {
+    "range": [
+     1.0,
+     1.5
+    ]
+   }
+  },
+  {
+   "id": "height-max",
+   "label": "No plant taller than 1.7 ft (LBJ 'about 20 in')",
+   "type": "heightMax",
+   "tier": "gate",
+   "origin": "sourced",
+   "sources": [
+    "lbj",
+    "mdc"
+   ],
+   "params": {
+    "max": 1.7
+   }
+  },
+  {
+   "id": "bloom-median",
+   "label": "Median of open flowers near week 17 (Ohio records)",
+   "type": "bloomPercentile",
+   "tier": "gate",
+   "origin": "sourced; tolerance +/- 2 weeks because the counts are photo postings",
+   "sources": [
+    "inat"
+   ],
+   "params": {
+    "q": 0.5,
+    "tolerance": 2,
+    "weeks": [
+     10,
+     30
+    ]
+   }
+  },
+  {
+   "id": "bloom-end",
+   "label": "Main bloom over by early to late May (10 percent tail)",
+   "type": "bloomEnd",
+   "tier": "gate",
+   "origin": "sourced week 19; tolerance to week 22 because sources give April to June",
+   "sources": [
+    "inat",
+    "mobot",
+    "ncsu"
+   ],
+   "params": {
+    "fraction": 0.1,
+    "range": [
+     19,
+     22
+    ]
+   }
+  },
+  {
+   "id": "bloom-shape",
+   "label": "Weekly shape follows Ohio records",
+   "type": "bloomCorrelation",
+   "tier": "advisory",
+   "origin": "sourced",
+   "sources": [
+    "inat"
+   ],
+   "params": {
+    "weeks": [
+     10,
+     30
+    ],
+    "minR": 0.75
+   }
+  },
+  {
+   "id": "stems-mature",
+   "label": "Flowering stems on a mature plant, median 4 to 12",
+   "type": "ramp",
+   "tier": "advisory",
+   "origin": "only source (wild Ontario, average 8.3, max 19); range is a tolerance",
+   "sources": [
+    "cosewic6"
+   ],
+   "params": {
+    "stat": "stems",
+    "ages": [
+     5
+    ],
+    "range": [
+     4,
+     12
+    ]
+   }
+  },
+  {
+   "id": "stems-cap",
+   "label": "Never more than 19 flowering stems on one plant",
+   "type": "cap",
+   "tier": "advisory",
+   "origin": "only source",
+   "sources": [
+    "cosewic6"
+   ],
+   "params": {
+    "stat": "stems",
+    "max": 19
+   }
+  },
+  {
+   "id": "plug-no-bloom",
+   "label": "Plug (age 0) shows no flowers or pods",
+   "type": "absent",
+   "tier": "advisory",
+   "origin": "owner decision 2026-12-27; sources say first-year bloom is possible but unusual",
+   "sources": [
+    "uwex",
+    "recovery"
+   ],
+   "params": {
+    "age": 0,
+    "stats": [
+     "flowers",
+     "seedHeads"
+    ]
+   }
+  },
+  {
+   "id": "winter-leaves",
+   "label": "A few small green basal leaves and litter near the ground in mid January",
+   "type": "winterLeaves",
+   "tier": "advisory",
+   "origin": "from dated photographs (no reputable text source); numbers are tolerances",
+   "sources": [
+    "inat"
+   ],
+   "params": {
+    "day": 20,
+    "minCount": 3,
+    "maxHeightM": 0.12,
+    "minShare": 0.9
+   }
+  },
+  {
+   "id": "open-flowers-mature",
+   "label": "Open flowers on a mature garden clump at peak",
+   "type": "ramp",
+   "tier": "advisory",
+   "origin": "counted from 6 photographs (visible side only): 10, 13, 13, 15, 22, about 40; range is a tolerance",
+   "sources": [
+    "inat-garden"
+   ],
+   "params": {
+    "stat": "flowers",
+    "ages": [
+     5
+    ],
+    "range": [
+     10,
+     40
+    ]
+   }
+  }
+ ],
+ "note": "Ranges written before any build was measured. No winterStanding check: no stalk or pod was seen standing in November to February photographs and COSEWIC says fruits have disintegrated by early fall, so nothing should stand (judged by eye). No headFraction, leavesLow, leafFreeTop or leafElevation check: no sourced number. Spread (0.75 to 1 ft: mobot, ncsu, npt) has no check type; the orchestrator should hold the build to it. Peak counting rule is NOT encoded: the owner must approve it (see research-report.md). Round 2: added open-flowers-mature. In cultivation, stems with buds, flowers and pods can still stand in early November (Columbus, 2022-11-06); nothing stands by mid winter. One source (msd) says dead material breaks down quickly. Owner approved the plan 2026-12-27, before any build: peak = any day with open flowers at least 9 in 10 of the plant's highest daily count (peakDay about 110); plug shows no flowers or pods; bloom late March to end of May with no summer flower; foliage stays in summer and yellows late; winter few small green leaves and litter, nothing standing. Revised 2026-12-27 before any build, owner approved: plug 5 leaves; about 4 flowers per stem; about 14 open flowers on a mature plant at peak; flower stems upright through June, leaning in July, gone by August. Revised 2026-12-30 after builds, not blind: owner asked for a lower, looser mound; mature height about 12 in (was 14), width about 13.4 in, still past the sourced 9 to 12 in.",
+ "visual": {
+  "judgedByEye": [
+   "leaf lobing and pale underside",
+   "4-petal flower with dense orange-yellow stamen cluster and one green style",
+   "hairy buds",
+   "nodding hairy pods, then split open pods",
+   "summer yellowing when dry",
+   "winter base: small green leaves in litter, nothing standing",
+   "clump wider than tall with flowers just above the leaves",
+   "young plant (first and second spring): a loose tuft 6 to 10 in wide with 0 to 5 flowers"
+  ],
+  "organSizes": {
+   "openFlowerWidthIn": {
+    "range": [
+     1.5,
+     2.0
+    ],
+    "outer": [
+     1.0,
+     2.25
+    ],
+    "tag": "READ",
+    "sources": [
+     "ncsu",
+     "uwex",
+     "mtcuba",
+     "lbj",
+     "mdc"
+    ]
+   },
+   "petalCount": 4,
+   "basalLeafBladeLengthIn": {
+    "range": [
+     4,
+     6
+    ],
+    "note": "up to 6 in; widths conflict 2.5 in vs 4 in",
+    "sources": [
+     "uwex",
+     "ncsu",
+     "mtcuba"
+    ]
+   },
+   "podLengthIn": {
+    "range": [
+     0.75,
+     1.25
+    ],
+    "sources": [
+     "uwex",
+     "ncsu",
+     "lbj"
+    ]
+   }
+  },
+  "habit": {
+   "matureWidthToHeight": {
+    "photoRange": [
+     1.0,
+     1.7
+    ],
+    "sourceImplied": [
+     0.6,
+     1.0
+    ],
+    "suggest": 1.0,
+    "tag": "tolerance"
+   },
+   "note": "photos taken from above overstate width against height"
+  }
+ }
+}

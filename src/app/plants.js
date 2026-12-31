@@ -53,6 +53,9 @@ import {
   NOVAE_ANGLIAE_SOURCES,
   PINNATA_PROFILE,
   PINNATA_SOURCES,
+  DIPHYLLUM_PROFILE,
+  DIPHYLLUM_SOURCES,
+  Stylophorum,
   Pennisetum,
   Pycnanthemum,
   Ratibida,
@@ -713,6 +716,74 @@ export const PLANTS = Object.freeze({
     create(state) {
       return new Eutrochium({
         seed: state.seed ?? 1818,
+        leafWind: state.leafWind,
+        maxYears: 20,
+        ageYears: state.age,
+        dayOfYear: state.day,
+        seasonProfile: state.phenologyProfile,
+      });
+    },
+  }),
+
+  'stylophorum-diphyllum': Object.freeze({
+    id: 'stylophorum-diphyllum',
+    label: 'Celandine poppy',
+    labelPl: 'Celandine poppy',
+    cultivar: 'Species',
+    species: DIPHYLLUM_PROFILE.species,
+    kicker: 'Garden digital twin · Sproutline 07',
+    profile: DIPHYLLUM_PROFILE,
+    sources: DIPHYLLUM_SOURCES,
+    defaults: Object.freeze({ age: 5, day: 110 }),
+    maxYears: 20,
+    size: Object.freeze({
+      heightM: DIPHYLLUM_PROFILE.architecture.matureHeightM,
+      radiusM: DIPHYLLUM_PROFILE.architecture.matureRadiusM,
+    }),
+    bedRadiusM: 0.3,
+    profileControl: Object.freeze({
+      key: 'seasonProfile',
+      label: 'Season timing',
+      options: Object.freeze([
+        ['typical', 'Typical'],
+        ['early', 'Early'],
+        ['late', 'Late'],
+      ]),
+    }),
+    seasons: Object.freeze([
+      { label: 'Winter leaves', day: 20 },
+      { label: 'Buds rising', day: 80 },
+      { label: 'Peak bloom', day: 110 },
+      { label: 'Pods', day: 140 },
+      { label: 'Summer leaves', day: 190 },
+      { label: 'Yellowing', day: 265 },
+      { label: 'Late autumn', day: 320 },
+    ]),
+    stats: Object.freeze([
+      { key: 'visibleStems', label: 'Flower stems' },
+      { key: 'visibleLeaves', label: 'Leaves' },
+      { key: 'visibleFlowers', label: 'Open flowers' },
+      { key: 'visibleBuds', label: 'Buds' },
+      { key: 'visibleFadedHeads', label: 'Fading flowers' },
+      { key: 'visibleCapsules', label: 'Seed pods' },
+      { key: 'visibleLitterLeaves', label: 'Litter leaves' },
+    ]),
+    yieldLine: Object.freeze({
+      label: 'Modelled height × spread',
+      key: 'dimensions',
+      unit: 'm',
+      format: (value) =>
+        value
+          ? `${value.heightM.toFixed(2)} × ${value.spreadM.toFixed(2)} m`
+          : '—',
+      note: 'Each flower, bud or pod is one instance.',
+    }),
+    actions: Object.freeze([]),
+    modelNote:
+      '<strong>One crown of deeply lobed leaves.</strong> Blue-green leaves, silvery beneath, form a low mound. In April upright hairy stems carry a pair of leaves and a few four-petal yellow flowers at the top of the mound, with fuzzy buds and hanging bristly pods. The stems lean away in July, the leaves yellow in autumn and lie as litter, and a few small leaves stay green through winter.',
+    create(state) {
+      return new Stylophorum({
+        seed: state.seed ?? 1836,
         leafWind: state.leafWind,
         maxYears: 20,
         ageYears: state.age,
