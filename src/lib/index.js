@@ -172,6 +172,23 @@ export {
   evaluatePinnataModel,
 } from './plants/ratibida/model.js';
 
+export { Coreopsis } from './plants/coreopsis/coreopsis.js';
+export {
+  LANCEOLATA_PROFILE,
+  LANCEOLATA_RENDER_ASSUMPTIONS,
+  LANCEOLATA_SOURCES,
+} from './plants/coreopsis/lanceolata.js';
+export {
+  getCoreopsisPhenology,
+  getCoreopsisCareHints,
+  getCoreopsisCalendar,
+  COREOPSIS_SEASON_PROFILES,
+} from './plants/coreopsis/phenology.js';
+export {
+  createCoreopsisModel,
+  evaluateCoreopsisModel,
+} from './plants/coreopsis/model.js';
+
 export { Symphyotrichum } from './plants/symphyotrichum/symphyotrichum.js';
 export {
   NOVAE_ANGLIAE_PROFILE,

@@ -181,6 +181,15 @@ const PEAKS = Object.freeze({
   // mid-summer with the stems fully leafy and the heads open. A light plant,
   // about a tenth of the allowance, with the third coarse draw argued for in
   // the sibling file.
+  // Swept over ages 3, 4, 5 and 8 every fifth day: worst in early August, with
+  // every head of the season grown (most of them brown cups) and all leaves
+  // up. 60 seeds at that day gave at most 24,264 / 7,203 / 4,468.
+  coreopsis: {
+    age: 3,
+    day: 215,
+    triangles: [22426, 6584, 4116],
+    draws: [3, 3, 3],
+  },
   ratibida: {
     age: 5,
     day: 205,
