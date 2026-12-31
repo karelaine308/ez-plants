@@ -123,7 +123,8 @@ export async function createScene(renderer, descriptor, initialState) {
   scene.name = `${descriptor.cultivar} digital twin review scene`;
   scene.background = new THREE.Color(0xcbd8ca);
   const { heightM } = descriptor.size;
-  scene.fog = new THREE.Fog(0xcbd8ca, heightM * 5, heightM * 11);
+  // Fog is set by height; a wide, very low mat would sit inside it, so a plant may give its own range.
+  scene.fog = new THREE.Fog(0xcbd8ca, ...(descriptor.fogRange ?? [heightM * 5, heightM * 11]));
 
   addGardenGround(scene, descriptor);
   addNeutralLighting(scene, descriptor);
