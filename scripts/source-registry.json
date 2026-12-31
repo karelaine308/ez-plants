@@ -9,7 +9,7 @@
       "access": "sometimes-blocked",
       "cause": "site-block",
       "seen": "2026-12-26",
-      "observed": "observation grid pages returned a 403 bot challenge; not bypassed; 29 Nov 2026 wild bergamot observation pages: Cloudflare 403 in the browser pane; image hosts loaded fine; 5 Dec 2026 cardinal flower observation page 241130242: Cloudflare 403 in the browser pane, not bypassed; 9 Dec 2026 golden ragwort: observation pages 403 again; the API (histogram, counts) and image hosts worked; 26 Dec 2026 field pussytoes: observation 352132996 returned a Cloudflare check (403) to the builder, not bypassed; API and image hosts worked",
+      "observed": "observation grid pages returned a 403 bot challenge; not bypassed; 29 Nov 2026 wild bergamot observation pages: Cloudflare 403 in the browser pane; image hosts loaded fine; 5 Dec 2026 cardinal flower observation page 241130242: Cloudflare 403 in the browser pane, not bypassed; 9 Dec 2026 golden ragwort: observation pages 403 again; the API (histogram, counts) and image hosts worked; 26 Dec 2026 field pussytoes: observation 352132996 returned a Cloudflare check (403) to the builder, not bypassed; API and image hosts worked; 26 Dec 2026 American alumroot: observation pages 403 in the pane, not bypassed; API and image links worked",
       "worksInstead": null,
       "humanNeeds": "photographs and observation lists for a plant, place and month"
     },
@@ -305,8 +305,8 @@
       "reputable": true,
       "access": "always-blocked",
       "cause": "tool-limit",
-      "seen": "2026-11-27",
-      "observed": "script-rendered flip-book; the fetch tool sees only a topic list. Karen supplied the PDF instead",
+      "seen": "2026-12-26",
+      "observed": "script-rendered flip-book; the fetch tool sees only a topic list. Karen supplied the PDF instead; 26 Dec 2026 American alumroot: Mt. Cuba full Heuchera report not tried",
       "worksInstead": null,
       "humanNeeds": "download the PDF and drop it in the plant's review folder"
     },
@@ -416,7 +416,7 @@
       "access": "sometimes-blocked",
       "cause": "tool-limit",
       "seen": "2026-12-26",
-      "observed": "403 to the fetch tool on a guessed taxon address (the guess was the agent error); 9 Dec 2026 smooth blue aster taxon page flora_id=1 taxon_id=250066665: Cloudflare \"Just a moment\" bot challenge, not bypassed (site refused); 25 Dec 2026 field pussytoes: 403 bot challenge, not bypassed",
+      "observed": "403 to the fetch tool on a guessed taxon address (the guess was the agent error); 9 Dec 2026 smooth blue aster taxon page flora_id=1 taxon_id=250066665: Cloudflare \"Just a moment\" bot challenge, not bypassed (site refused); 25 Dec 2026 field pussytoes: 403 bot challenge, not bypassed; 26 Dec 2026 American alumroot taxon 250065951: 403 bot check in the pane and fetch tool, not bypassed",
       "worksInstead": null,
       "humanNeeds": "flora treatments"
     },

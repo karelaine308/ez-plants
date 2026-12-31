@@ -1,0 +1,420 @@
+{
+  "plant": "heuchera",
+  "class": "Heuchera",
+  "entry": "src/lib/plants/heuchera/heuchera.js",
+  "peakAge": 5,
+  "peakDay": 150,
+  "sources": [
+    {
+      "id": "mobot",
+      "name": "Missouri Botanical Garden Plant Finder",
+      "url": "https://plantfinder.mobot.org/PlantFinderDetails.aspx?kempercode=k460",
+      "reputable": true,
+      "shows": "READ: height 1-2 ft, spread 1-1.5 ft, leaf clump 12-15 in, stalks 18-24 in (rarely 3 ft), blade 3-5 in, June-Aug",
+      "license": "unknown",
+      "published": "undated",
+      "checked": "2026-12-26",
+      "status": "ok"
+    },
+    {
+      "id": "ncsu",
+      "name": "NC State Extension Plant Toolbox",
+      "url": "https://plants.ces.ncsu.edu/plants/heuchera-americana/",
+      "reputable": true,
+      "shows": "READ: height 1-3 ft, width 1-1.5 ft, stalk 1-2 ft, pH <6.0, zones 4-9",
+      "license": "unknown",
+      "published": "undated",
+      "checked": "2026-12-26",
+      "status": "ok"
+    },
+    {
+      "id": "lbj",
+      "name": "Lady Bird Johnson Wildflower Center",
+      "url": "https://www.wildflower.org/plants/result.php?id_plant=heam6",
+      "reputable": true,
+      "shows": "READ: 18-36 in, part shade to shade, somewhat evergreen, pH <6.8, fall colours",
+      "license": "unknown",
+      "published": "undated",
+      "checked": "2026-12-26",
+      "status": "ok"
+    },
+    {
+      "id": "illwf",
+      "name": "Illinois Wildflowers (var. hirsuticaulis)",
+      "url": "https://www.illinoiswildflowers.info/woodland/plants/wd_alumroot.htm",
+      "reputable": true,
+      "shows": "READ: stalks 2-3.5 ft, panicle 3-8 in, flower 4-4.5 mm, blade 2.5-4 in, bloom about 3 weeks",
+      "license": "unknown",
+      "published": "undated",
+      "checked": "2026-12-26",
+      "status": "ok"
+    },
+    {
+      "id": "mtcuba",
+      "name": "Mt. Cuba Center Heuchera trial",
+      "url": "https://mtcubacenter.org/trials/heuchera/heuchera-americana/",
+      "reputable": true,
+      "shows": "READ: 10 x 30 x 48 in, late May to late June, floppy stalks, slow to fill in; photos",
+      "license": "unknown",
+      "published": "2012-2014 trial",
+      "checked": "2026-12-26",
+      "status": "ok"
+    },
+    {
+      "id": "cbg",
+      "name": "Chicago Botanic Garden (archived page)",
+      "url": "https://www.chicagobotanic.org/plant-information/plant-finder/heuchera-americana-american-alumroot",
+      "reputable": true,
+      "shows": "READ via fetch summary: mound 15 in, 24 in in flower, 18 in wide, May-June",
+      "license": "unknown",
+      "published": "undated",
+      "checked": "2026-12-26",
+      "status": "ok"
+    },
+    {
+      "id": "newmoon",
+      "name": "New Moon Nursery",
+      "url": "https://www.newmoonnursery.com/plant/Heuchera-americana",
+      "reputable": false,
+      "shows": "mound 6-12 in, stalks 2-3 ft, spread 18 in+, spacing 12-18 in, May-June",
+      "license": "unknown",
+      "published": "undated",
+      "checked": "2026-12-26",
+      "status": "ok"
+    },
+    {
+      "id": "pm",
+      "name": "Prairie Moon Nursery",
+      "url": "https://www.prairiemoon.com/heuchera-americana.american-alumroot",
+      "reputable": false,
+      "shows": "2 ft, spacing 12-18 in, June-Aug",
+      "license": "unknown",
+      "published": "undated",
+      "checked": "2026-12-26",
+      "status": "ok"
+    },
+    {
+      "id": "rhs",
+      "name": "RHS plant page",
+      "url": "https://www.rhs.org.uk/plants/8701/heuchera-americana/details",
+      "reputable": true,
+      "shows": "height and spread 0.1-0.5 m, 2-5 years to maturity, evergreen",
+      "license": "unknown",
+      "published": "undated",
+      "checked": "2026-12-26",
+      "status": "ok"
+    },
+    {
+      "id": "npn",
+      "name": "Native Plant Network protocol",
+      "url": "https://npn.rngr.net/renderNPNProtocolDetails?selectedProtocolIds=saxifragaceae-heuchera-1045",
+      "reputable": true,
+      "shows": "plug 3-4 in tall",
+      "license": "unknown",
+      "published": "undated",
+      "checked": "2026-12-26",
+      "status": "ok"
+    },
+    {
+      "id": "gobot",
+      "name": "Go Botany",
+      "url": "https://gobotany.nativeplanttrust.org/species/heuchera/americana",
+      "reputable": true,
+      "shows": "blade 35-110 mm",
+      "license": "unknown",
+      "published": "undated",
+      "checked": "2026-12-26",
+      "status": "ok"
+    },
+    {
+      "id": "inat",
+      "name": "iNaturalist observations API, Ohio",
+      "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=127487&place_id=31&term_id=12&term_value_id=13&date_field=observed&interval=week_of_year",
+      "reputable": true,
+      "shows": "flowering week counts",
+      "license": "unknown",
+      "published": "observation data",
+      "checked": "2026-12-26",
+      "status": "ok",
+      "observed": "2007-2026"
+    },
+    {
+      "id": "p-190675",
+      "name": "MBG photo, mass in flower",
+      "url": "https://plantfinder.mobot.org/FullImageDisplay.aspx?documentid=190675",
+      "reputable": true,
+      "shows": "proportions",
+      "license": "unknown",
+      "published": "undated",
+      "checked": "2026-12-26",
+      "status": "ok"
+    },
+    {
+      "id": "p-154667",
+      "name": "MBG photo, clumps in bud",
+      "url": "https://plantfinder.mobot.org/FullImageDisplay.aspx?documentid=154667",
+      "reputable": true,
+      "shows": "stalk count, habit",
+      "license": "unknown",
+      "published": "undated",
+      "checked": "2026-12-26",
+      "status": "ok"
+    },
+    {
+      "id": "p-obs284143514",
+      "name": "iNaturalist clump with stalks",
+      "url": "https://www.inaturalist.org/observations/284143514",
+      "reputable": false,
+      "shows": "about 25 stalks (image viewed, ID not confirmed)",
+      "license": "unknown",
+      "published": "2025-05-25",
+      "checked": "2026-12-26",
+      "status": "ok"
+    },
+    {
+      "id": "owner",
+      "name": "Owner decisions at plan review",
+      "url": "",
+      "reputable": false,
+      "shows": "about 2 ft in flower; stalks by age 0, 3-6, 8-15, 15-20, about 20; no year-one bloom; upright stalks; winter leaves and standing stalks",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "status": "ok"
+    }
+  ],
+  "bloomData": {
+    "place": {
+      "name": "Ohio",
+      "inaturalistPlaceId": 31
+    },
+    "weeklyFloweringObservations": {
+      "17": 1,
+      "18": 2,
+      "19": 3,
+      "21": 7,
+      "22": 5,
+      "23": 8,
+      "24": 2,
+      "25": 3,
+      "26": 1,
+      "29": 1,
+      "36": 1,
+      "43": 1
+    },
+    "recentFiveYears_2021_2025": {
+      "18": 1,
+      "19": 3,
+      "21": 2,
+      "23": 1,
+      "26": 1
+    },
+    "retrieval": "Retrieved 2026-12-26, taxon 127487, term 12 value 13, sum 35 matches API total 35. Weeks 29, 36, 43 are single stray records."
+  },
+  "checks": [
+    {
+      "id": "height-mean",
+      "label": "Mature flowering height 1.5 to 2.5 ft",
+      "type": "heightMean",
+      "tier": "gate",
+      "origin": "sourced",
+      "sources": [
+        "lbj",
+        "ncsu",
+        "mobot",
+        "illwf"
+      ],
+      "params": {
+        "range": [
+          1.5,
+          2.5
+        ]
+      }
+    },
+    {
+      "id": "height-max",
+      "label": "No plant over 3.5 ft",
+      "type": "heightMax",
+      "tier": "gate",
+      "origin": "sourced",
+      "sources": [
+        "illwf",
+        "mtcuba"
+      ],
+      "params": {
+        "max": 3.5
+      }
+    },
+    {
+      "id": "spread",
+      "label": "Mature clump 1 to 1.75 ft wide (1-1.5 sourced, upper margin is a tolerance for leaning stalks)",
+      "type": "spreadRange",
+      "tier": "gate",
+      "origin": "sourced+tolerance",
+      "sources": [
+        "mobot",
+        "ncsu",
+        "cbg"
+      ],
+      "params": {
+        "range": [
+          1.0,
+          1.75
+        ]
+      }
+    },
+    {
+      "id": "stalks-mature",
+      "label": "Flower stalks on a mature clump 12 to 30 (counted from photo, rough; tolerance)",
+      "type": "ramp",
+      "tier": "advisory",
+      "origin": "tolerance",
+      "sources": [
+        "p-154667",
+        "p-obs284143514",
+        "mtcuba"
+      ],
+      "params": {
+        "stat": "stems",
+        "ages": [
+          4,
+          6
+        ],
+        "range": [
+          12,
+          30
+        ]
+      }
+    },
+    {
+      "id": "no-bloom-age0",
+      "label": "No stalks or flowers at age 0 (owner decision, approved 27 Dec 2026)",
+      "type": "absent",
+      "tier": "advisory",
+      "origin": "owner",
+      "sources": [
+        "owner",
+        "rhs"
+      ],
+      "params": {
+        "age": 0,
+        "stats": [
+          "stems",
+          "flowers"
+        ]
+      }
+    },
+    {
+      "id": "bloom-median",
+      "label": "Median bloom week near Ohio observations (+/- 2 weeks tolerance)",
+      "type": "bloomPercentile",
+      "tier": "gate",
+      "origin": "sourced+tolerance",
+      "sources": [
+        "inat"
+      ],
+      "params": {
+        "q": 0.5,
+        "tolerance": 2,
+        "weeks": [
+          15,
+          30
+        ]
+      }
+    },
+    {
+      "id": "bloom-end",
+      "label": "Open bloom ends late June to early July (tolerance)",
+      "type": "bloomEnd",
+      "tier": "gate",
+      "origin": "sourced+tolerance",
+      "sources": [
+        "inat",
+        "mtcuba",
+        "illwf"
+      ],
+      "params": {
+        "fraction": 0.1,
+        "range": [
+          24,
+          28
+        ]
+      }
+    },
+    {
+      "id": "head-height",
+      "label": "Flower heads sit high, mean 0.6 to 0.88 of height (tolerance)",
+      "type": "headFraction",
+      "tier": "advisory",
+      "origin": "tolerance",
+      "sources": [
+        "p-190675",
+        "illwf"
+      ],
+      "params": {
+        "range": [
+          0.6,
+          0.88
+        ]
+      }
+    },
+    {
+      "id": "leaves-basal",
+      "label": "Leaves basal: at least 0.9 below half height",
+      "type": "leavesLow",
+      "tier": "advisory",
+      "origin": "sourced+tolerance",
+      "sources": [
+        "ncsu",
+        "illwf"
+      ],
+      "params": {
+        "range": [
+          0.9,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "leaf-free-top",
+      "label": "Upper part of plant free of leaves (tolerance)",
+      "type": "leafFreeTop",
+      "tier": "advisory",
+      "origin": "tolerance",
+      "sources": [
+        "p-190675",
+        "mtcuba"
+      ],
+      "params": {
+        "min": 0.4
+      }
+    },
+    {
+      "id": "winter-leaves",
+      "label": "Low rosette kept in winter",
+      "type": "winterLeaves",
+      "tier": "advisory",
+      "origin": "sourced+tolerance",
+      "sources": [
+        "mobot",
+        "ncsu",
+        "lbj"
+      ],
+      "params": {
+        "day": 20,
+        "minCount": 10,
+        "maxHeightM": 0.15,
+        "minShare": 0.9
+      }
+    }
+  ],
+  "note": "Ranges written before any build was measured. Height checks are flowering height; leaf mound 8 to 12 in has no check type and must be judged by eye. No winterStanding check: whether old stalks stand is not verified. Stalk counts are rough and advisory. stats left for the orchestrator (spread check needs a spread stat). Owner approved the plan choices 27 Dec 2026, before any build. Peak: at least 9 in 10 stalks flowering, about two thirds of each stalk's flowers open.",
+  "visual": "By eye: leaf mound 8-12 in; lobed scalloped blades 3-4 in with silver marbling; tiny greenish bells (4-4.5 mm) with orange anthers in narrow airy panicles 3-8 in long; winter leaf colours. Owner approved the look on 27 Dec 2026 (demo and planner): rounded lobed leaves unevenly spaced, pale greenish-yellow flowers, winter mostly olive and green with a little bronze and muted pink, age 0 plug about 3 x 5 in. Known: flowers faint from the side in the planner; silver not visible there; colours judged against wild-plant photos, not the owner's own coral bells.",
+  "stats": {
+    "heads": "visibleHeads",
+    "flowers": "visibleFlowers",
+    "stems": "visibleStems",
+    "seedHeads": "visibleSeedHeads",
+    "height": "dimensions.heightM",
+    "spread": "dimensions.spreadM"
+  }
+}

@@ -49,6 +49,9 @@ import {
   Miscanthus,
   Monarda,
   Packera,
+  Heuchera,
+  AMERICANA_PROFILE,
+  AMERICANA_SOURCES,
   MACULATUM_PROFILE,
   MACULATUM_SOURCES,
   MAGNUS_PROFILE,
@@ -1573,6 +1576,75 @@ export const PLANTS = Object.freeze({
       });
     },
   }),
+  'heuchera-americana': Object.freeze({
+    id: 'heuchera-americana',
+    label: 'American alumroot',
+    labelPl: 'American alumroot',
+    cultivar: 'Species',
+    species: AMERICANA_PROFILE.species,
+    kicker: 'Garden digital twin · Sproutline',
+    profile: AMERICANA_PROFILE,
+    sources: AMERICANA_SOURCES,
+    defaults: Object.freeze({ age: 5, day: 152 }),
+    maxYears: 20,
+    size: Object.freeze({
+      heightM: AMERICANA_PROFILE.architecture.matureHeightM,
+      radiusM: AMERICANA_PROFILE.architecture.matureRadiusM,
+    }),
+    bedRadiusM: 0.25,
+    focusViews: Object.freeze([
+      ['leaf', 'Leaf'],
+      ['stalk', 'Flower stalk'],
+      ['flower', 'Flower'],
+    ]),
+    profileControl: Object.freeze({
+      key: 'seasonProfile',
+      label: 'Season timing',
+      options: Object.freeze([
+        ['typical', 'Typical'],
+        ['early', 'Early'],
+        ['late', 'Late'],
+      ]),
+    }),
+    seasons: Object.freeze([
+      { label: 'Winter rosette', day: 20 },
+      { label: 'New leaves', day: 110 },
+      { label: 'Stalks rising', day: 128 },
+      { label: 'Peak bloom', day: 152 },
+      { label: 'Capsules', day: 182 },
+      { label: 'Summer mound', day: 215 },
+      { label: 'Autumn colour', day: 305 },
+    ]),
+    stats: Object.freeze([
+      { key: 'visibleStems', label: 'Stalks' },
+      { key: 'visibleLeaves', label: 'Leaves' },
+      { key: 'visibleFlowers', label: 'Open flowers' },
+      { key: 'visibleFlowerBuds', label: 'Buds' },
+      { key: 'visibleCapsules', label: 'Capsules' },
+      { key: 'visibleLitterLeaves', label: 'Litter leaves' },
+    ]),
+    yieldLine: Object.freeze({
+      label: 'Modelled height × spread',
+      key: 'dimensions',
+      unit: 'm',
+      format: (value) => (value ? `${value.heightM.toFixed(2)} × ${value.spreadM.toFixed(2)} m` : '—'),
+      note: 'Each blade is one card of a lobed, marbled outline; each bell is one small mesh at its real size.',
+    }),
+    actions: Object.freeze([]),
+    modelNote:
+      '<strong>A low dome of lobed, silver-marbled leaves.</strong> Thin upright stalks carry narrow airy sprays of tiny greenish bells with orange anthers in May and June, then capsules. Leaves turn purple, red and bronze in autumn and lie flattened through winter.',
+    create(state) {
+      return new Heuchera({
+        seed: state.seed ?? 1836,
+        leafWind: state.leafWind,
+        maxYears: 20,
+        ageYears: state.age,
+        dayOfYear: state.day,
+        seasonProfile: state.phenologyProfile,
+      });
+    },
+  }),
+
   'verbena-stricta': Object.freeze({
     id: 'verbena-stricta',
     label: 'Hoary vervain',

@@ -331,6 +331,14 @@ const PEAKS = Object.freeze({
   // new stalks are up with every bud and pedicel drawn, and old and new leaves
   // overlap. The most any swept seed gave was 23,644 / 7,037 / 3,590 (age 12,
   // day 65 to 75), after the dense-sheet and curved-pedicel change. Three draws at every band for the reason the sibling file gives.
+  // American alumroot: swept over ages 3, 5 and 8, every tenth day; worst at
+  // full bloom. Three draws for the reason the sibling file gives.
+  heuchera: {
+    age: 8,
+    day: 125,
+    triangles: [24704, 3040, 990],
+    draws: [3, 3, 3],
+  },
   packera: {
     age: 8,
     day: 70,

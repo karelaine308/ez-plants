@@ -237,6 +237,10 @@ const RECORDED = Object.freeze({
   lateriflorum: { triangles: [18680, 5502, 3609], draws: [3, 3, 3] },
   'symphyotrichum:laeve': { triangles: [23492, 9508, 4814], draws: [3, 3, 3] },
 
+  // American alumroot: herbaceous, so 3 / 3 / 3 (stalks, leaves, flowers). About
+  // The ten-triangle bells on 22 stalks are most of it. Age 5, day 230.
+  heuchera: { triangles: [23654, 2970, 940], draws: [3, 3, 3] },
+
   // Great blue lobelia: herbaceous, so the 3 / 3 / 3 draw target (stems, leaves, flowers) like echinacea.
   // Measured at age 5, day 230 on the ratchet's seed.
   'lobelia-siphilitica': { triangles: [2734, 828, 398], draws: [3, 3, 3] },
