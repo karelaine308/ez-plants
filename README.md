@@ -67,7 +67,7 @@ duplicate module is always bundler-side.
 
 # The plants
 
-Twenty-seven plants so far (nine cultivars and eighteen native species), each a digital twin rather than a generic plant: a
+Twenty-eight plants so far (nine cultivars and nineteen native species), each a digital twin rather than a generic plant: a
 persistent structure driven by an **age** and a **day of year**, with a phenology
 calendar built from cited real-world sources.
 
@@ -97,6 +97,7 @@ calendar built from cited real-world sources.
 | Field pussytoes (_Antennaria neglecta_) | Species | Low mat of spoon-shaped rosettes joined by runners, about 7 in tall in bloom and 1 ft wide at age 5 (female plant) | **Silver gray-green mat, thin woolly stalks with tight clusters of white brush-like heads** in April, loose seed puffs in May, stalks gone by mid-July, silvery winter mat |
 | Nodding onion (_Allium cernuum_) | Species | Small grassy clump from a tight cluster of bulbs, about 0.38 × 0.28 m at age 5, flat strap leaves under leafless hooked stalks | **Loose half globes of small lilac-pink bells hanging from crooked stalks**, mid June to early September; dry stalks and seed heads stand into March |
 | Black-eyed Susan (_Rudbeckia hirta_) | Species | Short-lived patch renewed by seedlings, about 0.6 × 0.45 m, hairy branching stems | **Yellow daisies with dark domed centres**, June into October; dark seed heads stand through winter |
+| Orange coneflower (_Rudbeckia fulgida_) | Species | Upright branched clump from short rhizomes, about 0.76 × 0.69 m at age 5, over a low rosette of simple medium-green leaves | **Golden flat-rayed daisies about 2 in across with a low brown-purple centre**, July to October; black seed heads stand through winter |
 | Creeping phlox (_Phlox subulata_) | Species | Evergreen needle-leaved mat about 0.5 m wide and 0.12 m tall, drooping at the rim | **Lavender five-lobed flowers that nearly hide the leaves in April**; olive-green mat with straw leaves through winter |
 | False sunflower (_Heliopsis helianthoides_) | Species | Short-lived upright leafy clump, about 1.2 × 0.9 m when mature, opposite toothed leaves to the top | **Upward-facing orange-gold daisy heads over a leafy mound**, late June into September with a few into October; stalks and dark seed knobs stand through winter |
 | American alumroot (_Heuchera americana_) | Species | Low evergreen-leaved mound, about 0.25 × 0.4 m, of rounded lobed leaves, with thin upright flower stalks to about 0.6 m | **Tiny pale greenish bells in narrow airy sprays**, May and June; the leaves colour in autumn and part of the rosette stays through winter |

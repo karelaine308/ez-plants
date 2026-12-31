@@ -187,6 +187,10 @@ const EXPECTED = Object.freeze({
   // Coarse bands widen the surviving leaves without lengthening them.
   'rudbeckia/leaves': ['axes'],
   'rudbeckia/stems': ['subset'],
+  'fulgida/heads': ['subset'],
+  // Coarse bands widen the surviving leaves without lengthening them.
+  'fulgida/leaves': ['axes'],
+  'fulgida/stems': ['subset'],
   'forsythia/buds': ['dropped'],
   'forsythia/capsules': ['dropped'],
   'forsythia/flowers': ['dropped'],
@@ -713,7 +717,7 @@ test('the compositional path has a majority of organ kinds to serve', () => {
     [],
     'a kind stopped composing; it cannot share one allocation across its bands',
   );
-  assert.equal(Object.keys(EXPECTED).length, 83);
+  assert.equal(Object.keys(EXPECTED).length, 86);
 });
 
 test('the reconstruction margin is reported, not merely asserted', () => {

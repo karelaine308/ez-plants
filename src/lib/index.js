@@ -533,3 +533,19 @@ export {
   createRudbeckiaModel,
   evaluateRudbeckiaModel,
 } from './plants/rudbeckia/model.js';
+
+export { Fulgida } from './plants/fulgida/fulgida.js';
+export {
+  FULGIDA_PROFILE,
+  FULGIDA_RENDER_ASSUMPTIONS,
+  FULGIDA_SOURCES,
+} from './plants/fulgida/orange.js';
+export {
+  FULGIDA_SEASON_PROFILES,
+  getFulgidaCareHints,
+  getFulgidaPhenology,
+} from './plants/fulgida/phenology.js';
+export {
+  createFulgidaModel,
+  evaluateFulgidaModel,
+} from './plants/fulgida/model.js';

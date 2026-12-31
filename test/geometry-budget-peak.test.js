@@ -161,6 +161,14 @@ const PEAKS = Object.freeze({
   },
 
   // Inside the target on their worst day, recorded so they cannot drift out.
+  // scripts/peak-sweep.mjs fulgida: standing seed heads, rosettes and litter
+  // in early January on a full clump.
+  fulgida: {
+    age: 5,
+    day: 5,
+    triangles: [16960, 5372, 2292],
+    draws: [3, 3, 3],
+  },
   echinacea: {
     age: 3,
     day: 205,

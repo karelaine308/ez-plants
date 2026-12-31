@@ -173,6 +173,11 @@ const RECORDED = Object.freeze({
   // path for every organ kind it has.
   echinacea: { triangles: [8172, 4340, 2206], draws: [3, 3, 3] },
 
+  // Orange coneflower: smooth stem tubes (cards past band 0), leaf cards and
+  // one head instance for every stage. Three parts at every band because a
+  // herbaceous plant has no wood.
+  fulgida: { triangles: [12646, 4026, 1746], draws: [3, 3, 3] },
+
   // Nodding onion: herbaceous, no wood, so its stalks are an instanced kind and
   // the umbels would float without them. A flower is one instance (stalk, bell
   // and stamens): 33 triangles at band 0, then about 8 and 3, every flower kept

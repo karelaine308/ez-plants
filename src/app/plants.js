@@ -65,6 +65,9 @@ import {
   Pennisetum,
   Pycnanthemum,
   Ratibida,
+  FULGIDA_PROFILE,
+  FULGIDA_SOURCES,
+  Fulgida,
   HIRTA_PROFILE,
   HIRTA_SOURCES,
   Rudbeckia,
@@ -862,6 +865,76 @@ export const PLANTS = Object.freeze({
     create(state) {
       return new Rudbeckia({
         seed: state.seed ?? 1931,
+        leafWind: state.leafWind,
+        maxYears: 20,
+        ageYears: state.age,
+        dayOfYear: state.day,
+        seasonProfile: state.phenologyProfile,
+      });
+    },
+  }),
+
+  'rudbeckia-fulgida': Object.freeze({
+    id: 'rudbeckia-fulgida',
+    label: 'Orange coneflower',
+    labelPl: 'Rudbekia błyskotliwa',
+    cultivar: 'Species',
+    species: FULGIDA_PROFILE.species,
+    kicker: 'Garden digital twin · Sproutline',
+    profile: FULGIDA_PROFILE,
+    sources: FULGIDA_SOURCES,
+    defaults: Object.freeze({ age: 5, day: 222 }),
+    maxYears: 20,
+    size: Object.freeze({
+      heightM: FULGIDA_PROFILE.architecture.matureHeightM,
+      radiusM: FULGIDA_PROFILE.architecture.matureRadiusM,
+    }),
+    bedRadiusM: 0.5,
+    focusViews: Object.freeze([
+      ['head', 'Head'],
+      ['head-top', 'Head top'],
+      ['head-side', 'Head side'],
+    ]),
+    profileControl: Object.freeze({
+      key: 'seasonProfile',
+      label: 'Season timing',
+      options: Object.freeze([
+        ['typical', 'Typical'],
+        ['early', 'Early'],
+        ['late', 'Late'],
+      ]),
+    }),
+    seasons: Object.freeze([
+      { label: 'Winter stems', day: 20 },
+      { label: 'Rising stems', day: 135 },
+      { label: 'Buds', day: 180 },
+      { label: 'Peak bloom', day: 222 },
+      { label: 'Seed heads', day: 275 },
+      { label: 'Winter', day: 340 },
+    ]),
+    stats: Object.freeze([
+      { key: 'visibleStems', label: 'Stems' },
+      { key: 'visibleLeaves', label: 'Leaves' },
+      { key: 'visibleFlowers', label: 'Open heads' },
+      { key: 'visibleFlowerBuds', label: 'Buds' },
+      { key: 'visibleSeedHeads', label: 'Seed heads' },
+    ]),
+    yieldLine: Object.freeze({
+      label: 'Modelled height × spread',
+      key: 'dimensions',
+      unit: 'm',
+      format: (value) =>
+        value
+          ? `${value.heightM.toFixed(2)} × ${value.spreadM.toFixed(2)} m`
+          : '—',
+      note: 'A clump widening by short rhizomes.',
+    }),
+    actions: Object.freeze([]),
+    modelNote:
+      '<strong>A slowly spreading clump.</strong> Branched stems carry many small yellow-orange daisies with low dark domes, mostly in August. Dark seed heads stand through winter.',
+    create(state) {
+      return new Fulgida({
+        seed: state.seed ?? 81,
         leafWind: state.leafWind,
         maxYears: 20,
         ageYears: state.age,

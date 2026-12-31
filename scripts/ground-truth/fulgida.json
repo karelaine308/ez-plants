@@ -1,0 +1,403 @@
+{
+  "plant": "rudbeckia-fulgida",
+  "class": "Fulgida",
+  "entry": "src/lib/plants/fulgida/fulgida.js",
+  "peakAge": 5,
+  "peakDay": 222,
+  "stats": {
+    "heads": "visibleHeads",
+    "flowers": "visibleFlowers",
+    "stems": "visibleStems",
+    "seedHeads": "visibleSeedHeads",
+    "height": "dimensions.heightM",
+    "spread": "dimensions.spreadM",
+    "litterLeaves": "visibleLitterLeaves"
+  },
+  "sources": [
+    {
+      "id": "mobot",
+      "name": "Missouri Botanical Garden Plant Finder",
+      "url": "https://plantfinder.mobot.org/PlantFinderDetails.aspx?kempercode=g630",
+      "reputable": true,
+      "shows": "size, bloom, head width, spread habit",
+      "license": "link only, not copied",
+      "published": "undated",
+      "checked": "2026-12-27",
+      "status": "read"
+    },
+    {
+      "id": "ncsu",
+      "name": "NC State Extension Plant Toolbox",
+      "url": "https://plants.ces.ncsu.edu/plants/rudbeckia-fulgida/",
+      "reputable": true,
+      "shows": "size, leaves, rhizomes, winter rosette, seed heads",
+      "license": "link only, not copied",
+      "published": "undated",
+      "checked": "2026-12-27",
+      "status": "read"
+    },
+    {
+      "id": "lbj",
+      "name": "Lady Bird Johnson Wildflower Center",
+      "url": "https://www.wildflower.org/plants/result.php?id_plant=RUFU2",
+      "reputable": true,
+      "shows": "height to 4 ft, head 2-3 in, bloom July-October",
+      "license": "link only, not copied",
+      "published": "undated",
+      "checked": "2026-12-27",
+      "status": "read"
+    },
+    {
+      "id": "sdsu",
+      "name": "South Dakota State Extension",
+      "url": "https://extension.sdstate.edu/rudbeckia-brighten-garden-summer-through-fall",
+      "reputable": true,
+      "shows": "clump in 2-3 years, compared with R. hirta",
+      "license": "link only, not copied",
+      "published": "undated",
+      "checked": "2026-12-27",
+      "status": "read"
+    },
+    {
+      "id": "hgic",
+      "name": "Clemson HGIC",
+      "url": "https://hgic.clemson.edu/factsheet/rudbeckia/",
+      "reputable": true,
+      "shows": "2-3 ft by 2 ft, division",
+      "license": "link only, not copied",
+      "published": "2017-03-01",
+      "checked": "2026-12-27",
+      "status": "read"
+    },
+    {
+      "id": "eloise",
+      "name": "Friends of the Eloise Butler Wildflower Garden",
+      "url": "https://friendsofeloisebutler.org/pages/plants/orangeconeflower.html",
+      "reputable": true,
+      "shows": "stems and heads persist into winter",
+      "license": "link only, not copied",
+      "published": "undated",
+      "checked": "2026-12-27",
+      "status": "read"
+    },
+    {
+      "id": "fna",
+      "name": "FNA key and description (Urbatsch and Cox 2006), reprinted",
+      "url": "https://compositae.myspecies.info/taxonomy/term/1022/descriptions",
+      "reputable": true,
+      "shows": "rays, disc, leaves, varieties",
+      "license": "link only, not copied",
+      "published": "2006",
+      "checked": "2026-12-27",
+      "status": "read"
+    },
+    {
+      "id": "fqai",
+      "name": "Ohio EPA FQAI (mirror)",
+      "url": "https://irp-cdn.multiscreensite.com/ddb39900/files/uploaded/Ohio_FQAI.pdf",
+      "reputable": true,
+      "shows": "Ohio native species, C=6",
+      "license": "link only, not copied",
+      "published": "2004",
+      "checked": "2026-12-27",
+      "status": "read"
+    },
+    {
+      "id": "inat",
+      "name": "iNaturalist Flowers histogram, Ohio, taxon 142654",
+      "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=142654&place_id=31&term_id=12&term_value_id=13&date_field=observed&interval=week_of_year",
+      "reputable": true,
+      "shows": "bloom timing",
+      "license": "link only, not copied",
+      "published": "live",
+      "checked": "2026-12-27",
+      "status": "read",
+      "observed": "all years to 2026"
+    },
+    {
+      "id": "mobot_head",
+      "name": "MoBot image 5278, head side view",
+      "url": "https://plantfinder.mobot.org/FullImageDisplay.aspx?documentid=5278",
+      "reputable": true,
+      "shows": "domed dark center, rays",
+      "license": "link only, not copied",
+      "published": "undated",
+      "checked": "2026-12-27",
+      "status": "read"
+    },
+    {
+      "id": "photo_toronto",
+      "name": "iNaturalist 404813319, clump, Toronto 2026-09-03 (cultivated)",
+      "url": "https://www.inaturalist.org/observations/404813319",
+      "reputable": false,
+      "shows": "clump shape, about 75 heads",
+      "license": "link only, not copied",
+      "published": "2026-09-03",
+      "checked": "2026-12-27",
+      "status": "read"
+    },
+    {
+      "id": "photo_wind",
+      "name": "iNaturalist 408047080, clump, Wind Point WI 2025-07-23 (cultivated)",
+      "url": "https://www.inaturalist.org/observations/408047080",
+      "reputable": false,
+      "shows": "clump shape, about 25 heads and buds",
+      "license": "link only, not copied",
+      "published": "2025-07-23",
+      "checked": "2026-12-27",
+      "status": "read"
+    },
+    {
+      "id": "photo_nj",
+      "name": "iNaturalist 420242659, clump, Hillsborough NJ 2026-09-18 (cultivated)",
+      "url": "https://www.inaturalist.org/observations/420242659",
+      "reputable": false,
+      "shows": "clump shape, about 50 heads",
+      "license": "link only, not copied",
+      "published": "2026-09-18",
+      "checked": "2026-12-27",
+      "status": "read"
+    },
+    {
+      "id": "photo_march",
+      "name": "iNaturalist 342255087, winter base, Ohio 2026-03-10",
+      "url": "https://www.inaturalist.org/observations/342255087",
+      "reputable": false,
+      "shows": "overwintered basal leaves, litter",
+      "license": "link only, not copied",
+      "published": "2026-03-10",
+      "checked": "2026-12-27",
+      "status": "read"
+    },
+    {
+      "id": "owner",
+      "name": "Karen's chart rows",
+      "url": "",
+      "reputable": false,
+      "shows": "Yellow Bed 18-24 in Jul-Sep; Pollinator Garden 2-3 ft Jun-Oct",
+      "license": "link only, not copied",
+      "published": "undated",
+      "checked": "2026-12-27",
+      "status": "read"
+    }
+  ],
+  "bloomData": {
+    "place": {
+      "name": "Ohio",
+      "inaturalistPlaceId": 31
+    },
+    "weeklyFloweringObservations": {
+      "25": 2,
+      "26": 3,
+      "27": 7,
+      "28": 24,
+      "29": 21,
+      "30": 29,
+      "31": 45,
+      "32": 58,
+      "33": 28,
+      "34": 37,
+      "35": 42,
+      "36": 48,
+      "37": 27,
+      "38": 18,
+      "39": 20,
+      "40": 8,
+      "41": 8,
+      "42": 4,
+      "43": 2,
+      "45": 1
+    },
+    "weeklyFloweringObservations2021to2025": {
+      "25": 2,
+      "26": 3,
+      "27": 7,
+      "28": 22,
+      "29": 21,
+      "30": 20,
+      "31": 35,
+      "32": 42,
+      "33": 24,
+      "34": 29,
+      "35": 28,
+      "36": 31,
+      "37": 12,
+      "38": 11,
+      "39": 8,
+      "40": 7,
+      "41": 2,
+      "42": 3,
+      "43": 1,
+      "45": 1
+    },
+    "retrieval": "27 Dec 2026, iNaturalist histogram API, Flowers annotation. Weekly sums 432 (all) and 309 (2021-2025). The API total_results is the number of week bins, not observations."
+  },
+  "checks": [
+    {
+      "id": "height_mean",
+      "label": "Mature height 2 to 3 ft",
+      "type": "heightMean",
+      "tier": "gate",
+      "origin": "sourced",
+      "sources": [
+        "mobot",
+        "ncsu",
+        "hgic"
+      ],
+      "params": {
+        "range": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "id": "height_max",
+      "label": "No plant over 4 ft",
+      "type": "heightMax",
+      "tier": "advisory",
+      "origin": "sourced (only source for 4 ft)",
+      "sources": [
+        "lbj"
+      ],
+      "params": {
+        "max": 4
+      }
+    },
+    {
+      "id": "bloom_median",
+      "label": "Half of bloom by about week 33",
+      "type": "bloomPercentile",
+      "tier": "gate",
+      "origin": "sourced data, tolerance 2 weeks",
+      "sources": [
+        "inat"
+      ],
+      "params": {
+        "q": 0.5,
+        "tolerance": 2,
+        "weeks": [
+          24,
+          45
+        ]
+      }
+    },
+    {
+      "id": "bloom_end",
+      "label": "Last week at 10 percent of peak is 38 to 42 (mid Sep to mid Oct)",
+      "type": "bloomEnd",
+      "tier": "gate",
+      "origin": "sourced data, range is a tolerance",
+      "sources": [
+        "inat",
+        "mobot"
+      ],
+      "params": {
+        "fraction": 0.1,
+        "range": [
+          38,
+          42
+        ]
+      }
+    },
+    {
+      "id": "bloom_shape",
+      "label": "Weekly shape follows Ohio observations",
+      "type": "bloomCorrelation",
+      "tier": "advisory",
+      "origin": "tolerance",
+      "sources": [
+        "inat"
+      ],
+      "params": {
+        "weeks": [
+          24,
+          45
+        ],
+        "minR": 0.75
+      }
+    },
+    {
+      "id": "plug_no_heads",
+      "label": "No heads on a plug",
+      "type": "absent",
+      "tier": "advisory",
+      "origin": "owner decision, approved 27 Dec 2026",
+      "sources": [
+        "owner"
+      ],
+      "params": {
+        "age": 0,
+        "stats": [
+          "heads",
+          "flowers"
+        ]
+      }
+    },
+    {
+      "id": "heads_mature",
+      "label": "Heads open on a mature clump",
+      "type": "ramp",
+      "tier": "advisory",
+      "origin": "counted from photo (3 clumps, age unknown)",
+      "sources": [
+        "photo_wind",
+        "photo_nj",
+        "photo_toronto"
+      ],
+      "params": {
+        "stat": "heads",
+        "ages": [
+          5
+        ],
+        "range": [
+          25,
+          100
+        ]
+      }
+    },
+    {
+      "id": "winter_heads",
+      "label": "Seed heads stand in January",
+      "type": "winterStanding",
+      "tier": "advisory",
+      "origin": "sourced that they stand; minimum is a tolerance",
+      "sources": [
+        "eloise",
+        "ncsu"
+      ],
+      "params": {
+        "stat": "seedHeads",
+        "day": 20,
+        "min": 10
+      }
+    },
+    {
+      "id": "winter_leaves",
+      "label": "Low overwintered basal leaves and litter",
+      "type": "winterLeaves",
+      "tier": "advisory",
+      "origin": "sourced that the rosette persists; numbers are tolerances",
+      "sources": [
+        "ncsu",
+        "photo_march"
+      ],
+      "params": {
+        "day": 20,
+        "minCount": 5,
+        "maxHeightM": 0.2,
+        "minShare": 0.9
+      }
+    }
+  ],
+  "note": "Ranges written before any build was made. class and entry path are proposed; the orchestrator confirms them. Head width has no gate type: carry 2 to 3 in (0.05 to 0.076 m), typical 2 to 2.5 in, into a test; disc 0.4 to 0.7 in. No stem-count check: no source and stem bases are hidden in photographs. leavesLow, leafFreeTop, headFraction and leafElevation left out: no sourced numbers. peakDay 222 is a tolerance choice between the mode and median weeks. Owner approved the straight species, 2 ft 6 in average, 27 Dec 2026; her existing plants are unidentified.",
+  "visual": [
+    "Head 2 to 3 in; rays yellow-orange, 10 to 15, level when fresh, drooping with age",
+    "Domed brown-purple to near-black center, no spines in flower, spiky and black in seed",
+    "Upright stems flaring into a vase from a tight base; spreading patch",
+    "Simple stalked medium-green basal leaves, smaller up the stem",
+    "Black seed heads on standing stalks in winter; green, purple-tinged basal leaves",
+    "Distinct from black-eyed Susan in habit, hairiness, leaves and timing more than in head size",
+    "Owner 30 Dec 2026: approved the July build-up and the winter look. Low flat centre, flat golden rays. Early heads stay open up to about 6 weeks, longer than sources. Seed heads drawn about 0.65 in wide. First-season growth has no source."
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "note": "Where agents could and could not fetch sources, and why. Entries come from agent reports and are unverified until a person or a later run confirms them. access: ok, sometimes-blocked, always-blocked. cause: site-block (the site refused the agent), tool-limit (the fetch tool could not handle it), agent-error (the agent used a wrong address or id). A host marked always-blocked is dropped from the preferred list. Only site-block entries are places the owner has to visit; the rest are fixed by changing how the work is done.",
-  "updated": "2026-12-27",
+  "updated": "2026-12-30",
   "hosts": [
     {
       "host": "www.inaturalist.org",
@@ -85,8 +85,8 @@
       "reputable": true,
       "access": "sometimes-blocked",
       "cause": "unknown",
-      "seen": "2026-12-26",
-      "observed": "a native plant fact page came back empty; 9 Dec 2026 great blue lobelia: the native plants fact sheet PDF (Great_blue_lobelia.pdf) returned an empty fetch, and curl got an HTML page, not a PDF (refused or challenge); not retried by other means; 9 Dec 2026 smooth blue aster plant facts page https://www.canr.msu.edu/nativeplants/plant_facts/smooth_blue_aster empty to the fetch tool a third time (and its .../uploads/files/1Native_Plants_reupload/Smooth_blue_aster.pdf); the spread line came from the owner; hoary vervain (Dec 2026): plant_facts page empty via fetch, bot challenge via curl; not bypassed",
+      "seen": "2026-12-30",
+      "observed": "a native plant fact page came back empty; 9 Dec 2026 great blue lobelia: the native plants fact sheet PDF (Great_blue_lobelia.pdf) returned an empty fetch, and curl got an HTML page, not a PDF (refused or challenge); not retried by other means; 9 Dec 2026 smooth blue aster plant facts page https://www.canr.msu.edu/nativeplants/plant_facts/smooth_blue_aster empty to the fetch tool a third time (and its .../uploads/files/1Native_Plants_reupload/Smooth_blue_aster.pdf); the spread line came from the owner; hoary vervain (Dec 2026): plant_facts page empty via fetch, bot challenge via curl; not bypassed; orange coneflower (27 to 30 Dec 2026): juvenility PDF came back empty",
       "worksInstead": null,
       "humanNeeds": "height, spread, bloom, winter; height, spread, bloom, winter, first-flowering wording for smooth blue aster (seed 2nd-3rd year, plugs 1st-2nd)"
     },
@@ -107,8 +107,8 @@
       "reputable": true,
       "access": "sometimes-blocked",
       "cause": "site-block",
-      "seen": "2026-12-27",
-      "observed": "worked in the coneflower runs; 27 Dec 2026 black-eyed Susan: the gallery pages returned a Cloudflare check (403), not bypassed; plant pages worked",
+      "seen": "2026-12-30",
+      "observed": "worked in the coneflower runs; 27 Dec 2026 black-eyed Susan: the gallery pages returned a Cloudflare check (403), not bypassed; plant pages worked; orange coneflower (27 to 30 Dec 2026): the RUFU2 plant page returned 403 once",
       "worksInstead": null,
       "humanNeeds": "gallery photographs by plant"
     },
@@ -162,8 +162,8 @@
       "reputable": false,
       "access": "ok",
       "cause": null,
-      "seen": "2026-12-09",
-      "observed": "worked in the coneflower runs; 9 Dec 2026 great blue lobelia: guessed address gt_bl_lobelia.htm gave 404; the working address is /wetland/plants/gb_lobeliax.htm",
+      "seen": "2026-12-30",
+      "observed": "worked in the coneflower runs; 9 Dec 2026 great blue lobelia: guessed address gt_bl_lobelia.htm gave 404; the working address is /wetland/plants/gb_lobeliax.htm; orange coneflower (27 to 30 Dec 2026): guessed address, 404",
       "worksInstead": null,
       "humanNeeds": null
     },
@@ -173,8 +173,8 @@
       "reputable": false,
       "access": "ok",
       "cause": null,
-      "seen": "2026-12-09",
-      "observed": "worked in the coneflower runs; 9 Dec 2026 great blue lobelia: guessed address /flower/great-blue-lobelia gave 404; the working address is /flower/blue-lobelia",
+      "seen": "2026-12-30",
+      "observed": "worked in the coneflower runs; 9 Dec 2026 great blue lobelia: guessed address /flower/great-blue-lobelia gave 404; the working address is /flower/blue-lobelia; orange coneflower (27 to 30 Dec 2026): guessed address, 404",
       "worksInstead": null,
       "humanNeeds": null
     },
@@ -217,8 +217,8 @@
       "reputable": true,
       "access": "sometimes-blocked",
       "cause": "tool-limit",
-      "seen": "2026-11-27",
-      "observed": "connection reset by the server twice for the fetch tool; the owner could open it in her own browser",
+      "seen": "2026-12-30",
+      "observed": "connection reset by the server twice for the fetch tool; the owner could open it in her own browser; orange coneflower (27 to 30 Dec 2026): HO-99W.pdf was rejected",
       "worksInstead": null,
       "humanNeeds": "a screenshot of the plant page"
     },
@@ -294,8 +294,8 @@
       "reputable": true,
       "access": "always-blocked",
       "cause": "site-block",
-      "seen": "2026-11-27",
-      "observed": "Mt Cuba aster report address returned 404 (dead link)",
+      "seen": "2026-12-30",
+      "observed": "Mt Cuba aster report address returned 404 (dead link); orange coneflower (27 to 30 Dec 2026): a Mt. Cuba report address returned 404",
       "worksInstead": null,
       "humanNeeds": null
     },
@@ -826,6 +826,127 @@
       "observed": "27 Dec 2026 creeping phlox: bulletin PDF returned 403",
       "worksInstead": null,
       "humanNeeds": "Ohio bulletin PDF"
+    },
+    {
+      "host": "grownative.org",
+      "kind": "reference page",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "site-block",
+      "seen": "2026-12-30",
+      "observed": "orange coneflower (27 to 30 Dec 2026): 403 and a Cloudflare check, not bypassed",
+      "worksInstead": null,
+      "humanNeeds": null
+    },
+    {
+      "host": "jeh.kglmeridian.com",
+      "kind": "journal",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "site-block",
+      "seen": "2026-12-30",
+      "observed": "orange coneflower (27 to 30 Dec 2026): 403",
+      "worksInstead": null,
+      "humanNeeds": null
+    },
+    {
+      "host": "compositae.myspecies.info",
+      "kind": "reference page",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "tool-limit",
+      "seen": "2026-12-30",
+      "observed": "orange coneflower (27 to 30 Dec 2026): 403 to the fetch tool; loads in the browser pane",
+      "worksInstead": null,
+      "humanNeeds": null
+    },
+    {
+      "host": "www.nj.gov",
+      "kind": "reference page",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "unknown",
+      "seen": "2026-12-30",
+      "observed": "orange coneflower (27 to 30 Dec 2026): rare-plant PDF 404",
+      "worksInstead": null,
+      "humanNeeds": null
+    },
+    {
+      "host": "epa.ohio.gov",
+      "kind": "reference page",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "unknown",
+      "seen": "2026-12-30",
+      "observed": "orange coneflower (27 to 30 Dec 2026): FQAI PDF 404",
+      "worksInstead": null,
+      "humanNeeds": null
+    },
+    {
+      "host": "nwwildflowers.adamschneider.net",
+      "kind": "reference page",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "unknown",
+      "seen": "2026-12-30",
+      "observed": "orange coneflower (27 to 30 Dec 2026): address did not resolve",
+      "worksInstead": null,
+      "humanNeeds": null
+    },
+    {
+      "host": "www.researchgate.net",
+      "kind": "research host",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "site-block",
+      "seen": "2026-12-30",
+      "observed": "orange coneflower (27 to 30 Dec 2026): 403",
+      "worksInstead": null,
+      "humanNeeds": null
+    },
+    {
+      "host": "www.sciencedirect.com",
+      "kind": "journal",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "site-block",
+      "seen": "2026-12-30",
+      "observed": "orange coneflower (27 to 30 Dec 2026): abstract S0304423897001283 returned 403",
+      "worksInstead": null,
+      "humanNeeds": null
+    },
+    {
+      "host": "patents.justia.com",
+      "kind": "patent text",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "site-block",
+      "seen": "2026-12-30",
+      "observed": "orange coneflower (27 to 30 Dec 2026): 403; a research agent also downloaded patent PP11929 as a PDF against the no-download rule and deleted it unopened",
+      "worksInstead": null,
+      "humanNeeds": null
+    },
+    {
+      "host": "image-ppubs.uspto.gov",
+      "kind": "patent text",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "tool-limit",
+      "seen": "2026-12-30",
+      "observed": "orange coneflower (27 to 30 Dec 2026): the fetch tool got no data; loads in the browser pane",
+      "worksInstead": null,
+      "humanNeeds": null
+    },
+    {
+      "host": "mgnv.org",
+      "kind": "reference page",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "unknown",
+      "seen": "2026-12-30",
+      "observed": "orange coneflower (27 to 30 Dec 2026): Rudbeckia_fulgida.2026.v3.pdf 404",
+      "worksInstead": null,
+      "humanNeeds": null
     }
   ]
 }
