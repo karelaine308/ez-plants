@@ -828,13 +828,35 @@
       "humanNeeds": "Ohio bulletin PDF"
     },
     {
+      "host": "franklincountyflora.ohioplants.org",
+      "kind": "county flora",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "tool-limit",
+      "seen": "2026-12-27",
+      "observed": "27 Dec 2026 lanceleaf coreopsis: Asteraceae PDF over the fetch limit and blank in the browser pane",
+      "worksInstead": null,
+      "humanNeeds": null
+    },
+    {
+      "host": "www.fs.usda.gov",
+      "kind": "government agency",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "site-block",
+      "seen": "2026-12-27",
+      "observed": "27 Dec 2026: 403 to the fetch tool; the page opened in the browser pane",
+      "worksInstead": null,
+      "humanNeeds": null
+    },
+    {
       "host": "grownative.org",
-      "kind": "reference page",
+      "kind": "native plant society",
       "reputable": true,
       "access": "sometimes-blocked",
       "cause": "site-block",
       "seen": "2026-12-30",
-      "observed": "orange coneflower (27 to 30 Dec 2026): 403 and a Cloudflare check, not bypassed",
+      "observed": "27 Dec 2026: 403 to the fetch tool; not retried; orange coneflower (27 to 30 Dec 2026): 403 and a Cloudflare check, not bypassed",
       "worksInstead": null,
       "humanNeeds": null
     },

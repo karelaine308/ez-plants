@@ -4,6 +4,7 @@ import { createLeafMaterialSet, keepAuthoredNormalsOnBackFaces } from '../../lea
 import { PlantRenderer } from '../../plant-renderer.js';
 import { makeBasisQuaternion, vector } from '../../plant-transforms.js';
 import { sharedTexture } from '../../shared-resources.js';
+import { createDrape, drapeSnapshot } from './drape.js';
 import { CARD_CELLS, CARD_CELL_COUNT, createCardGeometry, createCardTexture, createShootGeometry } from './geometry.js';
 import { createPhloxModel, evaluatePhloxModel } from './model.js';
 import { SUBULATA_PROFILE } from './subulata.js';
@@ -98,6 +99,8 @@ function installCardShadowCells(material) {
  */
 export class Phlox extends PlantRenderer {
   #model;
+  #drape = null;
+  #groundKey = '';
 
   constructor(options = {}) {
     const species = options.species ?? 'subulata';
@@ -431,14 +434,30 @@ export class Phlox extends PlantRenderer {
     };
   }
 
+  /**
+   * The ground under and around the plant: `ground(x, z)` is its height in this plant's frame, in metres above
+   * the base. The mat follows it and hangs over sharp edges. Pass nothing for level ground.
+   */
+  setGround(ground) {
+    const { matWidthAnchorsM } = this._profile.architecture;
+    const reach = Math.max(...matWidthAnchorsM.map((anchor) => (Array.isArray(anchor) ? anchor[1] : anchor))) / 2 + 0.37;
+    const drape = createDrape(ground, reach);
+    const key = drape ? JSON.stringify(drape) : '';
+    if (key === this.#groundKey) return this;
+    this.#drape = drape;
+    this.#groundKey = key;
+    return this.setState({});
+  }
+
   _evaluate() {
-    return evaluatePhloxModel(this.#model, {
+    const snapshot = evaluatePhloxModel(this.#model, {
       ageYears: this.ageYears,
       dayOfYear: this.dayOfYear,
       events: this._events,
       seasonProfile: this.seasonProfile,
       offsetDays: this.offsetDays,
     });
+    return drapeSnapshot(snapshot, this.#drape);
   }
 
   /**

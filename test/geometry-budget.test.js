@@ -207,6 +207,12 @@ const RECORDED = Object.freeze({
   rudbeckia: { triangles: [20274, 7622, 2232], draws: [3, 3, 3] },
 
   // Three parts at every band for the reason Echinacea gives above: a
+  // herbaceous plant has no wood, so its stalks are an instanced kind, and
+  // dropping them past band 0 leaves the heads floating over a clump of
+  // leaves. Inside the triangle budget at every band.
+  coreopsis: { triangles: [14803, 4364, 2700], draws: [3, 3, 3] },
+
+  // Three parts at every band for the reason Echinacea gives above: a
   // herbaceous plant has no wood, so its stems are an instanced kind, and
   // dropping them past band 0 leaves the heads floating over a clump of
   // leaves. Up to about 1,080 heads on 33 to 38 stems: each is an 11-triangle dish at band 0 (star,

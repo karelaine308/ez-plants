@@ -62,6 +62,9 @@ import {
   NOVAE_ANGLIAE_SOURCES,
   PINNATA_PROFILE,
   PINNATA_SOURCES,
+  Coreopsis,
+  LANCEOLATA_PROFILE,
+  LANCEOLATA_SOURCES,
   Pennisetum,
   Pycnanthemum,
   Ratibida,
@@ -794,6 +797,78 @@ export const PLANTS = Object.freeze({
     create(state) {
       return new Ratibida({
         seed: state.seed ?? 1822,
+        leafWind: state.leafWind,
+        maxYears: 20,
+        ageYears: state.age,
+        dayOfYear: state.day,
+        seasonProfile: state.phenologyProfile,
+      });
+    },
+  }),
+
+  'coreopsis-lanceolata': Object.freeze({
+    id: 'coreopsis-lanceolata',
+    label: 'Lanceleaf coreopsis',
+    labelPl: 'Nachyłek lancetowaty',
+    cultivar: 'Species',
+    species: LANCEOLATA_PROFILE.species,
+    kicker: 'Garden digital twin · Sproutline',
+    profile: LANCEOLATA_PROFILE,
+    sources: LANCEOLATA_SOURCES,
+    defaults: Object.freeze({ age: 3, day: 160 }),
+    maxYears: 20,
+    size: Object.freeze({
+      heightM: LANCEOLATA_PROFILE.architecture.matureHeightM,
+      radiusM: LANCEOLATA_PROFILE.architecture.matureRadiusM,
+    }),
+    bedRadiusM: 0.4,
+    focusViews: Object.freeze([
+      ['head', 'Head'],
+      ['head-top', 'Head top'],
+      ['head-side', 'Head side'],
+    ]),
+    profileControl: Object.freeze({
+      key: 'seasonProfile',
+      label: 'Season timing',
+      options: Object.freeze([
+        ['typical', 'Typical'],
+        ['early', 'Early'],
+        ['late', 'Late'],
+      ]),
+    }),
+    seasons: Object.freeze([
+      { label: 'Winter', day: 20 },
+      { label: 'Emerging', day: 100 },
+      { label: 'Buds', day: 130 },
+      { label: 'Peak bloom', day: 160 },
+      { label: 'Thinning', day: 196 },
+      { label: 'Seed cups', day: 260 },
+      { label: 'Late autumn', day: 340 },
+    ]),
+    stats: Object.freeze([
+      { key: 'visibleStems', label: 'Stems' },
+      { key: 'visibleLeaves', label: 'Leaves' },
+      { key: 'visibleFlowers', label: 'Open heads' },
+      { key: 'visibleFlowerBuds', label: 'Buds' },
+      { key: 'visibleFadedHeads', label: 'Fading heads' },
+      { key: 'visibleSeedHeads', label: 'Seed cups' },
+    ]),
+    yieldLine: Object.freeze({
+      label: 'Modelled height × spread',
+      key: 'dimensions',
+      unit: 'm',
+      format: (value) =>
+        value
+          ? `${value.heightM.toFixed(2)} × ${value.spreadM.toFixed(2)} m`
+          : '—',
+      note: 'Each head is one instance carrying every stage: bud, eight toothed rays round a darker disc, and seed cup.',
+    }),
+    actions: Object.freeze([]),
+    modelNote:
+      '<strong>A low tuft under a dome of golden heads.</strong> Narrow leaves stay mostly in the lower half; thin bare stalks each hold one head. Full from late May to late June, thinning through July, then brown seed cups stand above the leaves and into winter. Short-lived: the clump thins by year 5.',
+    create(state) {
+      return new Coreopsis({
+        seed: state.seed ?? 1826,
         leafWind: state.leafWind,
         maxYears: 20,
         ageYears: state.age,

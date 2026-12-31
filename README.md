@@ -67,7 +67,7 @@ duplicate module is always bundler-side.
 
 # The plants
 
-Twenty-eight plants so far (nine cultivars and nineteen native species), each a digital twin rather than a generic plant: a
+Twenty-nine plants so far (nine cultivars and twenty native species), each a digital twin rather than a generic plant: a
 persistent structure driven by an **age** and a **day of year**, with a phenology
 calendar built from cited real-world sources.
 
@@ -101,6 +101,7 @@ calendar built from cited real-world sources.
 | Creeping phlox (_Phlox subulata_) | Species | Evergreen needle-leaved mat about 0.5 m wide and 0.12 m tall, drooping at the rim | **Lavender five-lobed flowers that nearly hide the leaves in April**; olive-green mat with straw leaves through winter |
 | False sunflower (_Heliopsis helianthoides_) | Species | Short-lived upright leafy clump, about 1.2 × 0.9 m when mature, opposite toothed leaves to the top | **Upward-facing orange-gold daisy heads over a leafy mound**, late June into September with a few into October; stalks and dark seed knobs stand through winter |
 | American alumroot (_Heuchera americana_) | Species | Low evergreen-leaved mound, about 0.25 × 0.4 m, of rounded lobed leaves, with thin upright flower stalks to about 0.6 m | **Tiny pale greenish bells in narrow airy sprays**, May and June; the leaves colour in autumn and part of the rosette stays through winter |
+| Lanceleaf coreopsis (_Coreopsis lanceolata_) | Species | Short-lived tuft of narrow leaves, about 0.45 × 0.45 m, under thin bare flower stalks | **Golden daisies with toothed rays, one to a stalk**, late May to late June, thinning into July; brown seed cups stand into winter |
 
 All plants are modelled in **metres**, share the same wind clock and backend
 contract, instance pools, LOD controller and validated state cycle, and extend a
