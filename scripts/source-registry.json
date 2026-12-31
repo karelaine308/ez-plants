@@ -851,6 +851,160 @@
       "cause": "site-block",
       "seen": "2026-12-27",
       "observed": "403"
+    },
+    {
+      "host": "kb.osu.edu",
+      "kind": "university repository",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "site-block",
+      "seen": "2026-12-27",
+      "observed": "27 Dec 2026 creeping phlox: bulletin PDF returned 403",
+      "worksInstead": null,
+      "humanNeeds": "Ohio bulletin PDF"
+    },
+    {
+      "host": "franklincountyflora.ohioplants.org",
+      "kind": "county flora",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "tool-limit",
+      "seen": "2026-12-27",
+      "observed": "27 Dec 2026 lanceleaf coreopsis: Asteraceae PDF over the fetch limit and blank in the browser pane",
+      "worksInstead": null,
+      "humanNeeds": null
+    },
+    {
+      "host": "www.fs.usda.gov",
+      "kind": "government agency",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "site-block",
+      "seen": "2026-12-27",
+      "observed": "27 Dec 2026: 403 to the fetch tool; the page opened in the browser pane",
+      "worksInstead": null,
+      "humanNeeds": null
+    },
+    {
+      "host": "grownative.org",
+      "kind": "native plant society",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "site-block",
+      "seen": "2026-12-30",
+      "observed": "27 Dec 2026: 403 to the fetch tool; not retried; orange coneflower (27 to 30 Dec 2026): 403 and a Cloudflare check, not bypassed",
+      "worksInstead": null,
+      "humanNeeds": null
+    },
+    {
+      "host": "jeh.kglmeridian.com",
+      "kind": "journal",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "site-block",
+      "seen": "2026-12-30",
+      "observed": "orange coneflower (27 to 30 Dec 2026): 403",
+      "worksInstead": null,
+      "humanNeeds": null
+    },
+    {
+      "host": "compositae.myspecies.info",
+      "kind": "reference page",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "tool-limit",
+      "seen": "2026-12-30",
+      "observed": "orange coneflower (27 to 30 Dec 2026): 403 to the fetch tool; loads in the browser pane",
+      "worksInstead": null,
+      "humanNeeds": null
+    },
+    {
+      "host": "www.nj.gov",
+      "kind": "reference page",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "unknown",
+      "seen": "2026-12-30",
+      "observed": "orange coneflower (27 to 30 Dec 2026): rare-plant PDF 404",
+      "worksInstead": null,
+      "humanNeeds": null
+    },
+    {
+      "host": "epa.ohio.gov",
+      "kind": "reference page",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "unknown",
+      "seen": "2026-12-30",
+      "observed": "orange coneflower (27 to 30 Dec 2026): FQAI PDF 404",
+      "worksInstead": null,
+      "humanNeeds": null
+    },
+    {
+      "host": "nwwildflowers.adamschneider.net",
+      "kind": "reference page",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "unknown",
+      "seen": "2026-12-30",
+      "observed": "orange coneflower (27 to 30 Dec 2026): address did not resolve",
+      "worksInstead": null,
+      "humanNeeds": null
+    },
+    {
+      "host": "www.researchgate.net",
+      "kind": "research host",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "site-block",
+      "seen": "2026-12-30",
+      "observed": "orange coneflower (27 to 30 Dec 2026): 403",
+      "worksInstead": null,
+      "humanNeeds": null
+    },
+    {
+      "host": "www.sciencedirect.com",
+      "kind": "journal",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "site-block",
+      "seen": "2026-12-30",
+      "observed": "orange coneflower (27 to 30 Dec 2026): abstract S0304423897001283 returned 403",
+      "worksInstead": null,
+      "humanNeeds": null
+    },
+    {
+      "host": "patents.justia.com",
+      "kind": "patent text",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "site-block",
+      "seen": "2026-12-30",
+      "observed": "orange coneflower (27 to 30 Dec 2026): 403; a research agent also downloaded patent PP11929 as a PDF against the no-download rule and deleted it unopened",
+      "worksInstead": null,
+      "humanNeeds": null
+    },
+    {
+      "host": "image-ppubs.uspto.gov",
+      "kind": "patent text",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "tool-limit",
+      "seen": "2026-12-30",
+      "observed": "orange coneflower (27 to 30 Dec 2026): the fetch tool got no data; loads in the browser pane",
+      "worksInstead": null,
+      "humanNeeds": null
+    },
+    {
+      "host": "mgnv.org",
+      "kind": "reference page",
+      "reputable": true,
+      "access": "sometimes-blocked",
+      "cause": "unknown",
+      "seen": "2026-12-30",
+      "observed": "orange coneflower (27 to 30 Dec 2026): Rudbeckia_fulgida.2026.v3.pdf 404",
+      "worksInstead": null,
+      "humanNeeds": null
     }
   ]
 }

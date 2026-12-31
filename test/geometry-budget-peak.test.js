@@ -161,6 +161,14 @@ const PEAKS = Object.freeze({
   },
 
   // Inside the target on their worst day, recorded so they cannot drift out.
+  // scripts/peak-sweep.mjs fulgida: standing seed heads, rosettes and litter
+  // in early January on a full clump.
+  fulgida: {
+    age: 5,
+    day: 5,
+    triangles: [16960, 5372, 2292],
+    draws: [3, 3, 3],
+  },
   echinacea: {
     age: 3,
     day: 205,
@@ -189,10 +197,35 @@ const PEAKS = Object.freeze({
     triangles: [29736, 11964, 6304],
     draws: [3, 3, 3],
   },
+  // Swept over ages 3, 4, 5 and 8 every fifth day: worst in early August, with
+  // every head of the season grown (most of them brown cups) and all leaves
+  // up. 60 seeds at that day gave at most 24,264 / 7,203 / 4,468.
+  coreopsis: {
+    age: 3,
+    day: 215,
+    triangles: [22426, 6584, 4116],
+    draws: [3, 3, 3],
+  },
+  // False sunflower: swept over ages 3, 5 and 8 every 5 to 10 days; other seeds reach about 23,500. Three draws at
+  // every band as for the other herbaceous plants.
+  heliopsis: {
+    age: 5,
+    day: 250,
+    triangles: [21523, 8802, 4413],
+    draws: [3, 3, 3],
+  },
   ratibida: {
     age: 5,
     day: 205,
     triangles: [15038, 7626, 3426],
+    draws: [3, 3, 3],
+  },
+  // scripts/peak-sweep.mjs rudbeckia: the old seed heads and litter of early
+  // autumn on a full patch.
+  rudbeckia: {
+    age: 8,
+    day: 260,
+    triangles: [22646, 8582, 2520],
     draws: [3, 3, 3],
   },
   // Swept over ages 0-5, 8 and 12, every fifth day and eight seeds (and 80
@@ -303,6 +336,14 @@ const PEAKS = Object.freeze({
   // last year's leaves and this year's overlap under the new stalks. Herbaceous,
   // so three draws; the smooth bract cups put it near the top of the allowance
   // (22,754 / 7,748 / 3,268 at most over 30 seeds at ages 8 and 20).
+  // Swept over ages 3, 5 and 8 every tenth day on the budget seed: worst in
+  // full flower at age 8. Two instanced kinds and no wood.
+  phlox: {
+    age: 8,
+    day: 115,
+    triangles: [21928, 6425, 3018],
+    draws: [2, 2, 2],
+  },
   antennaria: {
     age: 8,
     day: 95,
@@ -315,6 +356,14 @@ const PEAKS = Object.freeze({
   // new stalks are up with every bud and pedicel drawn, and old and new leaves
   // overlap. The most any swept seed gave was 23,644 / 7,037 / 3,590 (age 12,
   // day 65 to 75), after the dense-sheet and curved-pedicel change. Three draws at every band for the reason the sibling file gives.
+  // American alumroot: swept over ages 3, 5 and 8, every tenth day; worst at
+  // full bloom. Three draws for the reason the sibling file gives.
+  heuchera: {
+    age: 8,
+    day: 125,
+    triangles: [24704, 3040, 990],
+    draws: [3, 3, 3],
+  },
   packera: {
     age: 8,
     day: 70,

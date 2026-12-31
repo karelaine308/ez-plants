@@ -1,0 +1,501 @@
+{
+ "plant": "coreopsis-lanceolata",
+ "peakAge": 5,
+ "peakDay": 160,
+ "stats": {
+  "heads": "visibleHeads",
+  "flowers": "visibleFlowers",
+  "stems": "visibleStems",
+  "seedHeads": "visibleSeedHeads",
+  "litter": "visibleLitterLeaves",
+  "height": "dimensions.heightM"
+ },
+ "sources": [
+  {
+   "id": "mbg",
+   "name": "Missouri Botanical Garden Plant Finder",
+   "url": "https://plantfinder.mobot.org/PlantFinderDetails.aspx?taxonid=277306",
+   "reputable": true,
+   "shows": "height 1 to 2 ft, spread 1 to 1.5 ft, May to July, head 1 to 2 in, 8 rays, basal tufts, sprawl, photos",
+   "license": "look-only",
+   "published": "undated",
+   "checked": "2026-12-27",
+   "status": "read"
+  },
+  {
+   "id": "mdc",
+   "name": "Missouri Department of Conservation field guide",
+   "url": "https://mdc.mo.gov/discover-nature/field-guide/tickseed-coreopsis-lanceleaf-coreopsis",
+   "reputable": true,
+   "shows": "height to 2 ft, head about 2 in, rays, bracts, leaves on lower half, April to June",
+   "license": "look-only",
+   "published": "undated",
+   "checked": "2026-12-27",
+   "status": "read"
+  },
+  {
+   "id": "ncsu",
+   "name": "NC State Extension Plant Toolbox",
+   "url": "https://plants.ces.ncsu.edu/plants/coreopsis-lanceolata/",
+   "reputable": true,
+   "shows": "height 1 to 3 ft, width 1 to 2 ft, head 1.5 to 2.5 in, self-seeding, sprawl",
+   "license": "look-only",
+   "published": "undated",
+   "checked": "2026-12-27",
+   "status": "read"
+  },
+  {
+   "id": "lbj",
+   "name": "Lady Bird Johnson Wildflower Center",
+   "url": "https://www.wildflower.org/plants/result.php?id_plant=COLA5",
+   "reputable": true,
+   "shows": "height 1 to 2 ft, head 1 to 1.5 in, April to June, evergreen",
+   "license": "look-only",
+   "published": "undated",
+   "checked": "2026-12-27",
+   "status": "read"
+  },
+  {
+   "id": "gobotany",
+   "name": "Native Plant Trust Go Botany",
+   "url": "https://gobotany.nativeplanttrust.org/species/Coreopsis/lanceolata",
+   "reputable": true,
+   "shows": "rays 6 to 10, disc 10 to 20 mm, leaf size, bare stalk length",
+   "license": "look-only",
+   "published": "undated",
+   "checked": "2026-12-27",
+   "status": "read"
+  },
+  {
+   "id": "usfs",
+   "name": "US Forest Service Plant of the Week",
+   "url": "https://www.fs.usda.gov/wildflowers/plant-of-the-week/coreopsis_lanceolata.shtml",
+   "reputable": true,
+   "shows": "April to July, leaves in bottom half, numerous blooms often not until year 2",
+   "license": "look-only",
+   "published": "undated",
+   "checked": "2026-12-27",
+   "status": "read"
+  },
+  {
+   "id": "nrcs",
+   "name": "USDA NRCS plant fact sheet",
+   "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/factsheet/pdf/fs_cola5.pdf",
+   "reputable": true,
+   "shows": "short rhizomes, head 1 to 2 in, April to June, seed, winter seedling rosettes",
+   "license": "look-only",
+   "published": "2006-06-01",
+   "checked": "2026-12-27",
+   "status": "read"
+  },
+  {
+   "id": "uf",
+   "name": "UF/IFAS ENH147 (Florida)",
+   "url": "https://ask.ifas.ufl.edu/publication/EP058/pdf",
+   "reputable": true,
+   "shows": "leaves at base, evergreen to semi-evergreen, first-year flowering sporadic, shattering seed",
+   "license": "look-only",
+   "published": "reviewed 2025-02",
+   "checked": "2026-12-27",
+   "status": "read"
+  },
+  {
+   "id": "mtcuba",
+   "name": "Mt. Cuba Center trial",
+   "url": "https://mtcubacenter.org/trials/coreopsis/coreopsis-lanceolata/",
+   "reputable": true,
+   "shows": "12 by 24 in, June with sporadic to August, about 80 flowers per plant in year 3, head 1.5 in",
+   "license": "look-only",
+   "published": "trial 2012-2014",
+   "checked": "2026-12-27",
+   "status": "read"
+  },
+  {
+   "id": "hawke",
+   "name": "Richard Hawke, Chicago Botanic Garden (Fine Gardening)",
+   "url": "https://chicagobotanic.org/sites/default/files/pdf/plantinfo/coreopsis2016.pdf",
+   "reputable": true,
+   "shows": "short-lived",
+   "license": "look-only",
+   "published": "2016-10",
+   "checked": "2026-12-27",
+   "status": "read"
+  },
+  {
+   "id": "npsot",
+   "name": "Native Plant Society of Texas",
+   "url": "https://www.npsot.org/posts/native-plant/coreopsis-lanceolata/",
+   "reputable": true,
+   "shows": "short-lived, self-seeds, evergreen",
+   "license": "look-only",
+   "published": "undated",
+   "checked": "2026-12-27",
+   "status": "read"
+  },
+  {
+   "id": "prnursery",
+   "name": "Prairie Nursery",
+   "url": "https://www.prairienursery.com/lanceleaf-coreopsis-coreopsis-lanceolata.html",
+   "reputable": false,
+   "shows": "1 to 2 ft, spacing 1 ft, short-lived",
+   "license": "look-only",
+   "published": "undated",
+   "checked": "2026-12-27",
+   "status": "read"
+  },
+  {
+   "id": "kansas",
+   "name": "Kansas Wildflowers and Grasses",
+   "url": "https://kswildflower.org/plants/coreopsis-lanceolata",
+   "reputable": false,
+   "shows": "rays 8 with 3 to 5 teeth, bare stalk 3.2 to 14 in",
+   "license": "look-only",
+   "published": "undated",
+   "checked": "2026-12-27",
+   "status": "read"
+  },
+  {
+   "id": "bonap",
+   "name": "BONAP county map",
+   "url": "https://bonap.net/TDC/Image/Map?taxonType=Species&taxonId=2648&locationType=County&mapType=Normal",
+   "reputable": true,
+   "shows": "native in Ohio; Franklin County located by map position",
+   "license": "look-only",
+   "published": "2014-12-14",
+   "checked": "2026-12-27",
+   "status": "read"
+  },
+  {
+   "id": "inat",
+   "name": "iNaturalist Ohio flowering histogram",
+   "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=76444&place_id=31&term_id=12&term_value_id=13&date_field=observed&interval=week_of_year",
+   "reputable": false,
+   "shows": "flowering photo timing",
+   "license": "API data",
+   "published": "live",
+   "checked": "2026-12-27",
+   "status": "read",
+   "observed": "all years to 2026"
+  },
+  {
+   "id": "photos",
+   "name": "Garden and iNaturalist photographs listed in research-report.md",
+   "url": "https://plantfinder.mobot.org/FullImageDisplay.aspx?documentid=120608",
+   "reputable": false,
+   "shows": "clump shape, head counts, winter",
+   "license": "look-only",
+   "published": "2017-2026",
+   "checked": "2026-12-27",
+   "status": "read"
+  },
+  {
+   "id": "owner",
+   "name": "Owner decisions and photographs",
+   "url": "owner",
+   "reputable": false,
+   "shows": "bloom length, first-year bloom, peak openness, clump width, petal colour, look approved on the review board",
+   "license": "look-only",
+   "published": "2026-12-30",
+   "checked": "2026-12-30",
+   "status": "read"
+  }
+ ],
+ "bloomData": {
+  "place": {
+   "name": "Ohio",
+   "inaturalistPlaceId": 31
+  },
+  "weeklyFloweringObservations": {
+   "20": 4,
+   "21": 10,
+   "22": 6,
+   "23": 6,
+   "24": 6,
+   "25": 4,
+   "27": 1,
+   "28": 1,
+   "29": 2,
+   "30": 2,
+   "31": 2,
+   "34": 1,
+   "35": 3,
+   "36": 2,
+   "38": 1,
+   "40": 1,
+   "43": 1
+  },
+  "weeklyFloweringObservations2021to2025": {
+   "20": 1,
+   "21": 7,
+   "22": 6,
+   "23": 5,
+   "24": 3,
+   "25": 3,
+   "28": 1,
+   "29": 1,
+   "30": 2,
+   "31": 2,
+   "35": 2,
+   "36": 2,
+   "40": 1
+  },
+  "retrieved": "2026-12-26; totals 53 and 36 agree with the API",
+  "note": "Counts photographs, not bloom; small sample."
+ },
+ "checks": [
+  {
+   "id": "height-mean",
+   "label": "height: mean at peak, mature",
+   "type": "heightMean",
+   "tier": "gate",
+   "origin": "sourced: 1 to 2 ft",
+   "sources": [
+    "mbg",
+    "lbj",
+    "mdc"
+   ],
+   "params": {
+    "range": [
+     1.0,
+     2.0
+    ]
+   }
+  },
+  {
+   "id": "height-max",
+   "label": "height: never above",
+   "type": "heightMax",
+   "tier": "gate",
+   "origin": "tolerance: NC State upper figure 3 ft less margin",
+   "sources": [
+    "ncsu"
+   ],
+   "params": {
+    "max": 2.75
+   }
+  },
+  {
+   "id": "no-bloom-age0",
+   "label": "first year: no heads",
+   "type": "absent",
+   "tier": "gate",
+   "origin": "owner decision 27 Dec 2026; sources say sparse to meager in year 1; none cover winter sowing",
+   "sources": [
+    "uf",
+    "mtcuba",
+    "owner"
+   ],
+   "params": {
+    "age": 0,
+    "stats": [
+     "heads"
+    ]
+   }
+  },
+  {
+   "id": "heads-age1",
+   "label": "heads: median at age 1",
+   "type": "ramp",
+   "tier": "advisory",
+   "origin": "owner-approved picks 27 Dec 2026 (0, 15, 80, 90, 60 at ages 0,1,2,3,5) with tolerance; only age 2 rests on a trial (about 80, third year)",
+   "sources": [
+    "mtcuba",
+    "owner"
+   ],
+   "params": {
+    "stat": "heads",
+    "ages": [
+     1
+    ],
+    "range": [
+     8,
+     22
+    ]
+   }
+  },
+  {
+   "id": "heads-age2",
+   "label": "heads: median at age 2",
+   "type": "ramp",
+   "tier": "advisory",
+   "origin": "owner-approved picks 27 Dec 2026 (0, 15, 80, 90, 60 at ages 0,1,2,3,5) with tolerance; only age 2 rests on a trial (about 80, third year)",
+   "sources": [
+    "mtcuba",
+    "owner"
+   ],
+   "params": {
+    "stat": "heads",
+    "ages": [
+     2
+    ],
+    "range": [
+     55,
+     110
+    ]
+   }
+  },
+  {
+   "id": "heads-age3",
+   "label": "heads: median at age 3",
+   "type": "ramp",
+   "tier": "advisory",
+   "origin": "owner-approved picks 27 Dec 2026 (0, 15, 80, 90, 60 at ages 0,1,2,3,5) with tolerance; only age 2 rests on a trial (about 80, third year)",
+   "sources": [
+    "mtcuba",
+    "owner"
+   ],
+   "params": {
+    "stat": "heads",
+    "ages": [
+     3
+    ],
+    "range": [
+     60,
+     120
+    ]
+   }
+  },
+  {
+   "id": "heads-age5",
+   "label": "heads: median at age 5",
+   "type": "ramp",
+   "tier": "advisory",
+   "origin": "owner-approved picks 27 Dec 2026 (0, 15, 80, 90, 60 at ages 0,1,2,3,5) with tolerance; only age 2 rests on a trial (about 80, third year)",
+   "sources": [
+    "mtcuba",
+    "owner"
+   ],
+   "params": {
+    "stat": "heads",
+    "ages": [
+     5
+    ],
+    "range": [
+     40,
+     80
+    ]
+   }
+  },
+  {
+   "id": "bloom-p50",
+   "label": "bloom: week reached 50% of season",
+   "type": "bloomPercentile",
+   "tier": "gate",
+   "origin": "tolerance 3 weeks: sample is only 53 photos",
+   "sources": [
+    "inat"
+   ],
+   "params": {
+    "q": 0.5,
+    "tolerance": 3,
+    "weeks": [
+     16,
+     43
+    ]
+   }
+  },
+  {
+   "id": "bloom-end",
+   "label": "bloom: last week at 10% of peak",
+   "type": "bloomEnd",
+   "tier": "advisory",
+   "origin": "owner decision 27 Dec 2026: full late May to late June, thinning July, few strays in August; sources",
+   "sources": [
+    "mbg",
+    "mtcuba",
+    "owner"
+   ],
+   "params": {
+    "fraction": 0.1,
+    "range": [
+     26,
+     35
+    ]
+   }
+  },
+  {
+   "id": "leaves-low",
+   "label": "structure: share of leaves below half height",
+   "type": "leavesLow",
+   "tier": "advisory",
+   "origin": "sourced words (lower half) and photo proportions; tolerance",
+   "sources": [
+    "mdc",
+    "usfs",
+    "mbg"
+   ],
+   "params": {
+    "range": [
+     0.7,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "leaf-free-top",
+   "label": "structure: leaf-free top",
+   "type": "leafFreeTop",
+   "tier": "advisory",
+   "origin": "eyeballed from four photographs",
+   "sources": [
+    "photos",
+    "mdc"
+   ],
+   "params": {
+    "max": 0.5
+   }
+  },
+  {
+   "id": "head-height",
+   "label": "structure: mean head height over plant height",
+   "type": "headFraction",
+   "tier": "advisory",
+   "origin": "eyeballed head zone 0.5 to 1.0",
+   "sources": [
+    "photos"
+   ],
+   "params": {
+    "range": [
+     0.7,
+     0.92
+    ]
+   }
+  },
+  {
+   "id": "winter-seedheads",
+   "label": "winter: seed heads standing 20 Jan",
+   "type": "winterStanding",
+   "tier": "advisory",
+   "origin": "photographs from Michigan, Illinois, Massachusetts; count is a tolerance",
+   "sources": [
+    "photos"
+   ],
+   "params": {
+    "stat": "seedHeads",
+    "day": 20,
+    "min": 8
+   }
+  },
+  {
+   "id": "winter-rosette",
+   "label": "winter: green rosette and litter low",
+   "type": "winterLeaves",
+   "tier": "advisory",
+   "origin": "Ohio winter photographs and sources; counts are tolerances",
+   "sources": [
+    "lbj",
+    "npsot",
+    "uf",
+    "photos"
+   ],
+   "params": {
+    "day": 20,
+    "minCount": 10,
+    "maxHeightM": 0.15,
+    "minShare": 0.9
+   }
+  }
+ ],
+ "note": "Ranges written before any build. stats left for the orchestrator (checks use heads, seedHeads, height). Head width 1.5 to 2 in (up to 2.5) must be tested by the builder: no gate type for it. Owner's peak rule (at least 9 in 10 heads open) has no check type. Never model deadheading.",
+ "visual": "Judge by eye: 8 toothed rays, darker orange-yellow disc, round buds, thin bare stalks, leaves low, outward lean, brown seed cups in winter. Owner approved the look on 30 December 2026: yellower petals, reshaped clump with higher leaves and staggered heads."
+}
